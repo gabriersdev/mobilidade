@@ -57,7 +57,7 @@
     "rolldown": "1.2.13",
     "semantic-release": "^26.0.1",
     "socket.io-client": "^4.8.4",
-    "vercel": "^66.5.0"
+    "vercel": "^68.0.0"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
@@ -66,7 +66,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@typescript-eslint/eslint-plugin": "^8.72.2",
-    "@typescript-eslint/parser": "^8.71.2",
+    "@typescript-eslint/parser": "^8.74.0",
     "@vitejs/plugin-react": "^6.3.0",
     "chalk": "^6.0.1",
     "cypress": "^16.3.0",
@@ -81,7 +81,7 @@
     "globby": "^16.2.4",
     "rollup-plugin-visualizer": "^7.1.1",
     "terser": "^5.51.2",
-    "vite": "8.3.8"
+    "vite": "8.4.0"
   },
   "overrides": {
     "js-yaml": "^4.2.0",
