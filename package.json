@@ -57,7 +57,7 @@
     "rolldown": "1.2.13",
     "semantic-release": "^26.0.1",
     "socket.io-client": "^4.8.4",
-    "vercel": "^68.0.0"
+    "vercel": "^68.7.0"
   },
   "devDependencies": {
     "@eslint/compat": "^2.1.1",
