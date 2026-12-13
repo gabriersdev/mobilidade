@@ -105,7 +105,7 @@ ListDepartureTimes.propTypes = {
   destination_location: PropTypes.string.isRequired,
   variant: PropTypes.shape({
     type: PropTypes.oneOf(["history", "current"]),
-    departureTimeData: PropTypes.oneOfType([PropTypes.string, Moment])
+    departureTimeDate: PropTypes.oneOfType([PropTypes.string, Moment])
   }),
   scope: PropTypes.any
 }

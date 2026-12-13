@@ -1,6 +1,6 @@
 import moment from "moment";
 import {Button, Placeholder} from "react-bootstrap";
-import {useEffect} from "react";
+import {useEffect, useMemo} from "react";
 import {Link, useLocation, useParams} from "react-router-dom";
 
 import Util from "@/lib/Util.jsx";
@@ -25,7 +25,12 @@ export default function HistoryDayDepartureTimes() {
   const departureTimeDateIsValid = departureTimeDate.match(/^(\d+)X(\d+)X(\d+)$/) || false;
   
   const departureTimeDateFormatted = departureTimeDate.split("X").toReversed().join(".");
-  const departureTimeMomentInstance = moment(`${departureTimeDate.split("X").join("-")}T00:00:00-03:00`);
+  const departureTimeDateIso = departureTimeDate.split("X").join("-");
+  const departureTimeMomentInstance = moment(`${departureTimeDateIso}T00:00:00-03:00`);
+  const historyVariant = useMemo(() => ({
+    type: "history",
+    departureTimeDate: departureTimeDateIso
+  }), [departureTimeDateIso]);
   
   const lineId = pathname.split("/")[pathname.split("/").length - 2];
   
@@ -82,7 +87,7 @@ export default function HistoryDayDepartureTimes() {
         </Alert>
         
         <section className={"d-flex flex-column gap-4 gap-sm-5 align-items-start mt-5"}>
-          {lineData && <ListDepartureTimes line_id={parseInt(lineId)} departure_location={lineData?.[0]?.["departure_location"]} destination_location={lineData?.[0]?.["destination_location"]} variant={{type: "history", departureTimeDate: departureTimeMomentInstance.add(1, "day").format("YYYY-MM-DD")}}/>}
+          {lineData && <ListDepartureTimes line_id={parseInt(lineId)} departure_location={lineData?.[0]?.["departure_location"]} destination_location={lineData?.[0]?.["destination_location"]} variant={historyVariant}/>}
         </section>
         
         <Link to={`/lines/${lineId}`} className={"d-inline-flex mt-3 text-decoration-none"}>

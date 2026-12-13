@@ -58,7 +58,7 @@ useDepartureTimes.propTypes = {
   line_id: PropTypes.number.isRequired,
   variant: PropTypes.shape({
     type: PropTypes.oneOf(["history", "current"]).isRequired,
-    departureTimeData: PropTypes.string.isRequired
+    departureTimeDate: PropTypes.string.isRequired
   }),
 }
 

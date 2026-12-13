@@ -3,7 +3,6 @@ import {useEffect, useState, useCallback} from "react";
 import {Link, useParams} from "react-router-dom";
 import {Button, ListGroup, Placeholder} from "react-bootstrap";
 
-import config from "@/assets/config.js";
 import Util from "@/lib/Util.jsx";
 import Alert from "@/components/ui/alert/alert.jsx";
 import Title from "@/components/ui/title/title.jsx";
@@ -53,12 +52,17 @@ export default function HistoryDepartureTimes() {
     if (data && Array.isArray(data) && data.length) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setDataAll(
-        data.map((item, index) => (
-          <ListGroup.Item as={Link} className={index !== 0 && (index % 10) !== 0 ? "border-top-0" : "border-top"} to={`/history/departure-times/${id || 0}/${Util.renderText(moment(item?.["update_date"] ? `${item?.["update_date"]}` : moment.utc()).add(config.host.startsWith("http://localhost") ? 0 : -3, "h").format("YYYY[X]MM[X]DD"))}`} key={index}>
-            <span className={"d-block text-primary"}>{Util.renderText(Util.diffToHuman(moment(item?.["update_date"] ? `${item?.["update_date"]}` : moment.utc()).add(config.host.startsWith("http://localhost") ? 0 : -3, "h")))}</span>
-            <span className={"text-body-tertiary"}>{item?.["count_departure_times"]} horários atualizados</span>
-          </ListGroup.Item>
-        ))
+        data.map((item, index) => {
+          const updateDateStr = item?.["update_date"] ? String(item["update_date"]).slice(0, 10) : null;
+          const updateMoment = updateDateStr ? moment(updateDateStr, "YYYY-MM-DD") : moment();
+
+          return (
+            <ListGroup.Item as={Link} className={index !== 0 && (index % 10) !== 0 ? "border-top-0" : "border-top"} to={`/history/departure-times/${id || 0}/${Util.renderText(updateMoment.format("YYYY[X]MM[X]DD"))}`} key={index}>
+              <span className={"d-block text-primary"}>{Util.renderText(Util.diffToHuman(updateMoment))}</span>
+              <span className={"text-body-tertiary"}>{item?.["count_departure_times"]} horários atualizados</span>
+            </ListGroup.Item>
+          );
+        })
       )
     }
   }, [data]);
