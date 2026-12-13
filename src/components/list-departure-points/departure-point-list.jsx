@@ -24,7 +24,7 @@ const DeparturePointList = ({points, currentPage, onPageChange}) => {
         tabIndex={-1}
         style={{textDecoration: 'none', textAlign: 'left'}}
       >
-        {Util.renderText((point.address + (point.point_name ? ' - ' + point.point_name : '')).replace(/\\/g, ' - '))}
+        {Util.renderText((point.address + (point.point_name.trim() ? ' - ' + point.point_name.trim() : '')).replace(/\\/g, ' - '))}
       </button>
     </li>
   );

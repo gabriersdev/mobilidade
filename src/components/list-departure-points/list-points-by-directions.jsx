@@ -66,7 +66,7 @@ const ListPointsByDirections = () => {
           </span>
         </OverlayTrigger>
         
-        <span className="d-inline-block text-muted">
+        <span className="d-inline-block text-muted text-small">
           {departurePointsByDirection[i].length.toLocaleString()} pontos de paradas neste sentido.
         </span>
       </div>

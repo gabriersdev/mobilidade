@@ -68,4 +68,49 @@ describe("ListDepartureTimes", () => {
         cy.contains("09:10").should("be.visible");
       });
   });
+
+  it("remove horarios duplicados retornados pela API e mescla suas observacoes", () => {
+    const mondayTimestamp = new Date("2026-11-09T12:00:00-03:00").getTime();
+    cy.clock(mondayTimestamp, ["Date"]);
+
+    cy.intercept("GET", "**/api/day-tipes/", {
+      statusCode: 200,
+      body: [
+        {day_type_id: 5, day_type_name: "DIA ÚTIL PC1"},
+      ],
+    }).as("getDayTypes");
+
+    cy.intercept("POST", "**/api/departure_times/", {
+      statusCode: 200,
+      body: [
+        {schedule_id: 101, line_id: 12, day: 5, departure_time: "05:00:00", direction: 0, has_observation: 1},
+        {schedule_id: 201, line_id: 12, day: 5, departure_time: "05:00:00", direction: 0, has_observation: 0},
+        {schedule_id: 102, line_id: 12, day: 5, departure_time: "05:30:00", direction: 0, has_observation: 0},
+        {schedule_id: 202, line_id: 12, day: 5, departure_time: "05:30:00", direction: 0, has_observation: 1},
+      ],
+    }).as("getDepartureTimes");
+
+    cy.intercept("POST", "**/api/departure_times_observations/", {
+      statusCode: 200,
+      body: [
+        {departure_time_id: 101, observation_name: "Via Bairro", observation_abrev: "VB"},
+        {departure_time_id: 202, observation_name: "Atendimento Escolar", observation_abrev: "AE"},
+      ],
+    }).as("getObservations");
+
+    mountDepartureTimes({
+      line_id: 12,
+      departure_location: "Centro",
+      destination_location: "Bairro",
+      scope: 1,
+    });
+
+    cy.wait(["@getDepartureTimes", "@getObservations", "@getDayTypes"]);
+
+    cy.contains("2 horários de partidas neste sentido.").should("exist");
+    cy.contains("2 horários de partidas no horário de").should("exist");
+    cy.get("table.table-line-content tbody td").should("have.length", 2);
+    cy.contains("td", "05:00").should("contain.text", "VB");
+    cy.contains("td", "05:30").should("contain.text", "AE");
+  });
 });
