@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client';
-import config from "@/assets/config.js";
+import config from "@/resources/config.js";
 
 // Inicializa a conexão com o WebSocket na mesma origem da API
 // autoConnect: false garante que a conexão só será aberta quando requisitada

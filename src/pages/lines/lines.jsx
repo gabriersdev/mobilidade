@@ -2,15 +2,15 @@ import {useEffect} from "react";
 import {Navigate, useParams} from "react-router-dom";
 
 import "./lines.css";
-import Line from "../../components/line/line.jsx";
-import Title from "../../components/ui/title/title.jsx";
-import FormValidSearch from "../../components/form-valid-search/form-valid-search.jsx";
-import GetAndListLines from "../../components/get-and-list-lines/get-and-list-lines.jsx";
-import AnimatedComponents from "../../components/ui/animated-component/animated-components.jsx";
-import LatestNews from "../../components/latest-news/latest-news.jsx";
+import Line from "@/components/line/line.jsx";
+import Title from "@/components/ui/title/title.jsx";
+import FormValidSearch from "@/components/form-valid-search/form-valid-search.jsx";
+import GetAndListLines from "@/components/get-and-list-lines/get-and-list-lines.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import LatestNews from "@/components/latest-news/latest-news.jsx";
 
-import bcAll from "../../components/breadcrumb-app/breadcrumb-context.jsx";
-import SuggestLabel from "../../components/suggest-label/suggest-label.jsx";
+import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
+import SuggestLabel from "@/components/suggest-label/suggest-label.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 

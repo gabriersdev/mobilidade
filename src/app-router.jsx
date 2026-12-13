@@ -7,6 +7,7 @@ import CaptchaVerifier from "@/components/captcha-verifier/captcha-verifier.jsx"
 import Busao0800 from "@/pages/busao-0800/busao-0800.jsx";
 import BusDetails from "@/pages/bus-repo/bus-details.jsx";
 import BusList from "@/pages/bus-repo/bus-list.jsx";
+import {func} from "prop-types";
 
 const AppRouter = () => {
   // O hook agora também pode expor uma função para realizar a verificação no backend.
@@ -26,8 +27,6 @@ const AppRouter = () => {
         <Route path="/" element={<Home/>}/>
         <Route path="/search" element={<Search/>}/>
         <Route path="/lines/:id?" element={<Lines/>}/>
-        <Route path="/development" element={<Development/>}/>
-        <Route path="/terms-of-service" element={<TermsOfService/>}/>
         <Route path="/privacy" element={<Privacy/>}/>
         <Route path="/company/:id?" element={<Company/>}/>
         <Route path="/news/:id?" element={<News/>}/>
@@ -46,9 +45,19 @@ const AppRouter = () => {
         <Route path="/bus-repo/:id" element={<BusDetails/>}/>
         
         <Route path="/busao-0800" element={<Busao0800/>}/>
+        
+        {/*TODO: componente para permitir acesso ao projeto sem verificação captcha - implementar! Considerar que vários componentes usados na formação da página precisam de interação com banco de dados para funcionar, sem captcha, eles não vão funcionar como devem e não há tratamento para isso...*/}
+        <OpenForAll>
+          <Route path="/development" element={<Development/>}/>
+          <Route path="/terms-of-service" element={<TermsOfService/>}/>
+        </OpenForAll>
       </Routes>
     </AppLayout>
   );
 };
+
+function OpenForAll({children}) {
+  return <>{children}</>
+}
 
 export default AppRouter;

@@ -1,4 +1,4 @@
-import {numberConfigs} from "@/assets/resources.js";
+import {numberConfigs} from "@/resources/resources.js";
 
 export function resumeInfoLine({modal, departure_location, destination_location}) {
   if (modal === 1) modal = 'ônibus'

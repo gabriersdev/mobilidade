@@ -5,7 +5,7 @@ import {Card as BootstrapCard} from 'react-bootstrap';
 import {Link} from "react-router-dom";
 
 import Title from "@/components/ui/title/title.jsx";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const Card = ({
                 title = "Card Title",
@@ -95,7 +95,7 @@ const Card = ({
         as={Link}
         to={link ? link.trim() : ""}
         rel="noreferrer noopener"
-        target={Util.isSameDomain(link ? link.trim() : "") ? "_self" : "_blank"}
+        target={Utils.isSameDomain(link ? link.trim() : "") ? "_self" : "_blank"}
         style={{minHeight}}
       >
         {/* eslint-disable-next-line react-hooks/static-components */}

@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
-import Title from '../ui/title/title.jsx';
-import Print from '../print/print.jsx';
-import {ListDepartureTimes} from '../list-departure-times/list-departure-times.jsx';
+import Title from '@/components/ui/title/title.jsx';
+import Print from '@/components/print/print.jsx';
+import {ListDepartureTimes} from '@/components/list-departure-times/list-departure-times.jsx';
 
 const DepartureTimesSection = ({line}) => (
   <section id="partidas" className="pt-3">

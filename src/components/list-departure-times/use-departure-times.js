@@ -1,9 +1,9 @@
 import {useState, useEffect} from 'react';
 import axios from 'axios';
-import config from '../../assets/config.js';
+import config from '@/resources/config.js';
 import PropTypes from "prop-types";
 import moment from "moment";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 import { extractUniqueObservations, enhanceDepartureTimes, deduplicateDepartureTimes, applyNightObservations } from './departure-times-helpers.js';
 
 moment.locale(dateConfigs.lang);

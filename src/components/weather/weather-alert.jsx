@@ -1,7 +1,7 @@
 import {AnimatePresence} from 'framer-motion';
 import {getWeatherAlertText} from './weather-utils.jsx';
-import Alert from "../ui/alert/alert.jsx";
-import AnimatedComponent from "../ui/animated-component/animated-component.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
+import AnimatedComponent from "@/components/ui/animated-component/animated-component.jsx";
 import PropTypes from "prop-types";
 
 const WeatherAlert = ({weatherData}) => {

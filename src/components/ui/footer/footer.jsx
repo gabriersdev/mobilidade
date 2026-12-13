@@ -1,6 +1,6 @@
 import {Container} from "react-bootstrap";
 import "./footer.css";
-import AnimatedComponents from "../animated-component/animated-components.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import {ActionButtons, FooterLinkList, LineLinks, LotusBanner, PageLinks, VersionInfo,} from "./components";
 
 const Footer = () => {

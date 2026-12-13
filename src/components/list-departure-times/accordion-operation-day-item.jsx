@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import {Badge, OverlayTrigger, Popover, PopoverBody, PopoverHeader, Tooltip} from "react-bootstrap";
 import {useLocation} from "react-router-dom";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import AccordionItem from "@/components/ui/accordion/accordion-item.jsx";
 import Table from "@/components/list-departure-times/table-departure-times.jsx";
 import Legend from "@/components/ui/legend/legend.jsx";
@@ -22,7 +22,7 @@ const AccordionOperationDayItem = (
   
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (departureTimesDay.length) setInfosIntervalDeparturesTimes(Util.compareIntervals(departureTimesDay));
+    if (departureTimesDay.length) setInfosIntervalDeparturesTimes(Utils.compareIntervals(departureTimesDay));
   }, [departureTimesDay])
   
   const classes = ['border-top'];
@@ -52,7 +52,7 @@ const AccordionOperationDayItem = (
               </div>
               <div className={"d-none d-md-flex align-items-center gap-2 justify-content-center me-2"}>
                 <OverlayTrigger overlay={<Tooltip><span className={"text-small lh-base d-block text-balance"}>Média do intervalo entre partidas</span></Tooltip>}>
-                  <span className={"text-primary-emphasis text-small opacity-75"}>~ {Util.formatFriendlyDuration(infosIntervalDeparturesTimes?.avgIntervals ?? 0)}</span>
+                  <span className={"text-primary-emphasis text-small opacity-75"}>~ {Utils.formatFriendlyDuration(infosIntervalDeparturesTimes?.avgIntervals ?? 0)}</span>
                 </OverlayTrigger>
               </div>
             </div>
@@ -62,7 +62,7 @@ const AccordionOperationDayItem = (
             <Table
               content={{
                 data: departureTimesDay.map((item) => ({
-                  departureTime: Util.formatTime(`2020-01-01 ${item["departure_time"]}`, 'HH:mm'),
+                  departureTime: Utils.formatTime(`2020-01-01 ${item["departure_time"]}`, 'HH:mm'),
                   observations: item.observations ? item.observations : null
                 })),
                 directionName: directionName,
@@ -86,15 +86,15 @@ const AccordionOperationDayItem = (
                     [
                       <>
                         <i className="bi bi-slash-circle-fill text-primary-emphasis opacity-50 fs-inherit"></i>{" "}
-                        Média: {Util.formatFriendlyDuration(infosIntervalDeparturesTimes?.avgIntervals ?? 0)}
+                        Média: {Utils.formatFriendlyDuration(infosIntervalDeparturesTimes?.avgIntervals ?? 0)}
                       </>,
                       <>
                         <i className="bi bi-arrow-up-circle-fill text-primary-emphasis opacity-50 fs-inherit"></i>{" "}
-                        Maior intervalo: {Util.formatFriendlyDuration(infosIntervalDeparturesTimes?.details?.maxInterval ?? 0)}
+                        Maior intervalo: {Utils.formatFriendlyDuration(infosIntervalDeparturesTimes?.details?.maxInterval ?? 0)}
                       </>,
                       <>
                         <i className="bi bi-arrow-down-circle-fill text-primary-emphasis opacity-50 fs-inherit"></i>{" "}
-                        Menor intervalo: {Util.formatFriendlyDuration(infosIntervalDeparturesTimes?.details?.minInterval ?? 0)}{" - "}
+                        Menor intervalo: {Utils.formatFriendlyDuration(infosIntervalDeparturesTimes?.details?.minInterval ?? 0)}{" - "}
                         incidência: {infosIntervalDeparturesTimes?.frequencyOccurrenceInterval?.[1] ?? 0} vezes
                       </>
                     ].map((item, i) => (

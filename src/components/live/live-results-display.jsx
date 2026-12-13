@@ -1,6 +1,6 @@
 import moment from "moment";
-import Util from "../../lib/Util.jsx";
-import Weather from "../weather/weather.jsx";
+import Utils from "@/lib/classes/Utils.js";
+import Weather from "@/components/weather/weather.jsx";
 import { AlertInfoConfigSomeDepartureStart, AlertInfoFeature, AnyBusProximityError, LiveGeneralError, LoadingDeparturePoints, SelectOneDeparturePoint } from "./live-infos.jsx";
 import LiveListSingleLine from "./live-list-single-line.jsx";
 import LiveListResults from "./live-list-results.jsx";
@@ -34,7 +34,7 @@ const LiveResultsDisplay = (
           <div className={"d-flex align-items-center justify-content-between gap-3"}>
             <div className={"d-flex flex-column gap-0 mb-3 flex-grow-1 flex-shrink-1"}>
               <span className={"text-muted text-small"}>Local</span>
-              <span>{Util.renderText(departurePointSelected?.["title"])}</span>
+              <span>{Utils.renderText(departurePointSelected?.["title"])}</span>
             </div>
 
             <LiveLinesAtPoint data={data} departurePointSelected={departurePointSelected} />
@@ -47,12 +47,12 @@ const LiveResultsDisplay = (
               <div className={"d-flex gap-3 flex-wrap mb-3"}>
                 <div className={"d-flex flex-column gap-0 mb-3"}>
                   <span className={"text-muted text-small"}>Atualizado</span>
-                  <span>{moment.isMoment(datetimeOriginalFetch) ? Util.diffToHuman(datetimeOriginalFetch) : "-"}</span>
+                  <span>{moment.isMoment(datetimeOriginalFetch) ? Utils.diffToHuman(datetimeOriginalFetch) : "-"}</span>
                 </div>
 
                 <div className={"d-flex flex-column gap-0 mb-3"}>
                   <span className={"text-muted text-small"}>Agora são</span>
-                  <span>{Util.renderText(moment.isMoment(now) ? now.format("HH:mm:ss") : "-")}</span>
+                  <span>{Utils.renderText(moment.isMoment(now) ? now.format("HH:mm:ss") : "-")}</span>
                 </div>
               </div>
 

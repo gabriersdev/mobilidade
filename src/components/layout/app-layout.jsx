@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import {Nav, BreadcrumbApp, Main, Footer} from "../index.d.ts";
+import {Nav, BreadcrumbApp, Main, Footer} from "@/components/index.d.ts";
 import ScrollToTopButton from "./scroll-to-top-button.jsx";
 
 const AppLayout = ({children}) => (

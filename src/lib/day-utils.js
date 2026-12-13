@@ -1,4 +1,4 @@
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 import {normalize} from "./string-utils.js";
 import {getCurrentDayGroupName} from "./holiday-utils.js";
 

@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useState} from 'react';
 import {useLocation} from 'react-router-dom';
 
-import Util from '@/lib/Util.jsx';
-import apiClient from "@/assets/axios-config.js";
+import Utils from '@/lib/classes/Utils.js';
+import apiClient from "@/lib/axios-config.js";
 
 const GENERIC_ERROR = "Ocorreu um erro na consulta do Guia. Aguarde alguns minutos e tente novamente mais tarde.";
 
@@ -75,7 +75,7 @@ export const useGuide = () => {
   }, [fetchData]);
   
   useEffect(() => {
-    const searchDPId = Util.getSearchParamId(location);
+    const searchDPId = Utils.getSearchParamId(location);
     if (searchDPId !== null && Object.keys(originalData).length > 0) {
       if (typeof searchDPId === 'string' && searchDPId.endsWith("S")) {
         // const physicalId = +searchDPId.match(/\\d/g).join("");

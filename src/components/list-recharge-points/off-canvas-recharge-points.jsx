@@ -1,5 +1,5 @@
 import {useContext} from "react";
-import Util from "@//lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import Offcanvas from "react-bootstrap/Offcanvas";
 import {RechargeContext} from "@/components/list-recharge-points/recharge-points-context.jsx";
 
@@ -29,7 +29,7 @@ const OffCanvasRechargePoints = () => {
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyDLVLgUmpHx7VfSA0qTMhYdKW1SVXKFTak&q=${Util.convertToSafeText(rechargePointOffCanvas.address)}`}>
+            src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyDLVLgUmpHx7VfSA0qTMhYdKW1SVXKFTak&q=${Utils.convertToSafeText(rechargePointOffCanvas.address)}`}>
           </iframe>
           <a className={"link-opacity-100 d-flex gap-1 align-items-center mt-2"} style={{textDecoration: 'none'}}
              href={rechargePointOffCanvas.link}

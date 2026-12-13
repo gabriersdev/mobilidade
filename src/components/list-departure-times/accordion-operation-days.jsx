@@ -2,7 +2,7 @@ import {useContext, useEffect, useState} from "react";
 import Accordion from "@/components/ui/accordion/accordion.jsx";
 import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
 import {TimeContext} from "@/components/list-departure-times/departure-time-context.jsx";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import AccordionOperationDayItem from "./accordion-operation-day-item.jsx";
 
 function AccordionOperationDays() {
@@ -19,10 +19,10 @@ function AccordionOperationDays() {
       
       const daysForDirection = uniqueDaysForDirection[index];
       const convertedDayNames = await Promise.all(
-        daysForDirection.map((day) => Util.convertNumberToDay(day))
+        daysForDirection.map((day) => Utils.convertNumberToDay(day))
       );
       
-      const defaultIndex = await Util.getBestMatchDayIndex(daysForDirection, scope);
+      const defaultIndex = await Utils.getBestMatchDayIndex(daysForDirection, scope);
       const newDefaultKey = defaultIndex !== -1 ? [defaultIndex.toString()] : [];
       
       if (isCancelled) return;

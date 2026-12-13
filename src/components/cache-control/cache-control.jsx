@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {DropdownButton, DropdownItem} from "react-bootstrap";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import CacheManagerModal from "./cache-manager-modal.jsx";
 import StorageManagerModal from "./storage-manager-modal.jsx";
 
@@ -123,7 +123,7 @@ export default function CacheControl() {
           Gerenciar dados e configurações
         </DropdownItem>
         <DropdownItem onClick={() => {
-          Util.clearServiceWorker();
+          Utils.clearServiceWorker();
           window.location.reload();
         }}>
           Limpar cache geral

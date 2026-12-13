@@ -1,6 +1,6 @@
 import {useEffect} from 'react';
 import {useParams} from 'react-router-dom';
-import AnimatedComponents from '../../components/ui/animated-component/animated-component.jsx';
+import AnimatedComponents from '@/components/ui/animated-component/animated-component.jsx';
 import NewsList from './news-list.jsx';
 import NewsDetail from './news-detail.jsx';
 

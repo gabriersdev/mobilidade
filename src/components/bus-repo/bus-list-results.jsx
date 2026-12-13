@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
-import Grid from '../ui/grid/grid.jsx';
-import Card from '../ui/card/card.jsx';
+import Grid from '@/components/ui/grid/grid.jsx';
+import Card from '@/components/ui/card/card.jsx';
 import BusCard from './bus-card.jsx';
 import {Col} from 'react-bootstrap';
 import {useState, useEffect} from 'react';
-import PaginationWithItems from '../pagination-with-items/pagination-with-items.jsx';
+import PaginationWithItems from '@/components/pagination-with-items/pagination-with-items.jsx';
 
 export default function BusListResults({loading, error, vehicles}) {
   const [currentPage, setCurrentPage] = useState(1);

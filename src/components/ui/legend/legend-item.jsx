@@ -2,7 +2,7 @@ import {useState, forwardRef} from "react";
 import PropTypes from "prop-types";
 import {Badge} from "react-bootstrap";
 
-import data from "@/assets/data.js";
+import data from "@/resources/data.js";
 
 const LegendItem = forwardRef(({item, i, ...props}, ref) => {
   const [clamp, setClamp] = useState(false);

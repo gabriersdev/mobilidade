@@ -1,4 +1,4 @@
-import {vehiclePropertiesImagesSRC} from "@/assets/resources.js";
+import {vehiclePropertiesImagesSRC} from "@/resources/resources.js";
 import {Image} from "react-bootstrap";
 
 export default function VehiclePropertiesImages({vehicle}) {

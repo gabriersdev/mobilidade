@@ -3,7 +3,7 @@ import {useEffect, useState, useCallback} from "react";
 import {Link, useParams} from "react-router-dom";
 import {Button, ListGroup, Placeholder} from "react-bootstrap";
 
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import Alert from "@/components/ui/alert/alert.jsx";
 import Title from "@/components/ui/title/title.jsx";
 import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
@@ -11,8 +11,8 @@ import AnimatedComponents from "@/components/ui/animated-component/animated-comp
 import PaginationWithItems from "@/components/pagination-with-items/pagination-with-items.jsx";
 
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
-import {dateConfigs} from "@/assets/resources.js";
-import apiClient from "@/assets/axios-config.js";
+import {dateConfigs} from "@/resources/resources.js";
+import apiClient from "@/lib/axios-config.js";
 import {useHistoryData} from "@/hooks/use-history-data.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
@@ -26,14 +26,14 @@ export default function HistoryDepartureTimes() {
   const [currentPage, setCurrentPage] = useState(1);
   
   const fetchHistoryFn = useCallback(() => apiClient.get(`/history/lines/${id || "-1"}`), [id]);
-  const {error, loaded, data, lineData} = useHistoryData(Util.checkIsValid(id) ? id : null, fetchHistoryFn);
+  const {error, loaded, data, lineData} = useHistoryData(Utils.checkIsValid(id) ? id : null, fetchHistoryFn);
   
   const handlePageChange = (page) => {
     setCurrentPage(page);
   };
   
   useEffect(() => {
-    if (!Util.checkIsValid(id)) return;
+    if (!Utils.checkIsValid(id)) return;
   }, [id]);
   
   useEffect(() => {
@@ -57,8 +57,8 @@ export default function HistoryDepartureTimes() {
           const updateMoment = updateDateStr ? moment(updateDateStr, "YYYY-MM-DD") : moment();
 
           return (
-            <ListGroup.Item as={Link} className={index !== 0 && (index % 10) !== 0 ? "border-top-0" : "border-top"} to={`/history/departure-times/${id || 0}/${Util.renderText(updateMoment.format("YYYY[X]MM[X]DD"))}`} key={index}>
-              <span className={"d-block text-primary"}>{Util.renderText(Util.diffToHuman(updateMoment))}</span>
+            <ListGroup.Item as={Link} className={index !== 0 && (index % 10) !== 0 ? "border-top-0" : "border-top"} to={`/history/departure-times/${id || 0}/${Utils.renderText(updateMoment.format("YYYY[X]MM[X]DD"))}`} key={index}>
+              <span className={"d-block text-primary"}>{Utils.renderText(Utils.diffToHuman(updateMoment))}</span>
               <span className={"text-body-tertiary"}>{item?.["count_departure_times"]} horários atualizados</span>
             </ListGroup.Item>
           );
@@ -67,7 +67,7 @@ export default function HistoryDepartureTimes() {
     }
   }, [data]);
   
-  if (!Util.checkIsValid(id)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
+  if (!Utils.checkIsValid(id)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
   
   if (loaded) {
     return (

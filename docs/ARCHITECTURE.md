@@ -17,9 +17,10 @@ A estrutura de diretórios do projeto é a seguinte:
   - `pages/`: Contém os componentes de nível superior para cada página.
   - `components/`: Contém componentes de UI reutilizáveis.
   - `hooks/`: Contém hooks customizados do React.
-  - `lib/`: Contém a lógica de negócios e utilitários.
+  - `lib/`: Contém a lógica de negócios, serviços/clientes (`axios-config.js`, `socket.js`, `bus-repo-service.js`) e utilitários.
+    - `classes/`: Contém classes utilitárias e de conversão (`Utils.js`, `ReactUtils.jsx`, `Convert.js`).
+  - `resources/`: Contém dados estáticos, mocks, configurações e coleções de domínio (notícias, feriados, empresas, opções, etc.).
   - `styles/`: Contém os estilos da aplicação.
-  - `assets/`: Contém ativos estáticos como imagens e fontes.
 - `public/`: Contém os ativos estáticos que são servidos diretamente pelo servidor web.
 - `docs/`: Contém a documentação do projeto.
 
@@ -52,9 +53,9 @@ O processo de build do projeto é gerenciado pelo Vite, utilizando internamente 
 
 ## Subsistema de Calendário, Feriados e Exceções Operacionais
 
-A camada de inteligência temporal e de quadro de horários da aplicação é organizada de maneira modular sob `src/assets/holidays/` e consumida através de utilitários em `src/lib/holiday-utils.js`:
+A camada de inteligência temporal e de quadro de horários da aplicação é organizada de maneira modular sob `src/resources/holidays/` e consumida através de utilitários em `src/lib/holiday-utils.js`:
 
-- `src/assets/holidays/`:
+- `src/resources/holidays/`:
   - `national.js`: Feriados nacionais fixos e de abrangência universal.
   - `state.js`: Feriados de nível estadual (ex: Minas Gerais).
   - `regional.js`: Feriados municipais e metropolitanos estruturados por cidade (`city`) e linhas afetadas.

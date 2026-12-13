@@ -4,8 +4,8 @@ import PropTypes from "prop-types";
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 
-import Title from "../ui/title/title.jsx";
-import Util from "../../lib/Util.jsx";
+import Title from "@/components/ui/title/title.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import LiveShowItem from "./live-show-item.jsx";
 
 const NextDeparture = ({times, lineId}) => {
@@ -31,10 +31,10 @@ const NextDeparture = ({times, lineId}) => {
       {times.map((q, j, self) => (
         <i className={"fst-normal"} key={j}>
           {j === self.length - 1 && j !== 0 && "e "}
-          {Util.diffToHuman(q?.["expected_arrival_time"]).match(/\w*\s\d{2}\s\w*/) ? (
-            <>{Util.diffToHuman(q?.["expected_arrival_time"])} {" - às "}</>
+          {Utils.diffToHuman(q?.["expected_arrival_time"]).match(/\w*\s\d{2}\s\w*/) ? (
+            <>{Utils.diffToHuman(q?.["expected_arrival_time"])} {" - às "}</>
           ) : "às "}
-          {Util.renderText(moment(q?.["expected_arrival_time"])?.format("HH:mm"))}
+          {Utils.renderText(moment(q?.["expected_arrival_time"])?.format("HH:mm"))}
           {j === self.length - 1 && "."}
           {j !== self.length - 1 && j === 0 && self.length - 1 !== 0 && ","}
         </i>
@@ -70,14 +70,14 @@ const LiveListItem = ({d, i, configs, getNextDepartureTimes}) => {
               <div className={"d-flex gap-2"}>
                 <Title type={"h3"} classX=" text-primary fs-3 fw-medium inter m-0 p-0 d-flex flex-column gap-1">
                   {
-                    parseInt(d?.["direction"] ?? "-1") === 1 ? (`${Util.renderText(d?.["departure_location"] ?? "")} ⇄ ${Util.renderText(d?.["destination_location"] ?? "")}`) :
-                      parseInt(d?.["direction"] ?? "-1") === 0 ? (`${Util.renderText(d?.["departure_location"] ?? "")} ⇄ ${Util.renderText(d?.["destination_location"] ?? "")}`) :
-                        parseInt(d?.["direction"] ?? "-1") === 2 ? (`${Util.renderText(d?.["destination_location"] ?? "")} ⇄ ${Util.renderText(d?.["departure_location"] ?? "")}`) : ""
+                    parseInt(d?.["direction"] ?? "-1") === 1 ? (`${Utils.renderText(d?.["departure_location"] ?? "")} ⇄ ${Utils.renderText(d?.["destination_location"] ?? "")}`) :
+                      parseInt(d?.["direction"] ?? "-1") === 0 ? (`${Utils.renderText(d?.["departure_location"] ?? "")} ⇄ ${Utils.renderText(d?.["destination_location"] ?? "")}`) :
+                        parseInt(d?.["direction"] ?? "-1") === 2 ? (`${Utils.renderText(d?.["destination_location"] ?? "")} ⇄ ${Utils.renderText(d?.["departure_location"] ?? "")}`) : ""
                   }
                   <span>
                       {configs?.["showAdditionalInfo"] && (
                         <span className={"fs-initial d-flex flex-wrap gap-1 opacity-75"}>
-                          <i className={"fst-normal text-small"}>Sentido {Util.directionToText(d?.["direction"] ?? -1)?.toLowerCase()}.</i>
+                          <i className={"fst-normal text-small"}>Sentido {Utils.directionToText(d?.["direction"] ?? -1)?.toLowerCase()}.</i>
                           <i className={"fst-normal text-small"}>Partida às {moment(d?.["departure_time_trip"]).format("HH:mm")}.</i>
                         </span>
                       )}
@@ -85,7 +85,7 @@ const LiveListItem = ({d, i, configs, getNextDepartureTimes}) => {
                 </Title>
                 
                 <div className={"d-flex align-items-start justify-content-center gap-1 mt-1"}>
-                  {configs?.["showAdditionalInfo"] && Util.getTodayHolidayData() && (
+                  {configs?.["showAdditionalInfo"] && Utils.getTodayHolidayData() && (
                     <OverlayTrigger overlay={<Tooltip><p className={"m-0 p-0 text-small text-balance line-clamp-3"}>A linha está operando no horário de domingo e feriado. O horário possui observações.</p></Tooltip>}>
                       <i className="bi bi-exclamation-circle-fill text-"></i>
                     </OverlayTrigger>

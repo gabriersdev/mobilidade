@@ -1,7 +1,7 @@
 import {useEffect, useState, useMemo} from "react";
 import PropTypes from "prop-types";
 import {OverlayTrigger, Tooltip} from "react-bootstrap";
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 
 export default function LiveLinesAtPoint({data, departurePointSelected}) {
   const [allLines, setAllLines] = useState([]);

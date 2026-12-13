@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types';
-import Accordion from '../ui/accordion/accordion.jsx';
+import Accordion from '@/components/ui/accordion/accordion.jsx';
 import OffCanvasDepartureTimes from './off-canvas-departure-times.jsx';
 import DirectionAccordionItem from './direction-accordion-item.jsx';
 

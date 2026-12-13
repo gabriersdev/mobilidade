@@ -2,14 +2,14 @@ import {useEffect, useState} from "react";
 import {Placeholder} from "react-bootstrap";
 import PropTypes from "prop-types";
 import useDepartureTimes from "./use-departure-times.js";
-import Alert from "../ui/alert/alert.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
 import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
 import {DepartureTimeContext} from "./departure-time-context.jsx";
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {AnimatePresence} from "framer-motion";
-import AnimatedComponent from "../ui/animated-component/animated-component.jsx";
+import AnimatedComponent from "@/components/ui/animated-component/animated-component.jsx";
 import Intermediate from "./intermediate.jsx";
-import AnimatedComponents from "../ui/animated-component/animated-components.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import Moment from "moment";
 
 const ListDepartureTimes = ({line_id, departure_location, destination_location, variant, scope}) => {
@@ -32,7 +32,7 @@ const ListDepartureTimes = ({line_id, departure_location, destination_location, 
           const result = await Promise.all(uniqueDaysForDirection.map(async directionItems => {
             const dayPairs = await Promise.all(
               directionItems.map(async i => {
-                const dayName = await Util.convertNumberToDay(i);
+                const dayName = await Utils.convertNumberToDay(i);
                 // Validação para evitar erro com 'null' ou 'undefined' no localeCompare
                 if (!dayName) {
                   throw new Error(`Falha ao converter o dia para o número: ${i}`);

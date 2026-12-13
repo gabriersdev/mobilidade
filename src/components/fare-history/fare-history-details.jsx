@@ -1,5 +1,5 @@
 import {ListGroup} from 'react-bootstrap';
-import Util from '@/lib/Util.jsx';
+import Utils from '@/lib/classes/Utils.js';
 
 export default function FareHistoryDetails({fare, lastModified}) {
   return (
@@ -7,7 +7,7 @@ export default function FareHistoryDetails({fare, lastModified}) {
       <ListGroup.Item>
         <span className="d-block text-primary">BRL {fare?.toString()?.replace(".", ",")}</span>
         <span className="text-body-tertiary">
-          Tarifa atualizada em {Util.renderText(Util.safeParseDate(lastModified?.toString()).format("DD/MM/YYYY"))}
+          Tarifa atualizada em {Utils.renderText(Utils.safeParseDate(lastModified?.toString()).format("DD/MM/YYYY"))}
         </span>
       </ListGroup.Item>
     </ListGroup>

@@ -1,4 +1,4 @@
-import Banner from "../templates/banner/banner.jsx";
+import Banner from "@/components/templates/banner/banner.jsx";
 
 function NewsBanner() {
   return (

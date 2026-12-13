@@ -1,5 +1,5 @@
 import axios from 'axios';
-import config from '@/assets/config.js';
+import config from '@/resources/config.js';
 
 /**
  * Service para interagir com o repositório de veículos.

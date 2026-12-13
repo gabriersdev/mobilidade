@@ -1,6 +1,6 @@
 import {readdir} from 'fs/promises';
 import path from 'path';
-import {ignoreList} from '../assets/ignore-list.js';
+import {ignoreList} from '../resources/ignore-list.js';
 
 export async function* getFiles(dir) {
   const dirents = await readdir(dir, {withFileTypes: true});

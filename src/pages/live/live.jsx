@@ -9,7 +9,7 @@ import LiveResultsDisplay from "@/components/live/live-results-display.jsx";
 import {LiveConfigs} from "@/components/live/live-configs.jsx";
 
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 

@@ -2,7 +2,7 @@ import {useLocation} from 'react-router-dom';
 import {Placeholder} from 'react-bootstrap';
 
 import bcAll from '@/components/breadcrumb-app/breadcrumb-context.jsx';
-import {labelMap} from "@/assets/resources.js";
+import {labelMap} from "@/resources/resources.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 

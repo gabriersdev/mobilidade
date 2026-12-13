@@ -1,6 +1,6 @@
 import {Link} from "react-router-dom";
 import {Badge} from "react-bootstrap";
-import {footerLinks, navLinks} from "@/assets/resources.js";
+import {footerLinks, navLinks} from "@/resources/resources.js";
 
 const PageLinks = () => {
   const otherPages = navLinks.filter(navLink =>

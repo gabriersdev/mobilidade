@@ -1,8 +1,8 @@
 import PropTypes from "prop-types";
 import {Link} from "react-router-dom";
 import {Badge, Image, OverlayTrigger, Tooltip} from "react-bootstrap";
-import Card from "../ui/card/card.jsx";
-import Util from "../../lib/Util.jsx";
+import Card from "@/components/ui/card/card.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const LatestNewsItem = ({ns}) => {
   return (
@@ -44,7 +44,7 @@ const LatestNewsItem = ({ns}) => {
         </div>
       </Link>
       <Card title={ns.title.replace(/</g, "")} subtitle={ns.resume} link={`/news/${ns.id}`}>
-        {typeof ns.resume === "string" ? (Util.renderText(ns.content.toString().replace(/<\/?>/, ""))) : ns.content.map((item, i) => (<p key={i}>{Util.renderText(item)}</p>))}
+        {typeof ns.resume === "string" ? (Utils.renderText(ns.content.toString().replace(/<\/?>/, ""))) : ns.content.map((item, i) => (<p key={i}>{Utils.renderText(item)}</p>))}
       </Card>
     </div>
   )

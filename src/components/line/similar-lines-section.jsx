@@ -1,5 +1,5 @@
-import Title from '../ui/title/title.jsx';
-import GetAndListLines from '../get-and-list-lines/get-and-list-lines.jsx';
+import Title from '@/components/ui/title/title.jsx';
+import GetAndListLines from '@/components/get-and-list-lines/get-and-list-lines.jsx';
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
 
 const SimilarLinesSection = ({line}) => (

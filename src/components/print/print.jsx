@@ -1,8 +1,8 @@
 import {useCallback, useEffect, useState} from "react";
 import PropTypes from "prop-types";
 
-import ToastComponent from "../ui/toast/toast.jsx";
-import GenericModal from "../ui/modal/modal.jsx";
+import ToastComponent from "@/components/ui/toast/toast.jsx";
+import GenericModal from "@/components/ui/modal/modal.jsx";
 import PrintButton from "./PrintButton.jsx";
 
 import {generateHtmlContent} from "./html-generator.js";

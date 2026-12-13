@@ -1,5 +1,5 @@
 import {useEffect} from 'react'
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 import Title from "@/components/ui/title/title.jsx";
 import GetAndListLines from "@/components/get-and-list-lines/get-and-list-lines.jsx";
@@ -12,7 +12,7 @@ const Development = () => {
   
   useEffect(() => {
     document.title = "Mobilidade - Desenvolvimento";
-    Util.updateActiveLink();
+    Utils.updateActiveLink();
     setLabel("development", "Desenvolvimento");
   }, [])
   

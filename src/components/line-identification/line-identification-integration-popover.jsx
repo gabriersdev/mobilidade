@@ -1,6 +1,6 @@
 import {Button, ListGroup, ListGroupItem, Popover} from "react-bootstrap";
 import {Link} from "react-router-dom";
-import {currentTableFares, linesWithManualIntegration} from "@/assets/resources.js";
+import {currentTableFares, linesWithManualIntegration} from "@/resources/resources.js";
 import {forwardRef} from "react";
 import PropTypes from "prop-types";
 

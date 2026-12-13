@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
-import Title from '../ui/title/title.jsx';
-import ListRechargePoints from '../list-recharge-points/list-recharge-points.jsx';
+import Title from '@/components/ui/title/title.jsx';
+import ListRechargePoints from '@/components/list-recharge-points/list-recharge-points.jsx';
 
 function RechargePointsSection({line}) {
   return (

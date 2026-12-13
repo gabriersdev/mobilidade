@@ -1,8 +1,8 @@
 import {useEffect, useRef, useState} from "react";
 import moment from "moment";
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {useLocation} from "react-router-dom";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 import {useLiveConfigs} from "./use-live-configs.js";
 import {useWakeLock} from "./use-wake-lock.js";
 import {useLiveData} from "./use-live-data.js";
@@ -63,7 +63,7 @@ const useLiveComponent = () => {
   }, [lines, departurePoints, lineSelected, fetchInitialData]);
   
   useEffect(() => {
-    const id = Util.getSearchParamId(location);
+    const id = Utils.getSearchParamId(location);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (id !== null) setSearchDPId(id);
   }, [location]);
@@ -91,7 +91,7 @@ const useLiveComponent = () => {
   
   useEffect(() => {
     document.title = "Mobilidade - Ao Vivo";
-    Util.updateActiveLink();
+    Utils.updateActiveLink();
     
     let int = setInterval(() => {
       setNow(moment());

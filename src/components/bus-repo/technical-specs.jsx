@@ -1,6 +1,6 @@
 import {Col, Row, Table} from 'react-bootstrap';
 import Title from '@/components/ui/title/title.jsx';
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 export default function TechnicalSpecs({vehicle}) {
   const techSpecsData = [
@@ -42,8 +42,8 @@ export default function TechnicalSpecs({vehicle}) {
                 <tbody>
                 {techSpecsData.map((spec, index) => (
                   <tr key={index}>
-                    <th className="text-body-secondary w-50 fw-medium">{Util.renderText(spec.label)}</th>
-                    <td>{Util.renderText(spec.value)}</td>
+                    <th className="text-body-secondary w-50 fw-medium">{Utils.renderText(spec.label)}</th>
+                    <td>{Utils.renderText(spec.value)}</td>
                   </tr>
                 ))}
                 </tbody>
@@ -62,8 +62,8 @@ export default function TechnicalSpecs({vehicle}) {
                 <tbody>
                 {comfortSpecsData.map((spec, index) => (
                   <tr key={index}>
-                    <th className="text-body-secondary w-50 fw-medium">{Util.renderText(spec.label)}</th>
-                    <td>{Util.renderText(spec.value)}</td>
+                    <th className="text-body-secondary w-50 fw-medium">{Utils.renderText(spec.label)}</th>
+                    <td>{Utils.renderText(spec.value)}</td>
                   </tr>
                 ))}
                 </tbody>

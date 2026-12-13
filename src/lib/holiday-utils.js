@@ -1,6 +1,6 @@
 import moment from 'moment';
-import {getAllHolidays, getVacation} from "@/assets/holidays.js";
-import {getAllExceptions} from "@/assets/holidays/exceptions.js";
+import {getAllHolidays, getVacation} from "@/resources/holidays.js";
+import {getAllExceptions} from "@/resources/holidays/exceptions.js";
 
 /**
  * Normalizes text removing accents, lowercase and trimming.

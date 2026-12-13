@@ -1,7 +1,7 @@
 import {useContext} from "react";
 import PropTypes from "prop-types";
 import {Badge} from "react-bootstrap";
-import data from "../../assets/data.js";
+import data from "@/resources/data.js";
 import {TimeContext} from "./departure-time-context.jsx";
 import DepartureTimeIndicator from "./departure-time-indicator.jsx";
 

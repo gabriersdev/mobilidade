@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect } from "react";
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import moment from "moment";
 
 export const useLiveData = (departurePointSelected) => {
@@ -24,8 +24,8 @@ export const useLiveData = (departurePointSelected) => {
       setLines(c.data.map(c => {
         return {
           id: c?.["line_id"] ?? -1,
-          title: Util.renderText((c?.["line_number"] + " - ") + (c?.["line_name"] ?? "")),
-          name: Util.renderText(c?.["departure_location"] + " ⇄ " + c?.["destination_location"])
+          title: Utils.renderText((c?.["line_number"] + " - ") + (c?.["line_name"] ?? "")),
+          name: Utils.renderText(c?.["departure_location"] + " ⇄ " + c?.["destination_location"])
         }
       }));
     }).catch((error) => {
@@ -55,13 +55,13 @@ export const useLiveData = (departurePointSelected) => {
       const axiosNextDepartureTimes = response?.[1]?.[0]?.[0]?.["@out"];
       
       if (Array.isArray(axiosMainData)) {
-        setData(JSON.parse(JSON.stringify(axiosMainData)).map(Util.parseDatetimeTimezone));
+        setData(JSON.parse(JSON.stringify(axiosMainData)).map(Utils.parseDatetimeTimezone));
       } else {
         setData([]);
       }
       
       if (axiosNextDepartureTimes && Array.isArray(JSON.parse(axiosNextDepartureTimes))) {
-        setDataNextDepartureTimes(JSON.parse(axiosNextDepartureTimes).map(Util.parseDatetimeTimezone));
+        setDataNextDepartureTimes(JSON.parse(axiosNextDepartureTimes).map(Utils.parseDatetimeTimezone));
       } else {
         setDataNextDepartureTimes([]);
       }

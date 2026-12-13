@@ -1,5 +1,5 @@
 import {useState, useEffect} from 'react';
-import apiClient from '@/assets/axios-config.js';
+import apiClient from '@/lib/axios-config.js';
 
 export const useLineData = (id) => {
   const [data, setData] = useState([]);

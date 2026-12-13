@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {Button, Col, Form, OverlayTrigger, Popover, PopoverBody, PopoverHeader, Row} from 'react-bootstrap';
-import GenericCombobox from '../ui/combo-box/combo-box.jsx';
-import FilterItem from '../line/filter-item.jsx';
+import GenericCombobox from '@/components/ui/combo-box/combo-box.jsx';
+import FilterItem from '@/components/line/filter-item.jsx';
 
 export default function BusFilters({filters, onChange}) {
   const [searchHistory, setSearchHistory] = useState([]);

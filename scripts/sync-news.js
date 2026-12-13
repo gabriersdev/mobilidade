@@ -51,7 +51,7 @@ async function loadNewsItems(newsDir, newsFiles) {
 }
 
 async function syncNews() {
-  const newsDir = path.resolve(__dirname, "../src/assets/news");
+  const newsDir = path.resolve(__dirname, "../src/resources/news");
   const outputDir = path.resolve(__dirname, "../public/news-management");
   const outputPath = path.join(outputDir, "news.json");
 

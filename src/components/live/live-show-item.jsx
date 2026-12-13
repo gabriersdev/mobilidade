@@ -1,8 +1,8 @@
 import moment from "moment";
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {useCallback, useEffect, useRef, useState} from "react";
 import PropTypes from "prop-types";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 
@@ -70,7 +70,7 @@ export default function LiveShowItem({d, configs}) {
           <div>
             <span>{textOrderDeparturePoint((d?.["order_departure_point"] ?? -1))}</span>
             <span>{" "}</span>
-            <span>{Util.diffToHuman(moment(d?.["expected_arrival_time"]))}</span>
+            <span>{Utils.diffToHuman(moment(d?.["expected_arrival_time"]))}</span>
           </div>
         ) : (
           <div>

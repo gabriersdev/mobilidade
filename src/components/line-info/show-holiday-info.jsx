@@ -1,11 +1,11 @@
-import Util from "../../lib/Util.jsx";
-import Alert from "../ui/alert/alert.jsx";
+import Utils from "@/lib/classes/Utils.js";
+import Alert from "@/components/ui/alert/alert.jsx";
 import PropTypes from "prop-types";
 
 export default function ShowHolidayInfo({line, scope}) {
   const lineTarget = line || scope;
-  const data = Util.getTodayHolidayData(lineTarget);
-  const vacation = Util.getTodayVacationData();
+  const data = Utils.getTodayHolidayData(lineTarget);
+  const vacation = Utils.getTodayVacationData();
   
   if (data) {
     const targetSchedule = data.scheduleTarget === "sábado"

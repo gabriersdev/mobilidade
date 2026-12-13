@@ -1,8 +1,8 @@
 import {forwardRef} from 'react';
 import PropTypes from 'prop-types';
-import Title from '../ui/title/title.jsx';
-import Print from '../print/print.jsx';
-import {ListDeparturePoints} from '../list-departure-points/list-departure-points.jsx';
+import Title from '@/components/ui/title/title.jsx';
+import Print from '@/components/print/print.jsx';
+import {ListDeparturePoints} from '@/components/list-departure-points/list-departure-points.jsx';
 
 const DeparturePointsSection = forwardRef(({line}, ref) => (
   <section id="paradas" ref={ref} className="pt-3">

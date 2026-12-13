@@ -3,8 +3,8 @@ import PropTypes from "prop-types";
 import moment from "moment";
 import {Badge, Table as BootstrapTable} from "react-bootstrap";
 
-import data from "../../assets/data.js";
-import {ThemeContext} from "../ui/theme-context/theme-context-obj.js";
+import data from "@/resources/data.js";
+import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
 import {TimeContext} from "./departure-time-context.jsx";
 
 // Componente para a lógica de 'Próximo' e 'Avançar' que precisa de atualização em tempo real

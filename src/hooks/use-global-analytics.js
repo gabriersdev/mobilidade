@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import axios from 'axios';
-import config from '@/assets/config.js';
+import config from '@/resources/config.js';
 import {useLocation} from 'react-router-dom';
 
 export const useGlobalAnalytics = () => {

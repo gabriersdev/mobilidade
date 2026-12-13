@@ -37,7 +37,9 @@ const CompanyDetail = () => {
       <div className="mb-3">
         <LineIdentificationCompanyLogo companyId={id}/>
       </div>
+      
       <span className="text-body-secondary">Companhia</span>
+      
       <div>
         <Title classX="fs-3 d-inline text-body mt-1 p-0 d-block">
           <span className="text-balance" style={{fontSize: 'inherit'}}>
@@ -45,50 +47,75 @@ const CompanyDetail = () => {
           </span>
         </Title>
       </div>
+      
       <section className="d-flex gap-4 gap-md-5 mt-5 flex-column">
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Contato</span>
           <span>{data.contact || 'Informação não cadastrada.'}</span>
         </div>
+        
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Canal de reclamações</span>
           <Link to={data.report_contact} rel="noreferrer noopener" target={"_blank"}>
             {new URL(data.report_contact).origin?.replace(/(https:\/\/w*)/g, '').replace(/^\./, '') || 'Informação não cadastrada.'}
           </Link>
         </div>
+        
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Observações</span>
           <span>
             {countLines ? `${countLines} ${countLines > 1 ? 'linhas' : 'linha'} operadas pela companhia.` : 'Opera linhas de transporte público no estado de Minas Gerais.'}
           </span>
         </div>
+        
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Linhas</span>
-          <div className="d-flex flex-wrap gap-2">
-            {lines.map((line) => (
-              <Badge
-                key={line.line_id}
-                pill
-                as={Link}
-                to={`/lines/${line.line_id}`}
-                className="rounded-5 text-decoration-none"
-                style={{letterSpacing: '0.5px'}}
-              >
-                N.º {line.line_number}
-              </Badge>
-            ))}
-          </div>
+          
+          {
+            lines.length === 0 ? (
+              <>
+                Nenhuma linha ativa vinculada à essa companhia foi encontrada.
+              </>
+            ) : (
+              <div className="d-flex flex-wrap gap-2">
+                {lines.map((line) => (
+                  <Badge
+                    key={line.line_id}
+                    pill
+                    as={Link}
+                    to={`/lines/${line.line_id}`}
+                    className="rounded-5 text-decoration-none"
+                    style={{letterSpacing: '0.5px'}}
+                  >
+                    N.º {line.line_number}
+                  </Badge>
+                ))}
+              </div>
+            )
+          }
         </div>
-        {vehicles && vehicles.length > 0 && (
-          <div className="d-flex flex-column gap-1">
-            <span className="text-body-tertiary">Veículos</span>
-            <div className="d-flex flex-wrap gap-2">
-              {vehicles.map((vehicle) => (
-                <VehicleBadge key={vehicle.id} vehicle={vehicle} />
-              ))}
+        
+        <div>
+          {vehicles && vehicles.length > 0 && (
+            <div className="d-flex flex-column gap-1">
+              <span className="text-body-tertiary">Veículos</span>
+              
+              {
+                vehicles.length === 0 ? (
+                  <>
+                    Nenhum veículo vinculado à essa companhia foi encontrado.
+                  </>
+                ) : (
+                  <div className="d-flex flex-wrap gap-2">
+                    {vehicles.map((vehicle) => (
+                      <VehicleBadge key={vehicle.id} vehicle={vehicle}/>
+                    ))}
+                  </div>
+                )
+              }
             </div>
-          </div>
-        )}
+          )}
+        </div>
       </section>
     </AnimatedComponents>
   );

@@ -1,7 +1,7 @@
 import {Spinner} from "react-bootstrap";
 
-import Alert from "../ui/alert/alert.jsx";
-import AnimatedComponents from "../ui/animated-component/animated-components.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 
 export function LoadingDeparturePoints() {
   return (

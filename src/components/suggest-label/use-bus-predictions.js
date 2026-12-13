@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useState} from 'react';
 import moment from 'moment';
 
-import Util from '@/lib/Util.jsx';
+import Utils from '@/lib/classes/Utils.js';
 import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
 
 export const useBusPredictions = (selectedStop) => {
@@ -26,7 +26,7 @@ export const useBusPredictions = (selectedStop) => {
       if (Date.now() - subscribedAt < 800) return; // Ignore old in-flight packets
       try {
         const axiosMainData = response?.[0]?.[0]?.[0]?.["get_arrival_predictions(?, ?)"];
-        setData(Array.isArray(axiosMainData) ? JSON.parse(JSON.stringify(axiosMainData)).map(Util.parseDatetimeTimezone) : []);
+        setData(Array.isArray(axiosMainData) ? JSON.parse(JSON.stringify(axiosMainData)).map(Utils.parseDatetimeTimezone) : []);
         setLastUpdate(moment());
       } catch (error) {
         console.error("Error processing predictions data from socket:", error);

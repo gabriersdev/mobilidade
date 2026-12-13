@@ -6,7 +6,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const PROJECT_ROOT = path.resolve(__dirname, "..");
-const NEWS_DIR = path.join(PROJECT_ROOT, "src", "assets", "news");
+const NEWS_DIR = path.join(PROJECT_ROOT, "src", "resources", "news");
 const PUBLIC_NEWS_IMAGES_DIR = path.join(PROJECT_ROOT, "public", "news");
 const MANAGEMENT_DIR = path.join(PROJECT_ROOT, "public", "news-management");
 const NEWS_JSON_PATH = path.join(MANAGEMENT_DIR, "news.json");
@@ -205,7 +205,7 @@ async function deleteNewsItem(id) {
 
   const targetPath = path.join(NEWS_DIR, `${numericId}.js`);
   if (!fs.existsSync(targetPath)) {
-    throw new Error(`Arquivo src/assets/news/${numericId}.js não encontrado.`);
+    throw new Error(`Arquivo src/resources/news/${numericId}.js não encontrado.`);
   }
 
   fs.unlinkSync(targetPath);

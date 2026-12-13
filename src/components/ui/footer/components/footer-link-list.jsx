@@ -1,5 +1,5 @@
 import {Link} from "react-router-dom";
-import {footerLinks} from "@/assets/resources.js";
+import {footerLinks} from "@/resources/resources.js";
 
 const FooterLinkList = () => {
   return (

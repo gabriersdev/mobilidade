@@ -4,14 +4,14 @@ import AnimatedComponents from '@/components/ui/animated-component/animated-comp
 import FeedbackError from '@/components/ui/feedback-error/feedback-error.jsx';
 import LinePlaceholder from '@/components/line/line-placeholder.jsx';
 import Alert from '@/components/ui/alert/alert.jsx';
-import bcAll from '../../components/breadcrumb-app/breadcrumb-context.jsx';
-import BusDetailsHeader from '../../components/bus-repo/bus-details-header';
-import BusOperatedLines from '../../components/bus-repo/bus-operated-lines';
-import TechnicalSpecs from '../../components/bus-repo/technical-specs';
-import HistoryTimeline from '../../components/bus-repo/history-timeline';
-import VehicleIdentity from "../../components/bus-repo/vehicle-identity.jsx";
+import bcAll from '@/components/breadcrumb-app/breadcrumb-context.jsx';
+import BusDetailsHeader from '@/components/bus-repo/bus-details-header';
+import BusOperatedLines from '@/components/bus-repo/bus-operated-lines';
+import TechnicalSpecs from '@/components/bus-repo/technical-specs';
+import HistoryTimeline from '@/components/bus-repo/history-timeline';
+import VehicleIdentity from "@/components/bus-repo/vehicle-identity.jsx";
 import {VehicleStatus} from "@/resources/bus-repo-types.ts";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {busRepoService} from "@/lib/bus-repo-service.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
@@ -69,7 +69,7 @@ export default function BusDetails() {
           <section>
             <Alert variant="info" margin="m-0">
               <div className="d-flex flex-column gap-1">
-                <span>{Util.includeDotIfNotExists(vehicle.generalNotes)}</span>
+                <span>{Utils.includeDotIfNotExists(vehicle.generalNotes)}</span>
               </div>
             </Alert>
           </section>
@@ -77,7 +77,7 @@ export default function BusDetails() {
           <section>
             <Alert variant="info" margin="m-0" title={"Informações sobre o veículo"}>
               <div className="d-flex flex-column gap-1">
-                <span><i className="bi bi-stars"></i> {Util.includeDotIfNotExists(Util.generateVehicleDescription(vehicle))}</span>
+                <span><i className="bi bi-stars"></i> {Utils.includeDotIfNotExists(Utils.generateVehicleDescription(vehicle))}</span>
               </div>
             </Alert>
           </section>

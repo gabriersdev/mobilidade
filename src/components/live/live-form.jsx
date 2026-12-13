@@ -2,7 +2,7 @@ import {FormGroup, FormLabel} from "react-bootstrap";
 import {useEffect, useState} from "react";
 
 import GenericCombobox from "@/components/ui/combo-box/combo-box.jsx";
-import AnimatedComponents from "../ui/animated-component/animated-components.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import PropTypes from "prop-types";
 
 export function LiveFormSearch({setSearchTerm}) {

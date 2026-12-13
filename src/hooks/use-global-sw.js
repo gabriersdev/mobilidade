@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import Util from '@/lib/Util.jsx';
+import Utils from '@/lib/classes/Utils.js';
 
 export const useGlobalSw = () => {
   useEffect(() => {
@@ -12,6 +12,6 @@ export const useGlobalSw = () => {
   }, []);
 
   useEffect(() => {
-    Util.clearServiceWorker();
+    Utils.clearServiceWorker();
   }, []);
 };
