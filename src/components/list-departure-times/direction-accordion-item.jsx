@@ -45,6 +45,8 @@ function DirectionAccordionItem({
               destination={destination_location}
             />
           ),
+          departureLocation: departure_location,
+          departureDestination: destination_location,
           observations,
           type,
           scope,

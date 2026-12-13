@@ -41,7 +41,7 @@ export function getDirectionTitle(direction, departure, destination) {
     case 1:
       return `Sentido ida - ${departure} -> ${destination}`;
     case 0:
-      return `Sentido único - ${departure} ⇄ ${destination} (ida e volta)`;
+      return `Sentido único - ${departure} ⇄ ${destination} - Ida e volta`;
     case 2:
       return `Sentido volta - ${destination} -> ${departure}`;
     default:
