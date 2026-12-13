@@ -1,4 +1,6 @@
 import PropTypes from "prop-types";
+import {Alert, Button} from "react-bootstrap";
+import {Link} from "react-router-dom";
 
 import Grid from "@/components/ui/grid/grid.jsx";
 import Card from "@/components/ui/card/card.jsx";
@@ -6,8 +8,19 @@ import ListLines from "@/components/line/list-lines.jsx";
 import useLines from "@/hooks/use-lines.js";
 
 const GetAndListLines = ({variant, content, params}) => {
-  const {data: fetchedData, error, loading} = useLines(variant, params);
+  const {data: fetchedData, error, loading, requiresVerification} = useLines(variant, params);
   const data = content || fetchedData;
+  
+  if (!content && requiresVerification) {
+    return (
+      <Alert variant="info" className="mt-3 d-flex flex-column flex-sm-row align-items-start align-items-sm-center justify-content-between gap-2">
+        <span>Complete a verificação de segurança para consultar as linhas disponíveis.</span>
+        <Button as={Link} to="/lines" variant="primary" size="sm" className="text-nowrap">
+          Verificar acesso
+        </Button>
+      </Alert>
+    );
+  }
   
   if (loading && !content) {
     return (

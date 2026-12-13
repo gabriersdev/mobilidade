@@ -4,7 +4,19 @@ import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import useLines from "@/hooks/use-lines.js";
 
 const LineLinks = () => {
-  const {data: listLines} = useLines();
+  const {data: listLines, requiresVerification} = useLines();
+
+  if (requiresVerification) {
+    return (
+      <section>
+        <p className="mb-0 text-body-secondary text-small mb-1">Linhas em Sabará</p>
+        <p className="mb-0 text-body-tertiary">
+          Complete a verificação de segurança para listar as linhas.{" "}
+          <Link to="/lines" className="link-primary">Verificar acesso</Link>
+        </p>
+      </section>
+    );
+  }
   
   return (
     <section>

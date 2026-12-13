@@ -6,7 +6,11 @@ import {Badge, Button} from "react-bootstrap";
 import {offlineSearchFonts} from "@/resources/offline-infos.js";
 import moment from "moment";
 import liveMaps from "@/resources/live-map.js";
+import {openRoutes} from "@/resources/open-routes.jsx";
+import {getOpenRouteLinks} from "@/lib/open-routes-utils.js";
 import {traditionalRedirectProps} from "@/resources/resources.js";
+
+const publicLinks = getOpenRouteLinks(openRoutes);
 
 function CaptchaVerifier() {
   const [token, setToken] = useState(null);
@@ -84,12 +88,12 @@ function CaptchaVerifier() {
                         href={font.requestURL}
                         variant={"primary"}
                         size={"sm"}
-                        className={"d-flex align-items-center gap-0"}
+                        className={"d-flex align-items-center gap-1"}
                         key={key}
                         // TODO - tratar warning de eslint
                         {...traditionalRedirectProps}
                       >
-                      <span>
+                      <span className={"text-base"}>
                         {font.label}
                       </span>
                         {
@@ -138,6 +142,32 @@ function CaptchaVerifier() {
                         </Badge>
                       ))
                   }
+                </div>
+              </section>
+            )
+          }
+          
+          {
+            publicLinks.length > 0 && (
+              <section className={"d-flex gap-2 flex-column align-items-start"}>
+                <div>
+                  <span className={"d-block text-body-tertiary"}>Acesso livre</span>
+                </div>
+                
+                <div className={"d-flex gap-2 flex-wrap"}>
+                  {publicLinks.map((route) => (
+                    <Button
+                      key={route.path}
+                      as={Link}
+                      to={route.path}
+                      variant={"info"}
+                      size={"sm"}
+                    >
+                      <span className={"text-base"}>
+                        {route.label}
+                      </span>
+                    </Button>
+                  ))}
                 </div>
               </section>
             )

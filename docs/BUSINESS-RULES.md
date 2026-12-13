@@ -10,8 +10,9 @@ Esta seção fornece uma visão geral de alto nível das regras de negócio da a
 
 ## Regras de Autenticação e Autorização
 
-- Descreva quem pode acessar a aplicação.
-- Descreva os diferentes papéis e permissões.
+- **Verificação de Sessão por Captcha:** O acesso às funcionalidades que consomem dados da API/banco de dados exige sessão verificada via hCaptcha (`CaptchaProvider` + `RequireCaptcha`).
+- **Rotas de Acesso Livre (`OpenForAll`):** As rotas declaradas em `src/resources/open-routes.jsx` (como `/development`, `/manifest`, `/news/:id?`, `/terms-of-service`, `/404` e `*`) podem ser acessadas e navegadas livremente sem verificação prévia de captcha. A tela `CaptchaVerifier` lista automaticamente essas rotas navegáveis (excluindo `*`, `/404` e rotas com parâmetros obrigatórios, e normalizando parâmetros opcionais como `/news/:id?` para `/news`).
+- **Comportamento Seguro de Componentes Dependentes da API sem Captcha:** Quando o usuário navega em uma rota aberta sem sessão verificada (`!isVerified`), o hook `useLines` e o analytics global (`useGlobalAnalytics`) não disparam requisições protegidas para a API (evitando erros `401` e eventos desnecessários de expiração de sessão). Os componentes que exibem linhas (`GetAndListLines` e `LineLinks` no rodapé) apresentam um aviso informativo com atalho para a verificação de acesso em `/lines`.
 
 ## Regras de Validação de Dados
 
