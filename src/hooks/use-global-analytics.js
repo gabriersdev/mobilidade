@@ -1,11 +1,13 @@
 import {useEffect, useState} from 'react';
 import axios from 'axios';
-import config from '@/assets/config.js';
+import config from '@/resources/config.js';
 import {useLocation} from 'react-router-dom';
+import {useCaptcha} from '@/components/captcha-verifier/use-captcha.js';
 
 export const useGlobalAnalytics = () => {
   const [publicIp, setPublicIp] = useState(null);
   const location = useLocation();
+  const {isVerified} = useCaptcha();
 
   useEffect(() => {
     if (window.location.hostname !== "localhost") {
@@ -20,7 +22,7 @@ export const useGlobalAnalytics = () => {
   }, []);
 
   useEffect(() => {
-    if (publicIp && window.location.hostname !== "localhost") {
+    if (isVerified && publicIp && window.location.hostname !== "localhost") {
       axios.post(`${config.host}/api/logs/`, {
         event_type: 'Access page',
         event_details: `Access URL: ${window.location.href}`,
@@ -35,5 +37,5 @@ export const useGlobalAnalytics = () => {
         console.log(`Ocorreu um erro ao registrar log.`, error);
       });
     }
-  }, [location, publicIp]);
+  }, [isVerified, location, publicIp]);
 };

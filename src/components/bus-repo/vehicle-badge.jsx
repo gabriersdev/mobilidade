@@ -1,10 +1,10 @@
 import {Link} from "react-router-dom";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import PropTypes from "prop-types";
 
 const VehicleBadge = ({vehicle, fontSize = '12.5px', className = ''}) => {
   const bgColor = vehicle.identityColor || '#6c757d';
-  const textColor = Util.getContrastColor(bgColor);
+  const textColor = Utils.getContrastColor(bgColor);
   
   return (
     <Link

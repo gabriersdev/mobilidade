@@ -1,7 +1,7 @@
 import 'react';
 import {Badge, Col, Row} from 'react-bootstrap';
-import Card from '../ui/card/card.jsx';
-import Util from "@/lib/Util.jsx";
+import Card from '@/components/ui/card/card.jsx';
+import Utils from "@/lib/classes/Utils.js";
 
 const getStatusVariant = (status) => {
   switch (status) {
@@ -39,14 +39,14 @@ export default function BusCard({vehicle}) {
       <Row className="mb-1">
         <Col xs={12} className="text-body text-small line-clamp-1">
           {/*<i className="bi bi-bus-front me-2"></i>*/}
-          {Util.renderText(`${vehicle.bodywork.model} - ${vehicle.chassis.manufacturer} - ${vehicle.chassis.model}`)}
+          {Utils.renderText(`${vehicle.bodywork.model} - ${vehicle.chassis.manufacturer} - ${vehicle.chassis.model}`)}
         </Col>
       </Row>
       
       <Row className="">
         <Col xs={12} className="text-body text-small line-clamp-1">
           {/*<i className="bi bi-calendar3 me-2"></i>*/}
-          {Util.renderText(`Ano/Modelo: ${vehicle.manufactureYear}/${vehicle.modelYear}`)}
+          {Utils.renderText(`Ano/Modelo: ${vehicle.manufactureYear}/${vehicle.modelYear}`)}
         </Col>
       </Row>
       

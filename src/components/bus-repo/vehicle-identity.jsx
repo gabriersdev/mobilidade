@@ -1,6 +1,6 @@
 import Title from '@/components/ui/title/title.jsx';
 import LazyImage from "@/components/ui/lazy-image/lazy-image.jsx";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 export default function VehicleIdentity({vehicle}) {
   const color1 = vehicle?.identity?.color1 || "#343a40"; // cinza escuro
@@ -20,7 +20,7 @@ export default function VehicleIdentity({vehicle}) {
             <div className={"d-flex flex-column gap-2"}>
               <h3 className={"fs-6 text-body lh-base inter d-block fw-semibold m-0 p-0"}>{identityName}</h3>
               {identityDescription && (
-                <p className={"m-0 p-0 text-balance"}>{Util.includeDotIfNotExists(identityDescription)}</p>
+                <p className={"m-0 p-0 text-balance"}>{Utils.includeDotIfNotExists(identityDescription)}</p>
               )}
             </div>
           </div>

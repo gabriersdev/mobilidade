@@ -6,7 +6,7 @@ import Grid from "@/components/ui/grid/grid.jsx";
 import Card from "@/components/ui/card/card.jsx";
 import ListLines from "@/components/line/list-lines.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 
 const Search = ({value}) => {
   const [data, setData] = useState([]);

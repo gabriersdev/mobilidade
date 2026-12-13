@@ -1,0 +1,23 @@
+# Gerado automaticamente por scripts/generate-robots.js
+# Permite apenas rotas públicas (OpenForAll) e assets necessários para renderização da SPA.
+
+User-agent: *
+Disallow: /
+
+# Assets estáticos necessários para renderização pelos buscadores
+Allow: /assets/
+Allow: /favicon.png
+Allow: /fonts/
+Allow: /images/
+Allow: /manifest.json
+Allow: /register.build.json
+Allow: /sitemap.xml
+Allow: /static/
+
+# Rotas públicas (OpenForAll)
+Allow: /development
+Allow: /manifest
+Allow: /news
+Allow: /terms-of-service
+
+Sitemap: https://mobilidade.lts.app.br/sitemap.xml

@@ -1,7 +1,7 @@
 import {useState} from "react";
 import PropTypes from "prop-types";
 import {Button} from "react-bootstrap";
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const WarningItem = ({warning, onDismiss}) => {
   const [propOpen, setPropOpen] = useState(false);
@@ -23,8 +23,8 @@ const WarningItem = ({warning, onDismiss}) => {
         <div className={"p-0 mt-2 mb-0 text-balance"}>
           {
             (warning.text.endsWith('.')) ?
-              Util.renderText(warning.text) :
-              <>{Util.renderText(warning.text)}</>
+              Utils.renderText(warning.text) :
+              <>{Utils.renderText(warning.text)}</>
           }
         </div>
       </details>

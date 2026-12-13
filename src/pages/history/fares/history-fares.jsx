@@ -11,7 +11,7 @@ import FareHistoryDetails from "@/components/fare-history/fare-history-details.j
 import {useFareHistory} from "@/components/fare-history/use-fare-history.js";
 
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 

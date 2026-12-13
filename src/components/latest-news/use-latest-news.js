@@ -1,6 +1,6 @@
 import {useState, useEffect, useMemo} from "react";
 import moment from "moment";
-import news from "../../assets/news.js";
+import news from "@/resources/news.js";
 
 export const useLatestNews = () => {
   const [isLoaded, setIsLoaded] = useState(true);

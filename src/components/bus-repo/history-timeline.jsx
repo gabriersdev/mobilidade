@@ -1,6 +1,6 @@
 import moment from 'moment';
 import Title from '@/components/ui/title/title.jsx';
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 
 const getIconForIncident = (type) => {
@@ -32,9 +32,9 @@ export default function HistoryTimeline({vehicle}) {
   
   if (operationStartDate) {
     const descriptionStr = (
-      Util.diffToHuman(
+      Utils.diffToHuman(
         moment(),
-        Util.safeParseDate(operationStartDate),
+        Utils.safeParseDate(operationStartDate),
         true
       )
     )
@@ -62,9 +62,9 @@ export default function HistoryTimeline({vehicle}) {
   if (operationEndDate && ["DESATIVADO", "SUBSTITUÍDO"].map(s => s.toLowerCase()) .includes(status.toLowerCase())) {
     const removeMarcDiff = (str) => str.replace(/(há)|(em)/g, "");
     const descriptionStr = removeMarcDiff(
-      Util.diffToHuman(
-        Util.safeParseDate(operationEndDate),
-        Util.safeParseDate(operationStartDate),
+      Utils.diffToHuman(
+        Utils.safeParseDate(operationEndDate),
+        Utils.safeParseDate(operationStartDate),
         true
       )
     )
@@ -110,12 +110,12 @@ export default function HistoryTimeline({vehicle}) {
                 <i className={`bi ${event.isMaintenance ? 'bi-tools text-success' : getIconForIncident(event.type)} fs-6`}></i>
               </div>
               <div className="bg-body-tertiary p-3 rounded">
-                <h6 className="fw-bold mb-1">{Util.renderText(event.type)}</h6>
+                <h6 className="fw-bold mb-1">{Utils.renderText(event.type)}</h6>
                 <span className="text-muted d-block mb-2">
                   <i className="bi bi-calendar me-1"></i>
-                  {Util.renderText(Util.diffToHuman(Util.safeParseDate(event.date)))}
+                  {Utils.renderText(Utils.diffToHuman(Utils.safeParseDate(event.date)))}
                 </span>
-                <p className="mb-0 text-body">{Util.renderText(event.description)}</p>
+                <p className="mb-0 text-body">{Utils.renderText(event.description)}</p>
               </div>
             </div>
           ))}

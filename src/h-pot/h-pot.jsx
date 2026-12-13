@@ -1,4 +1,4 @@
-import config from '../assets/config';
+import config from '@/resources/config';
 
 export default function HPot() {
   const handleSubmit = async (event) => {

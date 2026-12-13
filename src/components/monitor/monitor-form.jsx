@@ -3,7 +3,7 @@ import {Alert, Button, Form, FormControl, FormGroup, FormLabel as BSFormLabel} f
 import PropTypes from "prop-types";
 import {useEffect, useRef, useState} from "react";
 import axios from "axios";
-import config from "../../assets/config.js";
+import config from "@/resources/config.js";
 
 const FormLabel = ({props, children}) => {
   return <BSFormLabel component="label" column="sm" className="fs-6 m-0 p-0 mb-2" {...props}>{children}</BSFormLabel>

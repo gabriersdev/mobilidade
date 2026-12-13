@@ -1,7 +1,7 @@
 import {useContext, useEffect} from 'react';
-import AccordionItem from '../ui/accordion/accordion-item.jsx';
+import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
 import {DeparturePointsDataContext} from './departure-points-context.jsx';
-import {Context as LineContext} from '../line/line-context.jsx';
+import {Context as LineContext} from '@/components/line/line-context.jsx';
 import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
 import Tooltip from 'react-bootstrap/Tooltip';
 import DirectionTitle from './direction-title.jsx';
@@ -66,7 +66,7 @@ const ListPointsByDirections = () => {
           </span>
         </OverlayTrigger>
         
-        <span className="d-inline-block text-muted">
+        <span className="d-inline-block text-muted text-small">
           {departurePointsByDirection[i].length.toLocaleString()} pontos de paradas neste sentido.
         </span>
       </div>

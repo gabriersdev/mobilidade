@@ -1,14 +1,14 @@
-import {arraysEqual, createArray, greaterThan} from "./array-utils.js";
-import {diffToHuman, formatTime, parseDatetimeTimezone, safeParseDate, translateMonth, translateWeekDay} from "./date-utils.js";
-import {clearServiceWorker, getSearchParamId, isSameDomain, updateActiveLink} from "./dom-utils.js";
-import {getCurrentDayGroupName, getTodayHolidayData, getTodayVacationData} from "./holiday-utils.js";
-import {convertNumberToDay, getBestMatchDayIndex} from "./day-utils.js";
-import {processContents, renderText, wrapTextInArialIfNeeded} from "./react-utils.jsx";
-import {checkIsValid, convertToSafeText, directionToText, formatMoney, getDirectionTitle, includeDotIfNotExists, normalize, resumeInfoLine, getContrastColor} from "./string-utils.js";
+import {arraysEqual, createArray, greaterThan} from "@/lib/array-utils.js";
+import {diffToHuman, formatTime, parseDatetimeTimezone, safeParseDate, translateMonth, translateWeekDay} from "@/lib/date-utils.js";
+import {clearServiceWorker, getSearchParamId, isSameDomain, updateActiveLink} from "@/lib/dom-utils.js";
+import {getCurrentDayGroupName, getTodayHolidayData, getTodayVacationData} from "@/lib/holiday-utils.js";
+import {convertNumberToDay, getBestMatchDayIndex} from "@/lib/day-utils.js";
+import ReactUtils from "./ReactUtils.jsx";
+import {checkIsValid, convertToSafeText, directionToText, formatMoney, getDirectionTitle, includeDotIfNotExists, normalize, resumeInfoLine, getContrastColor} from "@/lib/string-utils.js";
 import {compareIntervals, formatFriendlyDuration} from "@/lib/interval-utils.js";
 import generateVehicleDescription from "@/lib/bus-repo-utils.js";
 
-export default class Util {
+export default class Utils {
   static updateActiveLink = updateActiveLink;
   static arraysEqual = arraysEqual;
   static createArray = createArray;
@@ -21,9 +21,9 @@ export default class Util {
   static directionToText = directionToText;
   static getDirectionTitle = getDirectionTitle;
   static formatMoney = formatMoney;
-  static renderText = renderText;
-  static processContents = processContents;
-  static wrapTextInArialIfNeeded = wrapTextInArialIfNeeded;
+  static renderText = ReactUtils.renderText;
+  static processContents = ReactUtils.processContents;
+  static wrapTextInArialIfNeeded = ReactUtils.wrapTextInArialIfNeeded;
   static translateMonth = translateMonth;
   static clearServiceWorker = clearServiceWorker;
   static diffToHuman = diffToHuman;

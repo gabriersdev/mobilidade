@@ -3,7 +3,7 @@ import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 import {IframeContent} from "@/components/async-iframe/iframe-content";
 import moment from "moment";
-import {dateConfigs} from "@/assets/resources";
+import {dateConfigs} from "@/resources/resources";
 
 moment.locale(dateConfigs.lang);
 

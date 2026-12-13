@@ -2,11 +2,11 @@ import {useEffect, useState} from 'react';
 import PropTypes from 'prop-types';
 import {AnimatePresence} from 'framer-motion';
 import {useLineFilters} from '@/hooks/use-line-filters.js';
-import useLines from '../../hooks/use-lines.js';
-import Grid from '../ui/grid/grid.jsx';
-import Card from '../ui/card/card.jsx';
-import ScrollX from '../ui/scroll-x/scroll-x.jsx';
-import PaginationWithItems from '../pagination-with-items/pagination-with-items.jsx';
+import useLines from '@/hooks/use-lines.js';
+import Grid from '@/components/ui/grid/grid.jsx';
+import Card from '@/components/ui/card/card.jsx';
+import ScrollX from '@/components/ui/scroll-x/scroll-x.jsx';
+import PaginationWithItems from '@/components/pagination-with-items/pagination-with-items.jsx';
 import LineFilters from './line-filters.jsx';
 import LineCard from './line-card.jsx';
 

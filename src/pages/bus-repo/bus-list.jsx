@@ -1,10 +1,10 @@
 import {useEffect, useMemo, useState} from 'react';
-import {busRepoService} from '../../lib/bus-repo-service';
-import BusFilters from '../../components/bus-repo/bus-filters';
+import {busRepoService} from '@/lib/bus-repo-service';
+import BusFilters from '@/components/bus-repo/bus-filters';
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import Title from "@/components/ui/title/title.jsx";
-import BusListResults from '../../components/bus-repo/bus-list-results';
-import bcAll from '../../components/breadcrumb-app/breadcrumb-context.jsx';
+import BusListResults from '@/components/bus-repo/bus-list-results';
+import bcAll from '@/components/breadcrumb-app/breadcrumb-context.jsx';
 import FeaturedCompanies from "@/components/form-search/featured-companies.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;

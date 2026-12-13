@@ -2,8 +2,8 @@ import PropTypes from "prop-types";
 import {Link} from "react-router-dom";
 import {Button} from "react-bootstrap";
 
-import Card from "../ui/card/card.jsx";
-import Title from "../ui/title/title.jsx";
+import Card from "@/components/ui/card/card.jsx";
+import Title from "@/components/ui/title/title.jsx";
 import LatestNewsItem from "./latest-news-item.jsx";
 import {useLatestNews} from "./use-latest-news.js";
 

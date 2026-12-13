@@ -1,10 +1,10 @@
 import {useState, useEffect} from 'react';
 import axios from 'axios';
-import config from '../../assets/config.js';
+import config from '@/resources/config.js';
 import PropTypes from "prop-types";
 import moment from "moment";
-import {dateConfigs} from "@/assets/resources.js";
-import { extractUniqueObservations, enhanceDepartureTimes, applyNightObservations } from './departure-times-helpers.js';
+import {dateConfigs} from "@/resources/resources.js";
+import { extractUniqueObservations, enhanceDepartureTimes, deduplicateDepartureTimes, applyNightObservations } from './departure-times-helpers.js';
 
 moment.locale(dateConfigs.lang);
 
@@ -37,7 +37,8 @@ const useDepartureTimes = (line_id, variant) => {
         setObservations(uniqueObs);
         
         const enhancedData = enhanceDepartureTimes(departureTimesData, observationsData, uniqueObs);
-        setData(applyNightObservations(enhancedData));
+        const deduplicatedData = deduplicateDepartureTimes(enhancedData);
+        setData(applyNightObservations(deduplicatedData));
         
       } catch (error) {
         console.error('Erro ao buscar dados:', error);
@@ -57,7 +58,7 @@ useDepartureTimes.propTypes = {
   line_id: PropTypes.number.isRequired,
   variant: PropTypes.shape({
     type: PropTypes.oneOf(["history", "current"]).isRequired,
-    departureTimeData: PropTypes.string.isRequired
+    departureTimeDate: PropTypes.string.isRequired
   }),
 }
 

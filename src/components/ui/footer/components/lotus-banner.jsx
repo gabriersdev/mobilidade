@@ -1,6 +1,6 @@
 import {Link} from "react-router-dom";
 import {Container} from "react-bootstrap";
-import {contactLotus} from "@/assets/resources.js";
+import {contactLotus} from "@/resources/resources.js";
 
 const LotusBanner = () => {
   return (

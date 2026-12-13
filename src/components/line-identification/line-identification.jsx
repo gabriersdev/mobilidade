@@ -1,8 +1,8 @@
 import moment from "moment";
 import {useContext} from "react";
 
-import Util from "@/lib/Util.jsx";
-import Convert from "@/lib/Convert.js";
+import Utils from "@/lib/classes/Utils.js";
+import Convert from "@/lib/classes/Convert.js";
 import {Context} from "@/components/line/line-context.jsx";
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import LineIdentificationHeader from "@/components/line-identification/line-identification-header.jsx";
@@ -12,7 +12,7 @@ import LineIdentificationIntegrationPopover from "@/components/line-identificati
 import LineIdentificationInfoList from "@/components/line-identification/line-identification-info-list.jsx";
 import LineIdentificationActions from "@/components/line-identification/line-identification-actions.jsx";
 import LineIdentificationLastUpdate from "@/components/line-identification/line-identification-last-update.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 
@@ -37,7 +37,7 @@ const LineIdentification = () => {
   
   const hasIntegration = line?.has_integration === 1 ? "Possui integração" : "Não possui integração";
   
-  const fare = line && parseFloat(line.fare) === 0 ? "Gratuito" : Util.formatMoney(line?.fare)?.replace("R$", "BRL");
+  const fare = line && parseFloat(line.fare) === 0 ? "Gratuito" : Utils.formatMoney(line?.fare)?.replace("R$", "BRL");
   
   const countDepartureTimes = line?.count_departure_times || 0;
   const reportContact = line?.report_contact;

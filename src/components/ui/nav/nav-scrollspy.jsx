@@ -3,8 +3,8 @@ import {useLocation} from 'react-router-dom';
 import {Nav as BootstrapNav} from "react-bootstrap";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import {useNavScrollspy} from "@/components/ui/nav/use-nav-scrollspy.js";
-import {elementIdsPageLine, navLinksPageLine} from "@/assets/resources.js";
-import liveMap from "@/assets/live-map.js";
+import {elementIdsPageLine, navLinksPageLine} from "@/resources/resources.js";
+import liveMap from "@/resources/live-map.js";
 
 const NavScrollspy = ({
   closeNav, 
@@ -44,7 +44,7 @@ const NavScrollspy = ({
 
   const visibleLinks = navLinks.filter(link => {
     if (link.id === 'mapa') {
-      return lineId && Object.keys(liveMap).includes(lineId);
+      return Boolean(lineId && liveMap[lineId]?.[1]);
     }
     return true;
   });

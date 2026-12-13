@@ -2,8 +2,8 @@ import PropTypes from 'prop-types';
 import {motion} from 'framer-motion';
 import {Badge} from 'react-bootstrap';
 import Card from '@/components/ui/card/card.jsx';
-import Util from '@/lib/Util.jsx';
-import Convert from '@/lib/Convert.js';
+import Utils from '@/lib/classes/Utils.js';
+import Convert from '@/lib/classes/Convert.js';
 import GetCompanyIdentification from '@/components/line/get-company-identification.jsx';
 
 const LineCard = ({line}) => {
@@ -32,7 +32,7 @@ const LineCard = ({line}) => {
                 className="bg-primary-subtle rounded-5 text-primary-emphasis"
                 style={{letterSpacing: '0.5px'}}
               >
-                {Util.formatMoney(line.fare)}
+                {Utils.formatMoney(line.fare)}
               </Badge>
             )}
             {line.type && (
@@ -50,7 +50,7 @@ const LineCard = ({line}) => {
         }
         subtitle={subtitle}
       >
-        {Util.resumeInfoLine(line)}
+        {Utils.resumeInfoLine(line)}
       </Card>
     </motion.div>
   );

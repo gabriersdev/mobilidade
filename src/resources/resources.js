@@ -146,6 +146,11 @@ const vehiclePropertiesImagesSRC = {
   "mercedes-benz": "/images/bus/chassis-manufacters/mercedes-benz.png",
 }
 
+const traditionalRedirectProps = {
+  rel: "noopener noreferrer",
+  target: "_blank",
+}
+
 
 export {
   reportMail,
@@ -165,4 +170,5 @@ export {
   linesWithManualIntegrationWithSubwayBH,
   
   vehiclePropertiesImagesSRC,
+  traditionalRedirectProps
 }

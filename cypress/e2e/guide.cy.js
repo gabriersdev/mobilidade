@@ -1,7 +1,7 @@
 // noinspection CypressCommandSubjectValidation,JSCheckFunctionSignatures
 
 import moment from "moment/moment";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 moment.locale(dateConfigs.lang);
 const now = moment();
 

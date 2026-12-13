@@ -1,9 +1,9 @@
 import PropTypes from "prop-types";
 
-import Alert from "../alert/alert.jsx";
-import Grid from "../grid/grid.jsx";
-import Card from "../card/card.jsx";
-import AnimatedComponents from "../animated-component/animated-components.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
+import Grid from "@/components/ui/grid/grid.jsx";
+import Card from "@/components/ui/card/card.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 
 const FeedbackError = ({code, text, type}) => {
   const lowerCaseText = text ? text.toLowerCase().trim() : ''; // Lida com casos onde 'text' pode ser undefined/null

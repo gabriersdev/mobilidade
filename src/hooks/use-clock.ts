@@ -1,6 +1,6 @@
 import {useEffect, useState} from 'react';
 import moment from 'moment';
-import {dateConfigs} from "@/assets/resources";
+import {dateConfigs} from "@/resources/resources";
 
 moment.locale(dateConfigs.lang);
 

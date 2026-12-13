@@ -1,16 +1,16 @@
 import moment from "moment";
 import {Button, Placeholder} from "react-bootstrap";
-import {useEffect} from "react";
+import {useEffect, useMemo} from "react";
 import {Link, useLocation, useParams} from "react-router-dom";
 
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import Alert from "@/components/ui/alert/alert.jsx";
 import Title from "@/components/ui/title/title.jsx";
 import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import {ListDepartureTimes} from "@/components/list-departure-times/list-departure-times.jsx";
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 import {useHistoryData} from "@/hooks/use-history-data.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
@@ -25,12 +25,17 @@ export default function HistoryDayDepartureTimes() {
   const departureTimeDateIsValid = departureTimeDate.match(/^(\d+)X(\d+)X(\d+)$/) || false;
   
   const departureTimeDateFormatted = departureTimeDate.split("X").toReversed().join(".");
-  const departureTimeMomentInstance = moment(`${departureTimeDate.split("X").join("-")}T00:00:00-03:00`);
+  const departureTimeDateIso = departureTimeDate.split("X").join("-");
+  const departureTimeMomentInstance = moment(`${departureTimeDateIso}T00:00:00-03:00`);
+  const historyVariant = useMemo(() => ({
+    type: "history",
+    departureTimeDate: departureTimeDateIso
+  }), [departureTimeDateIso]);
   
   const lineId = pathname.split("/")[pathname.split("/").length - 2];
   
   const {setLabel} = useBreadcrumb();
-  const {error, loaded, data, lineData} = useHistoryData(Util.checkIsValid(lineId) ? lineId : null, null);
+  const {error, loaded, data, lineData} = useHistoryData(Utils.checkIsValid(lineId) ? lineId : null, null);
   
   useEffect(() => {
     document.title = "Mobilidade - Histórico de horários";
@@ -48,8 +53,8 @@ export default function HistoryDayDepartureTimes() {
     }
   }, [lineData, departureTimeDate, departureTimeDateIsValid, lineId, id, departureTimeDateFormatted]);
   
-  if (!lineId || !Util.checkIsValid(lineId)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
-  else if (!Util.checkIsValid(departureTimeDate.replace(/\D/, ""))) return <Alert variant={'danger'} margin={"mt-0"}>A data do histórico não foi informada.</Alert>
+  if (!lineId || !Utils.checkIsValid(lineId)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
+  else if (!Utils.checkIsValid(departureTimeDate.replace(/\D/, ""))) return <Alert variant={'danger'} margin={"mt-0"}>A data do histórico não foi informada.</Alert>
   else if (!departureTimeDateIsValid) return <Alert variant={'danger'} margin={"mt-0"}>A data do histórico não é válida.</Alert>
   
   if (loaded) return (
@@ -74,15 +79,15 @@ export default function HistoryDayDepartureTimes() {
         </Link>
         
         <h1 className={"m-0 p-0"}>
-          <span className="d-block fs-6 text-body-secondary mt-2 mb-3" style={{fontSize: "inherit"}}>Snapshot dos horários de partida em {Util.renderText(departureTimeMomentInstance.format("DD"))} de {Util.translateMonth(departureTimeMomentInstance.format("MMMM")?.toLowerCase())} de {departureTimeMomentInstance.format("YYYY")}</span>
+          <span className="d-block fs-6 text-body-secondary mt-2 mb-3" style={{fontSize: "inherit"}}>Snapshot dos horários de partida em {Utils.renderText(departureTimeMomentInstance.format("DD"))} de {Utils.translateMonth(departureTimeMomentInstance.format("MMMM")?.toLowerCase())} de {departureTimeMomentInstance.format("YYYY")}</span>
         </h1>
         
         <Alert variant={"warning"}>
-          <p className={"m-0"}>Você está vendo horários da linha {lineData?.[0]?.["line_number"] || ""} que <b>foram atualizados em {Util.renderText(departureTimeMomentInstance.format("DD"))} de {Util.translateMonth(departureTimeMomentInstance.format("MMMM")?.toLowerCase())} de {departureTimeMomentInstance.format("YYYY")}.</b> <Link to={`/lines/${lineId}`} className={"text-warning-emphasis"}>Clique aqui para visualizar os horários de partidas atuais.</Link></p>
+          <p className={"m-0"}>Você está vendo horários da linha {lineData?.[0]?.["line_number"] || ""} que <b>foram atualizados em {Utils.renderText(departureTimeMomentInstance.format("DD"))} de {Utils.translateMonth(departureTimeMomentInstance.format("MMMM")?.toLowerCase())} de {departureTimeMomentInstance.format("YYYY")}.</b> <Link to={`/lines/${lineId}`} className={"text-warning-emphasis"}>Clique aqui para visualizar os horários de partidas atuais.</Link></p>
         </Alert>
         
         <section className={"d-flex flex-column gap-4 gap-sm-5 align-items-start mt-5"}>
-          {lineData && <ListDepartureTimes line_id={parseInt(lineId)} departure_location={lineData?.[0]?.["departure_location"]} destination_location={lineData?.[0]?.["destination_location"]} variant={{type: "history", departureTimeDate: departureTimeMomentInstance.add(1, "day").format("YYYY-MM-DD")}}/>}
+          {lineData && <ListDepartureTimes line_id={parseInt(lineId)} departure_location={lineData?.[0]?.["departure_location"]} destination_location={lineData?.[0]?.["destination_location"]} variant={historyVariant}/>}
         </section>
         
         <Link to={`/lines/${lineId}`} className={"d-inline-flex mt-3 text-decoration-none"}>

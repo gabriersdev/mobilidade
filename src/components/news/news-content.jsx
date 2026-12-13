@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types';
-import Util from '../../lib/Util.jsx';
+import Utils from '@/lib/classes/Utils.js';
 
 const NewsContent = ({content}) => (
   <>
     {content.map((item, index) => (
       <p className="text-body-secondary m-0 p-0" key={index}>
-        {Util.processContents(item.replace(/<\/*>/g, ''))}
+        {Utils.processContents(item.replace(/<\/*>/g, ''))}
       </p>
     ))}
   </>

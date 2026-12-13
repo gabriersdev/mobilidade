@@ -14,7 +14,8 @@ Este documento fornece diretrizes de codificação para o projeto.
 - Utilize sempre que possível os nomes das rotas e pastas em inglês US.
 - Componentes: `src/components/`
 - Estilos: `src/styles/`
-- Utilitários: `src/libs/`
+- Utilitários e clientes: `src/lib/`
+- Recursos e dados estáticos: `src/resources/`
 - Tipos: `src/types/`
 - Páginas: `/src/pages/[nome-da-pagina]/[nome-do-arquivo]` e importar em `src/app-router.jsx`
 
@@ -31,6 +32,7 @@ Este documento fornece diretrizes de codificação para o projeto.
 - Use `eslint` para garantir a consistência do código.
 - Use `prettier` para formatação de código.
 - Siga as diretrizes de nomenclatura de arquivos.
+- **Padronização de imports**: Para imports que saem do diretório atual em `src/`, utilize sempre o alias `@/[diretorio]/[arquivo]` (configurado no `vite.config.js` e `tsconfig.json`) em vez de caminhos relativos com `../` ou `../../`. Mantenha caminhos relativos apenas para arquivos irmãos (`./`) e para módulos executados diretamente via Node.js fora do Vite (ex: `src/lib/util.js` e `scripts/`).
 - Adicione testes para novos recursos (testes de componentes usando o `cypress`) OU no caso de novas páginas criadas, criar testes de componentes de páginas (com `e2e` e usando `cypress`).
 
 ## Observações:

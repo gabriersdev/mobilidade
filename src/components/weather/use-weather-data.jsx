@@ -1,5 +1,5 @@
 import {useEffect, useState} from 'react';
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 
 const useWeatherData = (cityName) => {
   const [weatherData, setWeatherData] = useState(null);

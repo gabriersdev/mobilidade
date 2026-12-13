@@ -1,5 +1,5 @@
 import axios from 'axios';
-import config from "@/assets/config.js";
+import config from "@/resources/config.js";
 
 // Cria uma instância do Axios com configurações padrão
 const apiClient = axios.create({

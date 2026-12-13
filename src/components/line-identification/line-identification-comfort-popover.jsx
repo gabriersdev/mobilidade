@@ -3,7 +3,12 @@ import PropTypes from "prop-types";
 import {forwardRef} from "react";
 
 const LineIdentificationComfortPopover = forwardRef(({aircon, teraflex, bench, fleet, conc, airsuspension, wifi, ...props}, ref) => (
-  <Popover id="comfort-popover" ref={ref} {...props}>
+  <Popover
+    trigger="click"
+    id="comfort-popover"
+    ref={ref}
+    {...props}
+  >
     <Popover.Header as="h3" className={"inter"}>Conforto</Popover.Header>
     <Popover.Body className={""}>
       <div>

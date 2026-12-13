@@ -1,4 +1,4 @@
-import Title from "../ui/title/title.jsx";
+import Title from "@/components/ui/title/title.jsx";
 import {LiveFormDeparturePoints, LiveFormLines} from "./live-form.jsx";
 import {LoadingDeparturePoints} from "./live-infos.jsx";
 

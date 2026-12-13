@@ -1,8 +1,8 @@
 import {useEffect} from 'react'
 
-import Util from "../../lib/Util.jsx";
-import Title from "../../components/ui/title/title.jsx";
-import bcAll from "../../components/breadcrumb-app/breadcrumb-context.jsx";
+import Utils from "@/lib/classes/Utils.js";
+import Title from "@/components/ui/title/title.jsx";
+import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
 
 import Premissas from "@/components/manifest/premissas.jsx";
 import LineChanges from "@/components/manifest/line-changes.jsx";
@@ -17,7 +17,7 @@ const Manifest = () => {
   useEffect(() => {
     // Altera o título da página
     document.title = "Mobilidade - Manifesto de Mobilidade para o Transporte Público de Sabará";
-    Util.updateActiveLink();
+    Utils.updateActiveLink();
     
     setLabel("manifest", "Manifesto");
   }, []);

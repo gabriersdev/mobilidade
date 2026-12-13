@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import moment from "moment";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const VersionInfo = () => {
   const [version, setVersion] = useState("1.17.0");
@@ -29,7 +29,7 @@ const VersionInfo = () => {
       <p className={"text-body-secondary p-0 m-0 fs-inherit"}>
         {dataBuild.datetimeCreate && (
           <span>
-            Versão de build: {Util.renderText(moment(dataBuild.datetimeCreate).utc(true).format("HH[h]mm[m] DD/MM/YYYY [GMT-03:00]"))}
+            Versão de build: {Utils.renderText(moment(dataBuild.datetimeCreate).utc(true).format("HH[h]mm[m] DD/MM/YYYY [GMT-03:00]"))}
           </span>
         )}
       </p>

@@ -1,5 +1,5 @@
 import {useEffect, useMemo, useState} from 'react';
-import Convert from '../lib/Convert.js';
+import Convert from '@/lib/classes/Convert.js';
 
 export const useLineFilters = (initialData) => {
   const [data, setData] = useState(initialData || []);

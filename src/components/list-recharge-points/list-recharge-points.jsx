@@ -4,7 +4,7 @@ import PropTypes from "prop-types";
 import {useEffect, useState} from "react";
 import {FormGroup, FormLabel, FormSelect, Placeholder} from "react-bootstrap";
 
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 import Alert from "@/components/ui/alert/alert.jsx";
 import ListPoints from "@/components/list-recharge-points/list-points.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";

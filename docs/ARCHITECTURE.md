@@ -17,9 +17,10 @@ A estrutura de diretórios do projeto é a seguinte:
   - `pages/`: Contém os componentes de nível superior para cada página.
   - `components/`: Contém componentes de UI reutilizáveis.
   - `hooks/`: Contém hooks customizados do React.
-  - `lib/`: Contém a lógica de negócios e utilitários.
+  - `lib/`: Contém a lógica de negócios, serviços/clientes (`axios-config.js`, `socket.js`, `bus-repo-service.js`) e utilitários.
+    - `classes/`: Contém classes utilitárias e de conversão (`Utils.js`, `ReactUtils.jsx`, `Convert.js`).
+  - `resources/`: Contém dados estáticos, mocks, configurações e coleções de domínio (notícias, feriados, empresas, opções, etc.).
   - `styles/`: Contém os estilos da aplicação.
-  - `assets/`: Contém ativos estáticos como imagens e fontes.
 - `public/`: Contém os ativos estáticos que são servidos diretamente pelo servidor web.
 - `docs/`: Contém a documentação do projeto.
 
@@ -33,7 +34,11 @@ Além das requisições REST tradicionais via Axios, a aplicação mantém uma i
 
 ## Roteamento
 
-O roteamento é tratado pelo `app-router.jsx`, que usa uma biblioteca de roteamento do lado do cliente (provavelmente React Router) para mapear as URLs para os componentes de página apropriados.
+O roteamento é tratado pelo `src/app-router.jsx` com React Router, separando as rotas em dois grupos de *layout routes* controlados por verificação de sessão (hCaptcha):
+
+- **`OpenForAll`** (`src/components/captcha-verifier/open-for-all.jsx`): envolve páginas de acesso livre definidas em `src/resources/open-routes.jsx` (como `/development`, `/manifest`, `/news/:id?`, `/terms-of-service`, `/404` e `*`) dentro do `AppLayout` sem exigir verificação prévia de captcha.
+- **`RequireCaptcha`** (`src/components/captcha-verifier/require-captcha.jsx`): envolve as demais rotas da aplicação; caso a sessão ainda não esteja verificada (`!isVerified`), exibe o componente `CaptchaVerifier`, que importa `openRoutes` diretamente de `src/resources/open-routes.jsx` e gera os links de acesso livre via `getOpenRouteLinks` (`src/lib/open-routes-utils.js`) usando o `labelMap` de `src/resources/resources.js`, liberando automaticamente o destino original após a validação.
+- **Indexação (`robots.txt`)**: o script `scripts/generate-robots.js` (`npm run robots`, integrado ao pipeline `npm run build` antes do `vite build`) lê `src/resources/open-routes.jsx` e gera `public/robots.txt` bloqueando as rotas protegidas por captcha (`Disallow: /`), liberando apenas os assets necessários para renderização da SPA (`/assets/`, `/images/`, `/fonts/`, `/static/`, etc.) e as rotas públicas de `openRoutes`, além de apontar para o `sitemap.xml`.
 
 ## Gerenciamento de Estado
 
@@ -52,9 +57,9 @@ O processo de build do projeto é gerenciado pelo Vite, utilizando internamente 
 
 ## Subsistema de Calendário, Feriados e Exceções Operacionais
 
-A camada de inteligência temporal e de quadro de horários da aplicação é organizada de maneira modular sob `src/assets/holidays/` e consumida através de utilitários em `src/lib/holiday-utils.js`:
+A camada de inteligência temporal e de quadro de horários da aplicação é organizada de maneira modular sob `src/resources/holidays/` e consumida através de utilitários em `src/lib/holiday-utils.js`:
 
-- `src/assets/holidays/`:
+- `src/resources/holidays/`:
   - `national.js`: Feriados nacionais fixos e de abrangência universal.
   - `state.js`: Feriados de nível estadual (ex: Minas Gerais).
   - `regional.js`: Feriados municipais e metropolitanos estruturados por cidade (`city`) e linhas afetadas.

@@ -1,7 +1,7 @@
 import {Badge, Button, FormControl, InputGroup} from 'react-bootstrap';
 import PropTypes from 'prop-types';
 
-import {quickSearchLinks} from "@/assets/resources.js";
+import {quickSearchLinks} from "@/resources/resources.js";
 
 const QUICK_SEARCH_TERMS = [...quickSearchLinks].sort();
 

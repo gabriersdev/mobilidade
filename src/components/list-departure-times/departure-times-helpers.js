@@ -38,6 +38,45 @@ export const enhanceDepartureTimes = (departureTimesData, observationsData, uniq
   });
 };
 
+export function deduplicateDepartureTimes(data) {
+  if (!data || !Array.isArray(data)) return data;
+
+  const uniqueMap = new Map();
+
+  for (const item of data) {
+    const normalizedTime = item?.["departure_time"]
+      ? String(item["departure_time"]).slice(0, 5)
+      : "";
+    const key = `${item?.direction}-${item?.day}-${normalizedTime}`;
+
+    if (!uniqueMap.has(key)) {
+      uniqueMap.set(key, {
+        ...item,
+        observations: item.observations ? [...item.observations] : null,
+      });
+      continue;
+    }
+
+    if (item.observations?.length) {
+      const existing = uniqueMap.get(key);
+      const mergedObservations = existing.observations ? [...existing.observations] : [];
+
+      for (const obs of item.observations) {
+        const alreadyExists = mergedObservations.some(
+          (existingObs) => existingObs.label === obs.label && existingObs.abrev === obs.abrev
+        );
+        if (!alreadyExists) {
+          mergedObservations.push(obs);
+        }
+      }
+
+      existing.observations = mergedObservations.length ? mergedObservations : null;
+    }
+  }
+
+  return Array.from(uniqueMap.values());
+}
+
 export const applyNightObservations = (data) => {
   if (!data || !Array.isArray(data)) return data;
   return data.map((d) => {

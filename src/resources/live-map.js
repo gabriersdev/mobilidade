@@ -1,0 +1,38 @@
+const liveMaps = {
+  "12": ["4999", "https://editor.mobilibus.com/web/bus2you/1sb79#hf58"],
+  // TODO - tratar duplicação de linha com diferentes IDs
+  "13": ["4998", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5g"],
+  "14": ["4998", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5g"],
+  "15": ["4997", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5h"],
+  "16": ["4993", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5e"],
+  "17": ["4992", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5f"],
+  "18": ["4991", "https://editor.mobilibus.com/web/bus2you/1sb79#hf3u"],
+  "19": ["4988", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5a"],
+  "20": ["4987", "https://editor.mobilibus.com/web/bus2you/1sb79#hf57"],
+  "21": ["4986", "https://editor.mobilibus.com/web/bus2you/1sb79#hf56"],
+  "22": ["4925", "https://editor.mobilibus.com/web/bus2you/1sb79#hevi"],
+  "23": ["4920", "https://editor.mobilibus.com/web/bus2you/1sb79#hevf"],
+  "24": ["4900", "https://editor.mobilibus.com/web/bus2you/1sb79#hevg"],
+  "25": ["4687", "https://editor.mobilibus.com/web/bus2you/1sb79#hf0f"],
+  "26": ["4685", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1b"],
+  "27": ["4680", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1c"],
+  "28": ["4600", "https://editor.mobilibus.com/web/bus2you/1sb79#hf0v"],
+  "29": ["4610", "https://editor.mobilibus.com/web/bus2you/1sb79#hf10"],
+  "30": ["4620", "https://editor.mobilibus.com/web/bus2you/1sb79#hf11"],
+  "31": ["4640", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1k"],
+  "32": ["4645", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1j"],
+  "33": ["4650", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1n"],
+  "34": ["4655", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1d"],
+  "35": ["4665", "https://editor.mobilibus.com/web/bus2you/1sb79#hf1l"],
+  "36": ["4670", "https://editor.mobilibus.com/web/bus2you/1sb79#hf19"],
+  "37": ["4675", "https://editor.mobilibus.com/web/bus2you/1sb79#hf18"],
+  "38": ["4676", "https://editor.mobilibus.com/web/bus2you/1sb79#hf07"],
+  "39": ["4677", "https://editor.mobilibus.com/web/bus2you/1sb79#hf0d"],
+  "40": ["4970", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5c"],
+  "41": ["4989", ""],
+  "42": ["4990", ""],
+  "43": ["4651", "https://editor.mobilibus.com/web/bus2you/1sb79#hf0b"],
+  "44": ["4660", "https://editor.mobilibus.com/web/bus2you/1sb79#hf09"]
+};
+
+export default liveMaps;

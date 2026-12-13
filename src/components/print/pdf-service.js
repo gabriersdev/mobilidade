@@ -1,4 +1,4 @@
-import config from "../../assets/config.js";
+import config from "@/resources/config.js";
 
 export const renderPdf = async (html, css) => {
   try {

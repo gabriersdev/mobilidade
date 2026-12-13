@@ -3,8 +3,8 @@ import moment from "moment";
 import {Button, ListGroup, Placeholder} from "react-bootstrap";
 import {Link, useParams} from "react-router-dom";
 
-import Util from "@/lib/Util.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import Utils from "@/lib/classes/Utils.js";
+import {dateConfigs} from "@/resources/resources.js";
 import {useHistoryData} from "@/hooks/use-history-data.jsx";
 
 import Alert from "@/components/ui/alert/alert.jsx";
@@ -24,7 +24,7 @@ export default function DeparturePoints() {
   const departureTimeDateIsValid = departureTimeDate.match(/^(\d+)X(\d+)X(\d+)$/) || false;
   
   const {setLabel} = useBreadcrumb();
-  const {error, loaded, data, lineData} = useHistoryData(Util.checkIsValid(id) ? id : null, null);
+  const {error, loaded, data, lineData} = useHistoryData(Utils.checkIsValid(id) ? id : null, null);
   
   useEffect(() => {
     document.title = "Mobilidade - Histórico de Pontos de Parada";
@@ -38,7 +38,7 @@ export default function DeparturePoints() {
     }
   }, [lineData, departureTimeDate, departureTimeDateIsValid, id]);
   
-  if (!Util.checkIsValid(id)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
+  if (!Utils.checkIsValid(id)) return <Alert variant={'danger'} margin={"mt-0"}>O id da linha não foi informado.</Alert>
   
   if (loaded) return (
     <AnimatedComponents>
@@ -64,8 +64,8 @@ export default function DeparturePoints() {
         <AnimatedComponents>
           <ListGroup>
             <ListGroup.Item as={Link} className={"cursor-pointer"} to={`/lines/${id}#paradas`}>
-              <span className={"d-block text-primary"}>{Util.renderText(Util.safeParseDate(lineData?.[0]?.["datetime_last_modify"]).format("DD/MM/YYYY"))}</span>
-              <span className={"text-body-tertiary"}>Pontos atualizados em {Util.renderText(Util.safeParseDate(lineData?.[0]?.["datetime_last_modify"]).format("DD/MM/YYYY"))}</span>
+              <span className={"d-block text-primary"}>{Utils.renderText(Utils.safeParseDate(lineData?.[0]?.["datetime_last_modify"]).format("DD/MM/YYYY"))}</span>
+              <span className={"text-body-tertiary"}>Pontos atualizados em {Utils.renderText(Utils.safeParseDate(lineData?.[0]?.["datetime_last_modify"]).format("DD/MM/YYYY"))}</span>
             </ListGroup.Item>
           </ListGroup>
         </AnimatedComponents>

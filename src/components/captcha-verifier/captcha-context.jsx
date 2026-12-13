@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from 'react';
-import apiClient from '@/assets/axios-config.js';
+import apiClient from '@/lib/axios-config.js';
 
 import {CaptchaContext} from './captcha-context-obj.js';
 

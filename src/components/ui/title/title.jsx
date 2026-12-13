@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import "@/components/ui/title/title.css";
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const Title = ({ type: Component = "h1", id, title, color = "#000", classX = "", children }) => {
   const content = title || children;
@@ -21,7 +21,7 @@ const Title = ({ type: Component = "h1", id, title, color = "#000", classX = "",
       style={{ color }}
       title={titleAttr}
     >
-      {typeof content === "string" ? Util.renderText(content) : content}
+      {typeof content === "string" ? Utils.renderText(content) : content}
     </Component>
   );
 };

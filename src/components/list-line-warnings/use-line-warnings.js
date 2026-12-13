@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import moment from "moment";
 
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 
 export const useLineWarnings = (line_id) => {
   const [data, setData] = useState([]);

@@ -387,7 +387,7 @@
 
           this.items = mapNewsToUiItems(data.news);
           this.setStatus(
-            `Notícia #${data.savedId} salva em src/assets/news/${data.savedId}.js. index.js e news.json atualizados.`,
+            `Notícia #${data.savedId} salva em src/resources/news/${data.savedId}.js. index.js e news.json atualizados.`,
             'success'
           );
         } catch (error) {
@@ -434,7 +434,7 @@
 
           this.items = mapNewsToUiItems(data.news);
           this.setStatus(
-            `${data.savedCount} notícias salvas em src/assets/news/. index.js e news.json atualizados.`,
+            `${data.savedCount} notícias salvas em src/resources/news/. index.js e news.json atualizados.`,
             'success'
           );
         } catch (error) {
@@ -470,7 +470,7 @@
         }
 
         const confirmed = confirm(
-          `Deseja remover a notícia #${item.id} ("${item.title}")?\n\nIsso apagará src/assets/news/${item.id}.js e atualizará index.js e news.json.`
+          `Deseja remover a notícia #${item.id} ("${item.title}")?\n\nIsso apagará src/resources/news/${item.id}.js e atualizará index.js e news.json.`
         );
         if (!confirmed) return;
 

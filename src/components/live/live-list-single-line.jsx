@@ -1,10 +1,10 @@
 import moment from "moment";
 import PropTypes from "prop-types";
 import {useCallback} from "react";
-import Util from "../../lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {Link} from "react-router-dom";
 import LiveShowItem from "./live-show-item.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 
@@ -30,9 +30,9 @@ export default function LiveListSingleLine({data, configs}) {
                 <span className="fw-bold ff-inherit text-info fs-5">{d?.["line_number"]}</span>
                 <span className={"ff-inherit text-body"}>
                   {
-                    parseInt(d?.["direction"] ?? "-1") === 1 ? (`${Util.renderText(d?.["departure_location"] ?? "")} ⇄ ${Util.renderText(d?.["destination_location"] ?? "")}`) :
-                      parseInt(d?.["direction"] ?? "-1") === 0 ? (`${Util.renderText(d?.["departure_location"] ?? "")} ⇄ ${Util.renderText(d?.["destination_location"] ?? "")}`) :
-                        parseInt(d?.["direction"] ?? "-1") === 2 ? (`${Util.renderText(d?.["destination_location"] ?? "")} ⇄ ${Util.renderText(d?.["departure_location"] ?? "")}`) : ""
+                    parseInt(d?.["direction"] ?? "-1") === 1 ? (`${Utils.renderText(d?.["departure_location"] ?? "")} ⇄ ${Utils.renderText(d?.["destination_location"] ?? "")}`) :
+                      parseInt(d?.["direction"] ?? "-1") === 0 ? (`${Utils.renderText(d?.["departure_location"] ?? "")} ⇄ ${Utils.renderText(d?.["destination_location"] ?? "")}`) :
+                        parseInt(d?.["direction"] ?? "-1") === 2 ? (`${Utils.renderText(d?.["destination_location"] ?? "")} ⇄ ${Utils.renderText(d?.["departure_location"] ?? "")}`) : ""
                   }
                 </span>
                 

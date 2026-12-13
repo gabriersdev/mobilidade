@@ -1,8 +1,8 @@
 import PropTypes from 'prop-types';
-import Util from '@/lib/Util.jsx';
+import Utils from '@/lib/classes/Utils.js';
 
 const DirectionTitle = ({direction, departure, destination}) => {
-  return <>{Util.getDirectionTitle(direction, departure, destination)}</>;
+  return <>{Utils.getDirectionTitle(direction, departure, destination)}</>;
 };
 
 DirectionTitle.propTypes = {

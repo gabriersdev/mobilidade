@@ -4,7 +4,7 @@ import Title from '@/components/ui/title/title.jsx';
 import InfoItem from '@/components/ui/info-item/info-item.jsx';
 import BusDetailsActions from './bus-details-actions.jsx';
 import LineIdentificationCompanyLogo from '@/components/line-identification/line-identification-company-logo.jsx';
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import {getConservationConfig, getStatusConfig} from "./bus-details-helpers.js";
 import VehicleFleetNumberView from "@/components/bus-repo/vehicle-fleet-number-view.jsx";
 import VehiclePropertiesImages from "@/components/bus-repo/vehicle-properties-images.jsx";
@@ -59,7 +59,7 @@ export default function BusDetailsHeader({vehicle}) {
               <div className="d-flex align-items-center gap-1">
                 <i className="bi bi-stopwatch"></i>
                 {/* Tratamento para corrigir o timezone que vem incorreto do banco */}
-                <span className="ms-1 text-body fw-medium">Infos. atualizadas {Util.renderText(Util.diffToHuman(vehicle.lastUpdate.replace("Z", "+03:00")))}</span>
+                <span className="ms-1 text-body fw-medium">Infos. atualizadas {Utils.renderText(Utils.diffToHuman(vehicle.lastUpdate.replace("Z", "+03:00")))}</span>
               </div>
             </InfoItem>
           )}

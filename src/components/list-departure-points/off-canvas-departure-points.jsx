@@ -1,7 +1,7 @@
 import {useContext} from "react";
 import Offcanvas from "react-bootstrap/Offcanvas";
-import Util from "../../lib/Util.jsx";
-import Alert from "../ui/alert/alert.jsx";
+import Utils from "@/lib/classes/Utils.js";
+import Alert from "@/components/ui/alert/alert.jsx";
 import {DPContext} from "./departure-points-context.jsx";
 import {Button} from "react-bootstrap";
 import {Link} from "react-router-dom";
@@ -16,7 +16,7 @@ const OffCanvasDeparturePoints = () => {
       </Offcanvas.Header>
       <Offcanvas.Body className={"d-flex flex-column gap-3"}>
         <h3 className={"fs-3 m-0 p-0"}>
-          {Util.renderText(pointDataOffcanvas.point_name ? `${pointDataOffcanvas.point_name} - ${pointDataOffcanvas.address}` : pointDataOffcanvas.address)}
+          {Utils.renderText(pointDataOffcanvas.point_name ? `${pointDataOffcanvas.point_name} - ${pointDataOffcanvas.address}` : pointDataOffcanvas.address)}
         </h3>
         
         <section>
@@ -27,7 +27,7 @@ const OffCanvasDeparturePoints = () => {
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
-            src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyDLVLgUmpHx7VfSA0qTMhYdKW1SVXKFTak&q=${Util.convertToSafeText(pointDataOffcanvas.address)}cidade+sabara+minas+gerais`}>
+            src={`https://www.google.com/maps/embed/v1/place?key=AIzaSyDLVLgUmpHx7VfSA0qTMhYdKW1SVXKFTak&q=${Utils.convertToSafeText(pointDataOffcanvas.address)}cidade+sabara+minas+gerais`}>
           </iframe>
           <Alert variant={"warning"} className={"mt-2"}>
             <span className={""}>
@@ -35,7 +35,7 @@ const OffCanvasDeparturePoints = () => {
             </span>
           </Alert>
           <a className={"link-opacity-100 d-flex gap-1 align-items-center mt-1"} style={{textDecoration: 'none'}}
-             href={`https://www.google.com/maps/search/?api=1&query=${Util.convertToSafeText(pointDataOffcanvas.address)}`}
+             href={`https://www.google.com/maps/search/?api=1&query=${Utils.convertToSafeText(pointDataOffcanvas.address)}`}
              rel={"noreferrer noopener"} target={"_blank"}
           >
             <span>Abrir no Maps</span>

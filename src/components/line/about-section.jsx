@@ -2,15 +2,14 @@ import {useCallback} from 'react';
 import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
 import moment from 'moment';
-import Util from '../../lib/Util.jsx';
-import Title from '../ui/title/title.jsx';
-import Grid from '../ui/grid/grid.jsx';
-import LiveBanner from '../banners/live-banner.jsx';
-import GuideBanner from '../banners/guide-banner.jsx';
-import NewsBanner from '../banners/news-banner.jsx';
+import Utils from '@/lib/classes/Utils.js';
+import Title from '@/components/ui/title/title.jsx';
+import Grid from '@/components/ui/grid/grid.jsx';
+import LiveBanner from '@/components/banners/live-banner.jsx';
+import GuideBanner from '@/components/banners/guide-banner.jsx';
+import NewsBanner from '@/components/banners/news-banner.jsx';
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
-import {numberConfigs} from "@/assets/resources.js";
-import {Badge} from "react-bootstrap";
+import {numberConfigs} from "@/resources/resources.js";
 
 const AboutSection = ({line}) => {
   const defaultImage = "/images/banner.png";
@@ -34,7 +33,7 @@ const AboutSection = ({line}) => {
               {line.line_number}
             </h2>
             <p className="m-0 text-white" style={{maxWidth: 900}}>
-              RIT {line.line_number.toString().at(0)}. {Util.resumeInfoLine({})}
+              RIT {line.line_number.toString().at(0)}. {Utils.resumeInfoLine({})}
             </p>
           </div>
         </div>
@@ -59,7 +58,7 @@ const AboutSection = ({line}) => {
         <p className="mb-0 text-muted">
           <i className="bi bi-eye-fill"></i>{" "}
           <span>
-            {(Util
+            {(Utils
               .greaterThan(line.count_access ?? 10, 10, 10))
               .toLocaleString(numberConfigs.lang)
             } visualizações</span>

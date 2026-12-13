@@ -1,8 +1,8 @@
 import {useContext} from 'react';
 import PropTypes from 'prop-types';
-import PaginationWithItems from '../pagination-with-items/pagination-with-items.jsx';
+import PaginationWithItems from '@/components/pagination-with-items/pagination-with-items.jsx';
 import {DPContext as DeparturePointsTheme} from './departure-points-context.jsx';
-import Util from "@/lib/Util.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 const DeparturePointList = ({points, currentPage, onPageChange}) => {
   const {handlePointClick} = useContext(DeparturePointsTheme);
@@ -24,7 +24,7 @@ const DeparturePointList = ({points, currentPage, onPageChange}) => {
         tabIndex={-1}
         style={{textDecoration: 'none', textAlign: 'left'}}
       >
-        {Util.renderText((point.address + (point.point_name ? ' - ' + point.point_name : '')).replace(/\\/g, ' - '))}
+        {Utils.renderText((point.address + (point.point_name.trim() ? ' - ' + point.point_name.trim() : '')).replace(/\\/g, ' - '))}
       </button>
     </li>
   );

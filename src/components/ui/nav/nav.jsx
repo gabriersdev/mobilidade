@@ -4,13 +4,13 @@ import {Link} from "react-router-dom";
 import {Badge, Container, Nav as BootstrapNav, Navbar, OverlayTrigger, Tooltip} from "react-bootstrap";
 
 import {useNavState} from "./use-nav-state.js";
-import {dateConfigs, navLinks, navLinksPageBus, elementIdsPageBus} from "@/assets/resources.js";
-import Util from "@/lib/Util.jsx";
+import {dateConfigs, navLinks, navLinksPageBus, elementIdsPageBus} from "@/resources/resources.js";
+import Utils from "@/lib/classes/Utils.js";
 import FormNav from "./form-nav.jsx";
 import BarInfo from "./bar-info.jsx";
 import NavScrollspy from "./nav-scrollspy.jsx";
-import AnimatedComponents from "../animated-component/animated-components.jsx";
-import InstallPWAButton from "../../install-PWA-button/install-PWA-button.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import InstallPWAButton from "@/components/install-PWA-button/install-PWA-button.jsx";
 
 moment.locale(dateConfigs.lang);
 
@@ -80,7 +80,7 @@ const Nav = () => {
                     overlay={
                       <Tooltip placement="bottom">
                         <p className="m-0 p-0 text-small">
-                          {Util.translateWeekDay(sabaraTime?.split(" ")?.[0], {suffix: true})}, {Util.renderText((sabaraTime?.split(" ")?.[1]))}
+                          {Utils.translateWeekDay(sabaraTime?.split(" ")?.[0], {suffix: true})}, {Utils.renderText((sabaraTime?.split(" ")?.[1]))}
                         </p>
                       </Tooltip>
                     }
@@ -89,11 +89,11 @@ const Nav = () => {
                       <span className="text-body-secondary d-inline-block">Sabará</span>
                       <i style={{fontSize: "2px"}} className="bi bi-circle-fill"></i>
                       <div className="text-body-secondary d-none d-sm-inline-block">
-                        <span className="text-uppercase">{Util.renderText((sabaraTime?.split(" ")?.[1]))}</span>
+                        <span className="text-uppercase">{Utils.renderText((sabaraTime?.split(" ")?.[1]))}</span>
                         <span> {sabaraTime?.split(" ")?.[2]}</span>
                       </div>
                       <div className="text-body-secondary d-inline-block d-sm-none">
-                        <span className="text-uppercase">{Util.renderText((sabaraTime?.split(" ")?.[1])?.normalize("NFD"))}</span>
+                        <span className="text-uppercase">{Utils.renderText((sabaraTime?.split(" ")?.[1])?.normalize("NFD"))}</span>
                         <span> {sabaraTime?.split(" ")?.[2]}</span>
                       </div>
                     </Link>

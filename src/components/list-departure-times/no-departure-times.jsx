@@ -1,12 +1,12 @@
 import {useContext} from "react";
 import {TimeContext} from "./departure-time-context.jsx";
-import {ThemeContext} from "../ui/theme-context/theme-context-obj.js";
-import Alert from "../ui/alert/alert.jsx";
-import Util from "../../lib/Util.jsx";
+import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
+import Alert from "@/components/ui/alert/alert.jsx";
+import Utils from "@/lib/classes/Utils.js";
 
 import moment from "moment";
 import PropTypes from "prop-types";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 
@@ -24,7 +24,7 @@ function NoDepartureTimes({isFirst}) {
 
   if (!isFirst) return null;
 
-  const currentDayName = Util.getCurrentDayGroupName(scope)[0];
+  const currentDayName = Utils.getCurrentDayGroupName(scope)[0];
   const directionDefaultEventKey = defaultEventKeys?.[direction] ?? defaultEventKey;
 
   const show = Array.isArray(directionDefaultEventKey) && directionDefaultEventKey.length === 0;

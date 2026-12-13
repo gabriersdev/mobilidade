@@ -2,7 +2,7 @@ import {useEffect, useState} from "react";
 import {Placeholder} from "react-bootstrap";
 import PropTypes from "prop-types";
 
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
 
 import Alert from "@/components/ui/alert/alert.jsx";
 import RouteMap from "@/components/route-map/route-map.jsx";

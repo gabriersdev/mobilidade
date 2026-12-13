@@ -2,8 +2,8 @@ import PropTypes from "prop-types";
 import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
 
-import Util from "@/lib/Util.jsx";
-import liveMap from "@/assets/live-map.js";
+import Utils from "@/lib/classes/Utils.js";
+import liveMap from "@/resources/live-map.js";
 import Title from "@/components/ui/title/title.jsx";
 import useDepartureTimes from "@/components/list-departure-times/use-departure-times.js";
 import Alert from "@/components/ui/alert/alert.jsx";
@@ -19,10 +19,9 @@ export default function RenderLiveMap({data}) {
     const processMap = async () => {
       if (lineId && !isLoaded) {
         // É necessário monitorar a mudança da URL, e mudança de id de linha: /lines/:id - algumas linhas não tem mapa atribuído
-        // Verificar @/assets/live-map.js
-        const existsLinkLiveMap = Object.entries(liveMap).find(item => item[0] === lineId.toString());
-        
-        const link = existsLinkLiveMap ? existsLinkLiveMap[1] : null;
+        // Verificar @/resources/live-map.js
+        const liveMapEntry = liveMap[lineId.toString()];
+        const link = liveMapEntry?.[1] || null;
         
         if (!link) {
           setContent(<></>);
@@ -35,7 +34,7 @@ export default function RenderLiveMap({data}) {
         }
         
         const uniqueDays = [...new Set(departures.map(d => d.day))];
-        const bestMatchIndex = await Util.getBestMatchDayIndex(uniqueDays, scope);
+        const bestMatchIndex = await Utils.getBestMatchDayIndex(uniqueDays, scope);
         
         if (bestMatchIndex !== -1) {
           setContent(

@@ -10,7 +10,7 @@ import AnimatedComponents from "@/components/ui/animated-component/animated-comp
 import CityInfoHeader from "@/components/city-info-header/city-info-header.jsx";
 
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 

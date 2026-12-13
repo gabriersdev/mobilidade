@@ -10,8 +10,9 @@ Esta seção fornece uma visão geral de alto nível das regras de negócio da a
 
 ## Regras de Autenticação e Autorização
 
-- Descreva quem pode acessar a aplicação.
-- Descreva os diferentes papéis e permissões.
+- **Verificação de Sessão por Captcha:** O acesso às funcionalidades que consomem dados da API/banco de dados exige sessão verificada via hCaptcha (`CaptchaProvider` + `RequireCaptcha`).
+- **Rotas de Acesso Livre (`OpenForAll`):** As rotas declaradas em `src/resources/open-routes.jsx` (como `/development`, `/manifest`, `/news/:id?`, `/terms-of-service`, `/404` e `*`) podem ser acessadas e navegadas livremente sem verificação prévia de captcha. A tela `CaptchaVerifier` lista automaticamente essas rotas navegáveis (excluindo `*`, `/404` e rotas com parâmetros obrigatórios, e normalizando parâmetros opcionais como `/news/:id?` para `/news`).
+- **Comportamento Seguro de Componentes Dependentes da API sem Captcha:** Quando o usuário navega em uma rota aberta sem sessão verificada (`!isVerified`), o hook `useLines` e o analytics global (`useGlobalAnalytics`) não disparam requisições protegidas para a API (evitando erros `401` e eventos desnecessários de expiração de sessão). Os componentes que exibem linhas (`GetAndListLines` e `LineLinks` no rodapé) apresentam um aviso informativo com atalho para a verificação de acesso em `/lines`.
 
 ## Regras de Validação de Dados
 
@@ -32,6 +33,7 @@ Esta seção fornece uma visão geral de alto nível das regras de negócio da a
 - **Exceções de Operação (Dias Atípicos):** A aplicação suporta a definição de exceções operacionais em dias específicos do ano (por exemplo, primeiro e segundo turnos de eleições gerais, ou dias de ponte entre feriados classificados como "dia útil atípico"). Essas exceções são processadas com **prioridade máxima** sobre o cálculo matemático de dias da semana e sobre feriados convencionais.
 - **Abrangência Territorial de Feriados:** A classificação de feriados é desacoplada do campo regulatório `scope` da tabela `lines`. Os eventos do calendário possuem abrangência territorial própria (`national`, `state`, `metropolitan`, `municipal` ou listas explícitas de linhas `lineIds`). Linhas de transporte são afetadas quando pertencem ao estado do feriado, passam pelo município onde o feriado ocorre (avaliando `departure_location` e `destination_location`), ou atendem a conurbação metropolitana, adotando o quadro de horários alvo configurado para aquele feriado (ex: domingo ou sábado para linhas metropolitanas em feriados da capital).
 - **Quadro de Horários por Sentido:** Em linhas com operação assimétrica entre sentidos (ex: atendimento aos fins de semana em apenas um dos sentidos), a avaliação do itinerário do dia (`[HOJE]`), expansão automática do acordeão, indicador de próximo horário (`Prox.`), contagem total de viagens e alerta de ausência de horários para o dia corrente são calculados de forma independente para cada sentido (`direction`).
+- **Deduplicação de Horários de Partida:** Antes da exibição na interface (tanto nos horários atuais quanto no histórico), os horários retornados pela API são deduplicados pela combinação `(direction, day, departure_time)` normalizada para `HH:mm`. Caso existam registros duplicados com `schedule_id` distintos, suas observações únicas são mescladas no horário consolidado antes da aplicação das observações noturnas (`NOT`), garantindo integridade na tabela, na contagem total de partidas e no cálculo de intervalos.
 
 
 ## Regras de Armazenamento Local e Cache

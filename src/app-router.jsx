@@ -1,36 +1,32 @@
 import {Route, Routes} from 'react-router-dom';
-import {useCaptcha} from '@/components/captcha-verifier/use-captcha.js';
 import {useGlobalEffects} from '@/hooks/use-global-effects.js';
-import AppLayout from '@/components/layout/app-layout.jsx';
-import {Company, DeparturePoints, Development, Guide, HistoryDayDepartureTimes, HistoryDepartureTimes, HistoryFares, Home, Lines, Live, Manifest, News, NotFound, Privacy, SabaraInfo, Search, TermsOfService} from "@/pages/index.d.ts";
-import CaptchaVerifier from "@/components/captcha-verifier/captcha-verifier.jsx";
+import {Company, DeparturePoints, Guide, HistoryDayDepartureTimes, HistoryDepartureTimes, HistoryFares, Home, Lines, Live, Privacy, SabaraInfo, Search} from "@/pages/index.d.ts";
 import Busao0800 from "@/pages/busao-0800/busao-0800.jsx";
 import BusDetails from "@/pages/bus-repo/bus-details.jsx";
 import BusList from "@/pages/bus-repo/bus-list.jsx";
+import OpenForAll from "@/components/captcha-verifier/open-for-all.jsx";
+import RequireCaptcha from "@/components/captcha-verifier/require-captcha.jsx";
+import {openRoutes} from "@/resources/open-routes.jsx";
 
-const AppRouter = () => {
-  // O hook agora também pode expor uma função para realizar a verificação no backend.
-  const {isVerified, handleVerification} = useCaptcha();
+function AppRouter() {
   useGlobalEffects();
   
-  // Se o usuário não estiver verificado, mostramos o Captcha.
-  // A prop 'onSuccess' será chamada pelo CaptchaVerifier com o token do captcha,
-  // que então aciona a verificação completa no backend.
-  if (!isVerified) return <CaptchaVerifier onSuccess={handleVerification}/>;
-  
   return (
-    <AppLayout>
-      <Routes>
-        <Route path="*" element={<NotFound/>}/>
-        <Route path="/404" element={<NotFound/>}/>
+    <Routes>
+      {/* Rotas acessíveis sem verificação captcha */}
+      <Route element={<OpenForAll/>}>
+        {openRoutes.map(({path, element}) => (
+          <Route key={path} path={path} element={element}/>
+        ))}
+      </Route>
+      
+      {/* Rotas que exigem verificação captcha */}
+      <Route element={<RequireCaptcha/>}>
         <Route path="/" element={<Home/>}/>
         <Route path="/search" element={<Search/>}/>
         <Route path="/lines/:id?" element={<Lines/>}/>
-        <Route path="/development" element={<Development/>}/>
-        <Route path="/terms-of-service" element={<TermsOfService/>}/>
         <Route path="/privacy" element={<Privacy/>}/>
         <Route path="/company/:id?" element={<Company/>}/>
-        <Route path="/news/:id?" element={<News/>}/>
         <Route path="/guide" element={<Guide/>}/>
         <Route path="/live" element={<Live/>}/>
         <Route path="/history/departure-times/:id" element={<HistoryDepartureTimes/>}/>
@@ -38,7 +34,6 @@ const AppRouter = () => {
         <Route path="/history/fares/:id" element={<HistoryFares/>}/>
         <Route path="/history/departure-points/:id" element={<DeparturePoints/>}/>
         <Route path="/sabara" element={<SabaraInfo/>}/>
-        <Route path="/manifest" element={<Manifest/>}/>
         
         <Route path="/bus" element={<BusList/>}/>
         <Route path="/bus-repo" element={<BusList/>}/>
@@ -46,9 +41,9 @@ const AppRouter = () => {
         <Route path="/bus-repo/:id" element={<BusDetails/>}/>
         
         <Route path="/busao-0800" element={<Busao0800/>}/>
-      </Routes>
-    </AppLayout>
+      </Route>
+    </Routes>
   );
-};
+}
 
 export default AppRouter;

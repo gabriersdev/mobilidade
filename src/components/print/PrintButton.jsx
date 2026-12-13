@@ -1,6 +1,6 @@
 import {Button, Spinner} from "react-bootstrap";
 import PropTypes from "prop-types";
-import AnimatedComponents from "../ui/animated-component/animated-components.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 
 const PrintButton = ({loading, onClick}) => {
   return (

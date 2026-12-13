@@ -1,4 +1,4 @@
-import newsA from '@/assets/news.js';
+import newsA from '@/resources/news.js';
 import moment from 'moment';
 
 const sortedNews = [...newsA]

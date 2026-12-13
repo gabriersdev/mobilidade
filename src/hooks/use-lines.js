@@ -1,53 +1,82 @@
 import {useEffect, useState} from 'react';
-import apiClient from "@/assets/axios-config.js";
+import apiClient from "@/lib/axios-config.js";
+import {useCaptcha} from "@/components/captcha-verifier/use-captcha.js";
 
 const cache = new Map();
 
-const useLines = (variant = 'all', params = {}) => {
+function useLines(variant = 'all', params = {}) {
+  const {isVerified} = useCaptcha();
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(true);
-  
+  const [loading, setLoading] = useState(isVerified);
+  const serializedParams = JSON.stringify(params);
+
   useEffect(() => {
-    const fetchLines = async () => {
-      const cacheKey = variant + JSON.stringify(params);
+    if (!isVerified) {
+      return;
+    }
+
+    let isCancelled = false;
+
+    async function fetchLines() {
+      const cacheKey = variant + serializedParams;
       if (cache.has(cacheKey)) {
-        setData(cache.get(cacheKey));
-        setLoading(false);
+        if (!isCancelled) {
+          setData(cache.get(cacheKey));
+          setError(null);
+          setLoading(false);
+        }
         return;
       }
-      
+
+      setLoading(true);
+      setError(null);
+
       let apiURL = `/lines/`;
       let method = 'get';
       let payload = undefined;
-      
+
       if (variant === 'main') {
         apiURL = `/lines/main`;
       } else if (variant === 'similar-lines') {
         apiURL = `/lines/similar-lines`;
         method = 'post';
-        payload = params;
+        payload = JSON.parse(serializedParams);
       }
-      
+
       try {
-        const response = method === 'post' 
-          ? await apiClient.post(apiURL, payload) 
+        const response = method === 'post'
+          ? await apiClient.post(apiURL, payload)
           : await apiClient.get(apiURL);
         const fetchedData = response.data;
         cache.set(cacheKey, fetchedData);
-        setData(fetchedData);
+        if (!isCancelled) {
+          setData(fetchedData);
+        }
       } catch (err) {
-        setError(err);
+        if (!isCancelled) {
+          setError(err);
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+        }
       }
-    };
-    
+    }
+
     fetchLines().then();
-   
-  }, [variant, JSON.stringify(params)]);
-  
-  return {data, error, loading};
-};
+
+    return () => {
+      isCancelled = true;
+    };
+  }, [isVerified, variant, serializedParams]);
+
+  return {
+    data: isVerified ? data : [],
+    error: isVerified ? error : null,
+    loading: isVerified ? loading : false,
+    requiresVerification: !isVerified,
+  };
+}
 
 export default useLines;

@@ -1,7 +1,7 @@
 // Custom hook for the clock
 import {useEffect, useState} from "react";
 import moment from "moment";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 

@@ -1,5 +1,5 @@
 import moment from "moment";
-import {dateConfigs} from "@/assets/resources.js";
+import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang)
 

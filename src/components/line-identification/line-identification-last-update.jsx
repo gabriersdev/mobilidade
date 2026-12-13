@@ -1,5 +1,5 @@
-import LineInfo from "../line-info/line-info.jsx";
-import Util from "../../lib/Util.jsx";
+import LineInfo from "@/components/line-info/line-info.jsx";
+import Utils from "@/lib/classes/Utils.js";
 import PropTypes from "prop-types";
 
 const LineIdentificationLastUpdate = ({datetimeLastModify}) => {
@@ -9,7 +9,7 @@ const LineIdentificationLastUpdate = ({datetimeLastModify}) => {
         datetimeLastModify && (<div className={"d-flex align-items-center gap-3 flex-wrap"}>
           <LineInfo label={{ref: 'Última atualização', value: ""}}>
             <i className="bi bi-stopwatch"></i>
-            <span className={"ms-1"}>Infos. atualizadas {Util.renderText(Util.diffToHuman(datetimeLastModify))}</span>
+            <span className={"ms-1"}>Infos. atualizadas {Utils.renderText(Utils.diffToHuman(datetimeLastModify))}</span>
           </LineInfo>
         </div>)
       }

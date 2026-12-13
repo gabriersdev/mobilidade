@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types';
 import {Link} from "react-router-dom";
 import {Dropdown, DropdownItem, DropdownMenu, DropdownToggle} from "react-bootstrap";
-import {reportMail} from "@/assets/resources.js";
+import {reportMail} from "@/resources/resources.js";
 
 const LiveMenu = ({selectedStop}) => (
   <Dropdown>

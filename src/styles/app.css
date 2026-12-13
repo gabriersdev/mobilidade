@@ -70,10 +70,16 @@
   text-wrap: balance;
 }
 
+.btn-sm,
+.btn-sm *,
 .text-sml,
 .small,
 .text-small {
   font-size: 13px !important;
+}
+
+.text-base {
+  font-size: 16px !important;
 }
 
 .fs-inherit {
