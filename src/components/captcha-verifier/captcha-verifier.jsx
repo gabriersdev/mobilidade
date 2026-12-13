@@ -155,19 +155,21 @@ function CaptchaVerifier() {
                 </div>
                 
                 <div className={"d-flex gap-2 flex-wrap"}>
-                  {publicLinks.map((route) => (
-                    <Button
-                      key={route.path}
-                      as={Link}
-                      to={route.path}
-                      variant={"info"}
-                      size={"sm"}
-                    >
+                  {publicLinks
+                    .toSorted((a, b) => a.label.localeCompare(b.label))
+                    .map((route) => (
+                      <Button
+                        key={route.path}
+                        as={Link}
+                        to={route.path}
+                        variant={"info"}
+                        size={"sm"}
+                      >
                       <span className={"text-base"}>
                         {route.label}
                       </span>
-                    </Button>
-                  ))}
+                      </Button>
+                    ))}
                 </div>
               </section>
             )

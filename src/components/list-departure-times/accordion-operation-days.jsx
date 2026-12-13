@@ -56,7 +56,7 @@ function AccordionOperationDays() {
         const isToday = defaultIndex === j;
         
         return (
-          <>
+          <div key={j}>
             <AccordionOperationDayItem
               key={j}
               j={j}
@@ -68,7 +68,7 @@ function AccordionOperationDays() {
               observations={observations}
               type={type}
             />
-          </>
+          </div>
         );
       })}
     </Accordion>

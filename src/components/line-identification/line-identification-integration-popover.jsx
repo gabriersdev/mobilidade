@@ -8,7 +8,12 @@ const LineIdentificationIntegrationPopover = forwardRef(({line, ...props}, ref) 
   const lineHaveAIntegration = [...linesWithManualIntegration].map(s => s.toString()).includes(line.line_number);
   
   if (!lineHaveAIntegration) return (
-    <Popover id="no-accessibility-popover" ref={ref} {...props}>
+    <Popover
+      trigger="click"
+      id="no-accessibility-popover"
+      ref={ref}
+      {...props}
+    >
       <Popover.Header as="h3" className={"inter"}>Integração</Popover.Header>
       <Popover.Body className={"text-small"}>
         Esta linha não possui integração. Isso significa que, se você precisar fazer baldeação para chegar ao seu destino, precisará desembolsar o valor integral de ambas as passagens.
@@ -17,7 +22,12 @@ const LineIdentificationIntegrationPopover = forwardRef(({line, ...props}, ref) 
   )
   
   return (
-    <Popover id="accessibility-popover" ref={ref} {...props}>
+    <Popover
+      trigger="click"
+      id="accessibility-popover"
+      ref={ref}
+      {...props}
+    >
       <Popover.Header as="h3" className={"inter"}>Integração</Popover.Header>
       <Popover.Body className={"text-small"}>
         <ListGroup className={"fs-inherit"}>
