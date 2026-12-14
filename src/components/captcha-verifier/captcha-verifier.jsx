@@ -93,7 +93,7 @@ function CaptchaVerifier() {
                         // TODO - tratar warning de eslint
                         {...traditionalRedirectProps}
                       >
-                      <span className={"text-base"}>
+                      <span className={"text-base line-clamp-1"}>
                         {font.label}
                       </span>
                         {
