@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.46.0",
   "type": "module",
-  "homepage": "https://gabriersdev.github.io/mobilidade",
+  "homepage": "https://mobilidade.lts.app.br",
   "engines": {
     "node": "^22.23.1"
   },
