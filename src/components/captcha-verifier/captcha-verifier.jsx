@@ -126,7 +126,7 @@ function CaptchaVerifier() {
                     Object.entries(liveMaps)
                       .filter(([, [, url]]) => Boolean(url))
                       // TODO - tratar warning de eslint
-                      .toSorted((a, b) => Number(a[0]) < Number(b[0]))
+                      .toSorted((a, b) => Number(a[0]) > Number(b[0]))
                       .map(([key, [lineNumber, url]]) => (
                         <Badge
                           key={key}
