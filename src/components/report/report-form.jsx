@@ -3,16 +3,16 @@ import HCaptcha from "@hcaptcha/react-hcaptcha";
 import PropTypes from "prop-types";
 import {useReportForm} from "./use-report-form.jsx";
 
-const FormLabel = ({props, children}) => {
-  return <BSFormLabel component="label" column="sm" className="fs-6 m-0 p-0 mb-2" {...props}>{children}</BSFormLabel>
+function FormLabel({props, children}) {
+  return <BSFormLabel component="label" column="sm" className="fs-6 m-0 p-0 mb-2" {...props}>{children}</BSFormLabel>;
 }
 
 FormLabel.propTypes = {
   props: PropTypes.shape({}),
   children: PropTypes.node.isRequired
-}
+};
 
-const ReportForm = ({handleCloseModal, options}) => {
+function ReportForm({handleCloseModal, options}) {
   const {
     email, setEmail,
     typeError, setTypeError,
@@ -25,7 +25,7 @@ const ReportForm = ({handleCloseModal, options}) => {
     btnCancel, inputVerificationCode,
     propsInput, handleSubmit
   } = useReportForm();
-  
+
   return (
     <Form onSubmit={handleSubmit} className={"mb-0 d-flex flex-column gap-3"}>
       {
@@ -50,11 +50,24 @@ const ReportForm = ({handleCloseModal, options}) => {
               <FormGroup>
                 <FormLabel props={{htmlFor: "error-message"}}>Descreva o erro</FormLabel>
                 <Form.Control
-                  as="textarea" className={"resize-none"} rows={"5"} id={"error-message"} value={message} onChange={(e) => setMessage(e.target.value)} maxLength={200}
+                  as="textarea"
+                  className={"resize-none"}
+                  rows={5}
+                  id={"error-message"}
+                  required
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  maxLength={200}
                 />
               </FormGroup>
               <div>
-                <HCaptcha sitekey={import.meta.env?.["VITE_HC_SITE_KEY"]} onVerify={setToken} ref={captchaRef}/>
+                <HCaptcha
+                  sitekey={import.meta.env?.["VITE_HC_SITE_KEY"]}
+                  onVerify={setToken}
+                  onExpire={() => setToken("")}
+                  onError={() => setToken("")}
+                  ref={captchaRef}
+                />
               </div>
             </>
           ) :
@@ -62,18 +75,24 @@ const ReportForm = ({handleCloseModal, options}) => {
             <FormGroup>
               <FormLabel props={{htmlFor: "verification-code"}}>Código de verificação</FormLabel>
               <FormControl
-                type={"number"} id={"verification-code"} value={verificationCode} onChange={(e) => setVerificationCode(e.target.value)} mask={"999999"}
-                {...propsInput.current} ref={inputVerificationCode}
+                type="text"
+                inputMode="numeric"
+                id={"verification-code"}
+                maxLength={6}
+                value={verificationCode}
+                onChange={(e) => setVerificationCode(e.target.value.replace(/\D/g, ""))}
+                {...propsInput.current}
+                ref={inputVerificationCode}
               />
             </FormGroup>
           ) : ""
       }
-      
+
       <div className={"mb-0 d-flex flex-column justify-content-end gap-2"}>
         {error ? (<Alert className={"m-0 alert-danger"}>{error}</Alert>) : ""}
         {feedback ? <>{feedback}</> : ""}
       </div>
-      
+
       <div className={"mb-0 d-flex justify-content-end gap-2"}>
         <Button type={"button"} variant="secondary" className={"px-3 py-1"} onClick={handleCloseModal} ref={btnCancel}>
           {!allOK ? "Cancelar" : "Fechar"}
@@ -87,7 +106,7 @@ const ReportForm = ({handleCloseModal, options}) => {
         }
       </div>
     </Form>
-  )
+  );
 }
 
 ReportForm.propTypes = {
@@ -96,6 +115,6 @@ ReportForm.propTypes = {
     value: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
     label: PropTypes.string.isRequired
   })).isRequired
-}
+};
 
 export default ReportForm;

@@ -7,6 +7,7 @@ import '@/styles/index.css'
 // Import Bootstrap CSS e JS
 // import 'bootstrap/dist/css/bootstrap.min.css';
 import '@/styles/bootstrap-cerulean.min.css';
+import '@/styles/custom-colors.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
 
 //  Import Bootstrap Icons

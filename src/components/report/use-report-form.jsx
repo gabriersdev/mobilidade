@@ -4,7 +4,7 @@ import config from '@/resources/config.js';
 import {Alert} from 'react-bootstrap';
 import {Link} from 'react-router-dom';
 
-export const useReportForm = () => {
+export function useReportForm() {
   const [email, setEmail] = useState("");
   const [typeError, setTypeError] = useState("");
   const [message, setMessage] = useState("");
@@ -28,26 +28,35 @@ export const useReportForm = () => {
     autoComplete: "off",
   });
   
+  function resetCaptcha() {
+    captchaRef.current?.resetCaptcha();
+    setToken("");
+  }
+  
   useEffect(() => {
-    captchaRef?.current?.resetCaptcha();
+    captchaRef.current?.resetCaptcha();
   }, []);
   
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setError("");
-    setFeedback("");
-  }, [email, typeError, message]);
+    if (!codeIsSent) setFeedback(null);
+  }, [email, typeError, message, verificationCode, codeIsSent]);
   
   useEffect(() => {
-    if (refTypeError.current) refTypeError.current.focus();
-    if (inputVerificationCode.current) inputVerificationCode.current.focus();
-  }, [refTypeError, inputVerificationCode]);
+    if (!codeIsSent && refTypeError.current) {
+      refTypeError.current.focus();
+    } else if (codeIsSent && inputVerificationCode.current) {
+      inputVerificationCode.current.focus();
+    }
+  }, [codeIsSent]);
   
-  const handleSubmit = (e) => {
+  function handleSubmit(e) {
     e.preventDefault();
     
     if (isLoading) {
-      alert("Já estamos processando o envio do formulário. Por favor, aguarde um instante.")
+      alert("Já estamos processando o envio do formulário. Por favor, aguarde um instante.");
+      return;
     }
     
     if (codeIsSent) {
@@ -56,7 +65,7 @@ export const useReportForm = () => {
         return;
       } else if (!messageId) {
         setError("O parâmetro não foi definido. Contate o administrador");
-        captchaRef.current.resetCaptcha();
+        resetCaptcha();
         return;
       }
       
@@ -64,13 +73,13 @@ export const useReportForm = () => {
       
       axios.post(`${config.host}/api/verify-code/`, {
         messageId: messageId,
-        code: verificationCode
+        code: verificationCode.trim()
       }).then(res => {
-        const ret = res.data
+        const ret = res.data;
         
         if (ret?.["res"] === 200) {
-          const successMess = "Tudo certo! Seu reporte foi enviado com sucesso e será verificado pela nossa equipe. Obrigado!"
-          setFeedback(<Alert className="alert-success mb-0">{successMess}</Alert>)
+          const successMess = "Tudo certo! Seu reporte foi enviado com sucesso e será verificado pela nossa equipe. Obrigado!";
+          setFeedback(<Alert className="alert-success mb-0">{successMess}</Alert>);
           
           alert(successMess);
           
@@ -83,12 +92,15 @@ export const useReportForm = () => {
         }
         
         setFeedback(<Alert className="alert-danger mb-0">{ret.message || "Algo não saiu como deveria. Tente novamente."}</Alert>);
-        captchaRef.current.resetCaptcha();
-      }).catch(e => {
-        console.error(e);
-        alert("Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.");
-        captchaRef.current.resetCaptcha();
-        setFeedback(<Alert className={"alert-danger mb-0"}>Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.</Alert>);
+        resetCaptcha();
+      }).catch(err => {
+        console.error(err);
+        const status = err.response?.status;
+        const apiMessage = status && status < 500 ? (err.response?.data?.message || err.response?.data?.error) : null;
+        const errorMessage = apiMessage || "Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.";
+        alert(errorMessage);
+        resetCaptcha();
+        setFeedback(<Alert className={"alert-danger mb-0"}>{errorMessage}</Alert>);
       }).finally(() => setIsLoading(false));
       
       return;
@@ -97,34 +109,43 @@ export const useReportForm = () => {
     if (!email.trim() || !typeError.trim() || !message.trim()) {
       setError("Você precisa preencher todos os dados.");
       setCodeIsSent(false);
-      captchaRef.current.resetCaptcha();
-    } else if (!token) {
-      setError('Por favor, complete o captcha antes de enviar.');
-      return false;
-    } else {
-      setIsLoading(true);
-      
-      axios.post(`${config.host}/api/report/`, {
-        token: token,
-        email: email.trim(),
-        typeError: typeError.trim(),
-        message: message.trim(),
-        page: window.location.pathname
-      }).then(res => {
-        setFeedback(<Alert className={"alert-info mb-0"}>
-          Um código foi enviado para o seu e-mail.{" "}
-          {email?.toLowerCase()?.includes("gmail") && <div className={"d-inline-block"}><Link to={"https://mail.google.com/mail/u/0/#inbox"} target={"_blank"} rel={"noreferrer noopener"}>Clique aqui para abrir o Gmail</Link> e obter o código de verificação.</div>}
-        </Alert>)
-        setMessageId(res.data.insertId)
-        setCodeIsSent(true)
-      }).catch(e => {
-        console.error(e);
-        captchaRef.current.resetCaptcha();
-        alert("Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.");
-        setFeedback(<Alert className={"alert-danger mb-0"}>Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.</Alert>);
-        setCodeIsSent(false);
-      }).finally(() => setIsLoading(false));
+      return;
     }
+    
+    if (!token) {
+      setError('Por favor, complete o captcha antes de enviar.');
+      return;
+    }
+    
+    setIsLoading(true);
+    
+    axios.post(`${config.host}/api/report/`, {
+      token: token,
+      email: email.trim(),
+      typeError: typeError.trim(),
+      message: message.trim(),
+      page: window.location.pathname
+    }).then(res => {
+      setFeedback(<Alert className={"alert-info mb-0"}>
+        Um código foi enviado para o seu e-mail.{" "}
+        {email?.toLowerCase()?.includes("gmail") && (
+          <div className={"d-inline-block"}>
+            <Link className={"text-primary-emphasis"} to={"https://mail.google.com/mail/u/0/#inbox"} target={"_blank"} rel={"noreferrer noopener"}>Clique aqui para abrir o Gmail</Link> e obter o código de verificação.
+          </div>)
+        }
+      </Alert>);
+      setMessageId(res.data.insertId);
+      setCodeIsSent(true);
+    }).catch(err => {
+      console.error(err);
+      resetCaptcha();
+      const status = err.response?.status;
+      const apiMessage = status && status < 500 ? (err.response?.data?.message || err.response?.data?.error) : null;
+      const errorMessage = apiMessage || "Não foi possível enviar a sua requisição. Tente novamente ou contacte o administrador.";
+      alert(errorMessage);
+      setFeedback(<Alert className={"alert-danger mb-0"}>{errorMessage}</Alert>);
+      setCodeIsSent(false);
+    }).finally(() => setIsLoading(false));
   }
   
   return {
@@ -145,4 +166,4 @@ export const useReportForm = () => {
     propsInput,
     handleSubmit
   };
-};
+}

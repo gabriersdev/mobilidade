@@ -32,7 +32,7 @@ const LatestNewsItem = ({ns}) => {
           <Image
             src={ns.img ?? "/news/marcopolo-44117.png"}
             alt={ns.title}
-            className={"w-100 h-100 rounded-1 object-fit-cover mb-2"}
+            className={"w-100 h-100 rounded-1 object-fit-cover mb-2 d-none"}
             style={{maxHeight: 150}}
           />
         </div>

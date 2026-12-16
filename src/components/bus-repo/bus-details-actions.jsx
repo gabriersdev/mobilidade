@@ -1,9 +1,8 @@
 import {Link} from "react-router-dom";
-import {Button, Dropdown, DropdownItem, DropdownMenu, DropdownToggle} from "react-bootstrap";
+import {Button} from "react-bootstrap";
 import PropTypes from "prop-types";
 
-import ReportIncidentModal from "@/components/report/report-incident-modal.jsx";
-import ReportBugModal from "@/components/report/report-bug-modal.jsx";
+import ReportDropdown from "@/components/report/report-dropdown.jsx";
 import BusShareButton from "./bus-share-button.jsx";
 
 const BusDetailsActions = ({vehicle}) => {
@@ -30,23 +29,7 @@ const BusDetailsActions = ({vehicle}) => {
         )
       }
       
-      <Dropdown>
-        <DropdownToggle
-          variant={"secondary"}
-          size={"sm"}
-        >
-          <span>Reportar</span>
-        </DropdownToggle>
-        
-        <DropdownMenu>
-          <DropdownItem>
-            <ReportBugModal/>
-          </DropdownItem>
-          <DropdownItem>
-            <ReportIncidentModal/>
-          </DropdownItem>
-        </DropdownMenu>
-      </Dropdown>
+      <ReportDropdown/>
     </div>
   );
 };
