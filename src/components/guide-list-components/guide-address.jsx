@@ -4,12 +4,14 @@ import PropTypes from 'prop-types';
 
 import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
 import GuideLineList from '@/components/guide-list-components/guide-line-list.jsx';
+import Utils from "@/lib/classes/Utils.js";
 
 const GuideAddress = ({address, lines, eventKey}) => (
-  <AccordionItem title={address.replace(/\\/g, ' - ')} eventKey={eventKey}>
+  <AccordionItem title={Utils.renderText(address.replace(/\\/g, ' - '))} eventKey={eventKey}>
     <ul className="ps-3 mt-0 mb-3" style={{lineHeight: 1.75}}>
       <GuideLineList lines={lines}/>
     </ul>
+    
     <div className="mt-1">
       <Button
         variant="primary"

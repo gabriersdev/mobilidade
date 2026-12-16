@@ -43,7 +43,7 @@ export default function HistoryTimeline({vehicle}) {
       id: 'init',
       vehicleId: vehicle.id,
       date: operationStartDate,
-      description: `Entrada do veículo modelo ${vehicle.modelYear} fabricado em ${manufactureYear} na operação da frota do operador "${vehicle.operator.name}" - ${descriptionStr.trim()}.`,
+      description: `Entrada do veículo modelo ${vehicle.modelYear} fabricado em ${manufactureYear} na operação de "${vehicle.operator.name}" ~ ${descriptionStr.trim()}.`,
       type: "Início da operação",
       isMaintenance: false
     });

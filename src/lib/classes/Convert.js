@@ -32,13 +32,15 @@ class Convert {
   }
   
   static colorIdentification(str) {
-    switch (str.toLowerCase()) {
+    switch (str.toLowerCase().trim()) {
       case "coletivo":
         return "bg-danger-subtle text-danger-emphasis";
       case "executivo":
         return "bg-success-subtle border-success text-success-emphasis";
+      case "seletivo":
+        return "bg-naval-blue-subtle border-naval-blue text-naval-blue-emphasis";
       default:
-        return "var(--purple)";
+        return "bg-purple-subtle border-purple text-purple-emphasis";
     }
   }
 }
