@@ -23,7 +23,7 @@ const LineCard = ({line}) => {
         title="Linha"
         link={`/lines/${line.line_id}`}
         badge={
-          <div className="d-flex flex-wrap gap-1">
+          <div className="d-flex flex-wrap align-items-center gap-1">
             <Badge className="bg-primary rounded-5 text-white" style={{letterSpacing: '0.5px'}}>
               N.º {line.line_number}
             </Badge>

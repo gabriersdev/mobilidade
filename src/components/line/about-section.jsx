@@ -33,7 +33,7 @@ const AboutSection = ({line}) => {
               {line.line_number}
             </h2>
             <p className="m-0 text-white" style={{maxWidth: 900}}>
-              RIT {line.line_number.toString().at(0)}. {Utils.resumeInfoLine({})}
+              {line.company_id === 4 && "RIT " + line.line_number.toString().at(0) + "."} {Utils.resumeInfoLine({})}
             </p>
           </div>
         </div>

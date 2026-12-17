@@ -55,10 +55,13 @@ export default function HistoryDepartureTimes() {
         data.map((item, index) => {
           const updateDateStr = item?.["update_date"] ? String(item["update_date"]).slice(0, 10) : null;
           const updateMoment = updateDateStr ? moment(updateDateStr, "YYYY-MM-DD") : moment();
+          const lastUpdateMoment = item?.["last_update"]
+            ? moment(item["last_update"], "YYYY-MM-DD HH:mm:ss")
+            : updateMoment;
 
           return (
             <ListGroup.Item as={Link} className={index !== 0 && (index % 10) !== 0 ? "border-top-0" : "border-top"} to={`/history/departure-times/${id || 0}/${Utils.renderText(updateMoment.format("YYYY[X]MM[X]DD"))}`} key={index}>
-              <span className={"d-block text-primary"}>{Utils.renderText(Utils.diffToHuman(updateMoment))}</span>
+              <span className={"d-block text-primary"}>{Utils.renderText(Utils.diffToHuman(lastUpdateMoment))}</span>
               <span className={"text-body-tertiary"}>{item?.["count_departure_times"]} horários atualizados</span>
             </ListGroup.Item>
           );
