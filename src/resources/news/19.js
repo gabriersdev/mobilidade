@@ -1,7 +1,7 @@
 export default {
   "title": "Viação Cuiabá e Viação Brasília solicitam a criação de três novas linhas em Sabará",
   "resume": "As solicitações já foram deferidas pela SEINFRA, mas não há data para as linhas começarem a operar.",
-  "img": "",
+  "img": "/news/neobus-44089.jpg",
   "publishDate": "2026-12-19T00:00:00-03:00",
   "fixed": false,
   "content": [
