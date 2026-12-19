@@ -33,7 +33,7 @@ const NewsDetail = () => {
     <>
       <UpdatePageData title={article.title}/>
       <NewsC {...article} />
-      <NewsNavigation prevArticle={prevArticle} nextArticle={nextArticle}/>
+      <NewsNavigation prevArticle={prevArticle} currentArticle={article} nextArticle={nextArticle}/>
     </>
   );
 };

@@ -1,0 +1,14 @@
+export default {
+  "title": "Viação Cuiabá e Viação Brasília solicitam a criação de três novas linhas em Sabará",
+  "resume": "As solicitações já foram deferidas pela SEINFRA, mas não há data para as linhas começarem a operar.",
+  "img": "",
+  "publishDate": "2026-12-19T00:00:00-03:00",
+  "fixed": false,
+  "content": [
+    "A Viação Cuiabá e a Viação Brasília, que compõem o Consórcio Estrada Real, solicitaram entre outubro e novembro a criação de três novas linhas para o Transporte Público Metropolitano em Sabará.",
+    "<>Os pedidos foram publicados nas edições de <Link to={\"https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dados=%7B%22dataPublicacaoSelecionada%22:%222026-10-29T00:00:00%22,%22idCadernoEdicaoSelecionado%22:331274,%22edicaoId%22:null,%22publicacaoId%22:null,%22paginaSelecionada%22:45,%22textoPesquisa%22:%22linha%252020007%22%7D\"}>29 de outubro</Link> e <Link to={\"https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dados=%7B%22dataPublicacaoSelecionada%22:%222026-11-19T00:00:00%22,%22idCadernoEdicaoSelecionado%22:331350,%22paginaSelecionada%22:48,%22textoPesquisa%22:%22linha%252020012%22%7D\"}>19 de novembro</Link> do Diário Oficial do Estado de Minas Gerais e, <Link to={\"https://www.jornalminasgerais.mg.gov.br/edicao-do-dia?dados=%7B%22dataPublicacaoSelecionada%22:%222026-12-02T00:00:00%22,%22idCadernoEdicaoSelecionado%22:331406,%22edicaoId%22:null,%22publicacaoId%22:null,%22paginaSelecionada%22:49,%22textoPesquisa%22:%22Aviso%2520n%25C2%25BA%2520039%252F2026%22%7D\"}>conforme publicação de 02 de dezembro</Link>, todos foram deferidos.</>",
+    "A Viação Brasília, que atende bairros como General Carneiro, Nações Unidas, Nossa Senhora de Fátima, Vila Rica, Carvalho de Brito, Novo Alvorada, Eucalipto e Mangueiras, solicitou a criação da linha 4611 - Beira Linha/Belo Horizonte. O trajeto tem 50,8 km, tarifa de R$ 8,80 e passa pelas avenidas dos Andradas e Assis Chateaubriand e pelas ruas dos Tupinambás e Aarão Reis. A linha será suporte para a 4610 - Itacolomi/Belo Horizonte.",
+    "Já a Viação Cuiabá, que opera as linhas do Centro Histórico e bairros adjacentes em Sabará, solicitou a criação das linhas 4994 - Roças Grandes/Belo Horizonte via Av. dos Andradas e 4995 - Sabará/Belo Horizonte via Av. dos Andradas. As duas têm itinerário diferente de todas as outras linhas da empresa, que acessam o Centro de Belo Horizonte e seu entorno pela MGC-262, seguindo pelo bairro Alvorada, Av. José Cândido da Silveira e Av. Cristiano Machado. As novas linhas chegarão ao destino pela Rua Carvalho de Brito e Av. Marzagânia até acessar a Av. dos Andradas, em Belo Horizonte.",
+    "A linha 4994 terá trajeto de 31,6 km e tarifa de R$ 8,80; a 4995, 51,5 km e o mesmo valor. Apesar do deferimento, não há definição de quando os novos itinerários começarão a operar."
+  ]
+};

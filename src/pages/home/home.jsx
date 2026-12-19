@@ -8,10 +8,11 @@ import SuggestLabel from "@/components/suggest-label/suggest-label.jsx";
 import FormValidSearch from "@/components/form-valid-search/form-valid-search.jsx";
 import GetAndListLines from "@/components/get-and-list-lines/get-and-list-lines.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import {defaultDescriptionPage} from "@/resources/resources.js";
 
 const Home = () => {
   useEffect(() => {
-    document.title = 'Mobilidade - Transporte Público em Sabará - MG | Horários, Pontos de Paradas e Pontos de Recarga'
+    document.title = defaultDescriptionPage;
   }, []);
   
   return (

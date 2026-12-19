@@ -5,6 +5,7 @@ import Alert from '@/components/ui/alert/alert.jsx';
 import PaginationWithItems from '@/components/pagination-with-items/pagination-with-items.jsx';
 import NewsC from '@/components/news/news.jsx';
 import NewsNavigation from './news-navigation.jsx';
+import UpdatePageData from "@/components/update-page-data/update-page-data.jsx";
 
 const NewsList = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -29,7 +30,7 @@ const NewsList = () => {
             return (
               <div className={'pb-5'} key={item.id}>
                 <NewsC {...item} />
-                <NewsNavigation prevArticle={prevArticle} nextArticle={nextArticle}/>
+                <NewsNavigation prevArticle={prevArticle} currentArticle={item} nextArticle={nextArticle}/>
               </div>
             );
           })}

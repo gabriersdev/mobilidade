@@ -151,6 +151,9 @@ const traditionalRedirectProps = {
   target: "_blank",
 }
 
+// TODO - definir para as páginas uma descrição para facilitar SEO
+const defaultDescriptionPage = "Mobilidade - Transporte Público em Sabará - MG | Horários, Pontos de Paradas e Pontos de Recarga";
+
 
 export {
   reportMail,
@@ -170,5 +173,6 @@ export {
   linesWithManualIntegrationWithSubwayBH,
   
   vehiclePropertiesImagesSRC,
-  traditionalRedirectProps
+  traditionalRedirectProps,
+  defaultDescriptionPage
 }
