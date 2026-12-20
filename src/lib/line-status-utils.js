@@ -11,3 +11,12 @@ export function isLineSuspended(line) {
 export function isLineActive(line) {
   return Number(line?.active ?? LINE_STATUS.ACTIVE) === LINE_STATUS.ACTIVE;
 }
+
+export function compareSuspendedLast(a, b) {
+  return Number(isLineSuspended(a)) - Number(isLineSuspended(b));
+}
+
+export function sortSuspendedLinesLast(lines) {
+  if (!Array.isArray(lines)) return [];
+  return [...lines].sort(compareSuspendedLast);
+}

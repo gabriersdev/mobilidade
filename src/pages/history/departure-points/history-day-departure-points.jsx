@@ -107,7 +107,7 @@ export default function HistoryDayDeparturePoints() {
 
   return (
     <AnimatedComponents>
-      <h1 className="m-0 p-0"><span className="text-body-secondary">Histórico de Pontos de Parada</span></h1>
+      <h1 className="m-0 p-0"><span className="text-body-secondary">Histórico de pontos de parada</span></h1>
       <Link to={`/lines/${id}`} className="text-decoration-none">
         <Title type="h2" classX=" fs-3 d-inline mt-1 p-0 d-block mb-0">
           <span className="d-block text-body" style={{fontSize: "inherit"}}>{lineTitle}</span>

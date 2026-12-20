@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import Convert from '@/lib/classes/Convert.js';
-import {isLineActive} from '@/lib/line-status-utils.js';
+import {compareSuspendedLast} from '@/lib/line-status-utils.js';
 
 export const useLineFilters = (initialData) => {
   const [data, setData] = useState(initialData || []);
@@ -27,40 +27,39 @@ export const useLineFilters = (initialData) => {
   
   const filteredData = useMemo(() => {
     function sortByNumberAsc(a, b) {
-      return a.line_number.localeCompare(b.line_number);
+      return String(a.line_number || '').localeCompare(String(b.line_number || ''));
     }
-    
+
+    function compareBySortOrder(a, b) {
+      switch (filters.sortOrder) {
+        case 'number-desc':
+          return String(b.line_number || '').localeCompare(String(a.line_number || ''));
+        case 'fare-asc':
+          return (Number(a.fare) || 0) - (Number(b.fare) || 0);
+        case 'fare-desc':
+          return (Number(b.fare) || 0) - (Number(a.fare) || 0);
+        case 'active-lines-asc':
+          return sortByNumberAsc(a, b);
+        case 'company-asc':
+          return String(a.company_name || '').localeCompare(String(b.company_name || ''));
+        case 'company-desc':
+          return String(b.company_name || '').localeCompare(String(a.company_name || ''));
+        case 'number-asc':
+        default:
+          return sortByNumberAsc(a, b);
+      }
+    }
+
     let processedData = [...data];
-    processedData.sort((a, b) => sortByNumberAsc(a, b))
-    
+
     // Filtering
     if (filters.lineType) processedData = processedData.filter(line => Convert.lineType(line.type) === filters.lineType);
     if (filters.isMetropolitan) processedData = processedData.filter(line => (filters.isMetropolitan === 'yes' ? line.is_metropolitan : !line.is_metropolitan));
     if (filters.company) processedData = processedData.filter(line => line.company_name === filters.company);
-    
-    // Sorting
-    processedData.sort((a, b) => {
-      switch (filters.sortOrder) {
-        case 'number-desc':
-          return b.line_number.localeCompare(a.line_number);
-        case 'fare-asc':
-          return a.fare - b.fare;
-        case 'fare-desc':
-          return b.fare - a.fare;
-        case 'active-lines-asc':
-          return Number(isLineActive(b)) - Number(isLineActive(a)) || sortByNumberAsc(a, b);
-        case 'company-asc':
-          return a.company_name.localeCompare(b.company_name);
-        case 'company-desc':
-          return b.company_name.localeCompare(a.company_name);
-        case 'number-asc':
-          return sortByNumberAsc(a, b);
-        default:
-          // eslint-disable-next-line react-hooks/purity
-          return Math.round(Math.random()) === 1 ? a : b;
-      }
-    });
-    
+
+    // Sorting: always keep suspended lines at the end of the listing
+    processedData.sort((a, b) => compareSuspendedLast(a, b) || compareBySortOrder(a, b));
+
     return processedData;
   }, [data, filters]);
   
