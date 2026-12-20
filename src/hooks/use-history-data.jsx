@@ -1,38 +1,64 @@
-import {useState, useEffect} from 'react';
+import {useState, useEffect} from "react";
 import apiClient from "@/lib/axios-config.js";
+
+function extractHistoryArray(responseData) {
+  if (Array.isArray(responseData?.[0])) {
+    return responseData[0];
+  }
+  return Array.isArray(responseData) ? responseData : [];
+}
 
 export function useHistoryData(lineId, fetchHistoryFn) {
   const [error, setError] = useState(null);
-  const [loaded, setIsLoaded] = useState(true);
+  const [loaded, setIsLoaded] = useState(Boolean(lineId));
   const [data, setData] = useState([]);
   const [lineData, setLineData] = useState([]);
 
   useEffect(() => {
-    const getData = async () => {
+    if (!lineId) return;
+
+    let isMounted = true;
+
+    async function getData() {
       setIsLoaded(true);
       setError(null);
-      try {
-        const line = await apiClient.post(`/lines/`, {id: lineId});
-        setLineData(line.data);
-        
-        if (fetchHistoryFn) {
-          const response = await fetchHistoryFn();
-          setData(response.data?.[0]);
-        } else {
-          setData([1]); // default fallback behavior seen in other files
-        }
-      } catch (error) {
-        console.error('Erro ao buscar dados:', error);
-        setError(error);
-      } finally {
-        setIsLoaded(false);
-      }
-    };
+      setData([]);
+      setLineData([]);
 
-    if (lineId) {
-      getData();
+      try {
+        const requests = [apiClient.post(`/lines/`, {id: lineId})];
+        if (fetchHistoryFn) {
+          requests.push(fetchHistoryFn());
+        }
+
+        const [lineResponse, historyResponse] = await Promise.all(requests);
+        if (!isMounted) return;
+
+        setLineData(Array.isArray(lineResponse?.data) ? lineResponse.data : []);
+        setData(fetchHistoryFn ? extractHistoryArray(historyResponse?.data) : [1]);
+      } catch (err) {
+        if (!isMounted) return;
+        console.error("Erro ao buscar dados:", err);
+        setError(err);
+      } finally {
+        if (isMounted) {
+          setIsLoaded(false);
+        }
+      }
     }
+
+    getData();
+
+    return () => {
+      isMounted = false;
+    };
   }, [lineId, fetchHistoryFn]);
 
-  return { error, loaded, data, setData, lineData };
+  return {
+    error: lineId ? error : null,
+    loaded: Boolean(lineId) && loaded,
+    data: lineId ? data : [],
+    setData,
+    lineData: lineId ? lineData : [],
+  };
 }

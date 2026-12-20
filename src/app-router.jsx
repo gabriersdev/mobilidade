@@ -1,6 +1,6 @@
 import {Route, Routes} from 'react-router-dom';
 import {useGlobalEffects} from '@/hooks/use-global-effects.js';
-import {Company, DeparturePoints, Guide, HistoryDayDepartureTimes, HistoryDepartureTimes, HistoryFares, Home, Lines, Live, Privacy, SabaraInfo, Search} from "@/pages/index.d.ts";
+import {Company, DeparturePoints, Guide, HistoryDayDeparturePoints, HistoryDayDepartureTimes, HistoryDepartureTimes, HistoryFares, Home, Lines, Live, Privacy, SabaraInfo, Search} from "@/pages/index.d.ts";
 import Busao0800 from "@/pages/busao-0800/busao-0800.jsx";
 import BusDetails from "@/pages/bus-repo/bus-details.jsx";
 import BusList from "@/pages/bus-repo/bus-list.jsx";
@@ -33,6 +33,7 @@ function AppRouter() {
         <Route path="/history/departure-times/:id/:id" element={<HistoryDayDepartureTimes/>}/>
         <Route path="/history/fares/:id" element={<HistoryFares/>}/>
         <Route path="/history/departure-points/:id" element={<DeparturePoints/>}/>
+        <Route path="/history/departure-points/:id/:date" element={<HistoryDayDeparturePoints/>}/>
         <Route path="/sabara" element={<SabaraInfo/>}/>
         
         <Route path="/bus" element={<BusList/>}/>

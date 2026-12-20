@@ -43,7 +43,7 @@ const AboutSection = ({line}) => {
           <span className="text-body-tertiaryd-inline-flex align-items-center justify-content-center"><i style={{fontSize: "2px"}} className="bi bi-circle-fill"></i></span>
           <Link to={`/history/fares/${line.line_id}`} className="text-decoration-none">Histórico de tarifas</Link>
           <span className="text-body-tertiaryd-inline-flex align-items-center justify-content-center"><i style={{fontSize: "2px"}} className="bi bi-circle-fill"></i></span>
-          <Link to={`/history/departure-points/${line.line_id}`} className="text-decoration-none">Histórico de pontos de paradas</Link>
+          <Link to={`/history/departure-points/${line.line_id}`} className="text-decoration-none">Histórico de Pontos de paradas</Link>
         </div>
       </SeeMore>
       
