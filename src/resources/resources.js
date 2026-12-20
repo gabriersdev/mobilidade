@@ -91,7 +91,7 @@ const labelMap = {
   "search": "Pesquisa",
   "terms-of-service": "Termos de Serviço",
   "privacy": "Privacidade",
-  "company": "Companhia",
+  "company": "Companhias",
   "development": "Desenvolvimento",
   "news": "Notícias",
   "history": "Histórico",

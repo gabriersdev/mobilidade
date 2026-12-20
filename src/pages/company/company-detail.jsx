@@ -1,124 +1,129 @@
-import {useEffect} from 'react';
-import {Link, useParams} from 'react-router-dom';
-import {Badge} from 'react-bootstrap';
+import {useEffect} from "react";
+import {useParams} from "react-router-dom";
+import {Badge} from "react-bootstrap";
 
-import {useCompany} from '@/hooks/use-company.js';
-import Title from '@/components/ui/title/title.jsx';
-import Alert from '@/components/ui/alert/alert.jsx';
-import FeedbackError from '@/components/ui/feedback-error/feedback-error.jsx';
-import AnimatedComponents from '@/components/ui/animated-component/animated-components.jsx';
-import LineIdentificationCompanyLogo from '@/components/line-identification/line-identification-company-logo.jsx';
-import CompanyPlaceholder from '@/pages/company/company-placeholder.jsx';
-import bcAll from '@/components/breadcrumb-app/breadcrumb-context.jsx';
-import VehicleBadge from "@/components/bus-repo/vehicle-badge.jsx";
+import {useCompany} from "@/hooks/use-company.js";
+import {
+  formatCompanyOperationalSummary,
+  normalizeCompanyField,
+  parseReportContact,
+} from "@/lib/company-utils.js";
+import Title from "@/components/ui/title/title.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
+import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import LineIdentificationCompanyLogo from "@/components/line-identification/line-identification-company-logo.jsx";
+import CompanyPlaceholder from "@/pages/company/company-placeholder.jsx";
+import CompanyLinesSection from "@/pages/company/company-lines-section.jsx";
+import CompanyVehiclesSection from "@/pages/company/company-vehicles-section.jsx";
+import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 
-const CompanyDetail = () => {
+function CompanyDetail() {
   const {id} = useParams();
   const {data, lines, vehicles, loading, error} = useCompany(id);
   const {setLabel} = useBreadcrumb();
-  
+
   useEffect(() => {
-    if (data) {
+    const breadcrumbKey = `/company/${id}`;
+
+    if (data && String(data.company_id) === String(id)) {
       document.title = `Mobilidade - Companhia ${data.company_name}`;
-      setLabel(id, data.company_name);
+      setLabel(breadcrumbKey, data.company_name);
+      return;
     }
-  }, [data, id, setLabel]);
-  
+
+    if (!loading && !data) {
+      const fallbackLabel = error ? "Erro ao carregar" : "Companhia não localizada";
+      document.title = `Mobilidade - ${fallbackLabel}`;
+      setLabel(breadcrumbKey, fallbackLabel);
+    }
+  }, [data, error, id, loading, setLabel]);
+
   if (loading) return <CompanyPlaceholder/>;
   if (error) return <FeedbackError code={error.response?.status || 500} text={error.message} type="card"/>;
   if (!data) return <Alert variant="danger" margin="mt-0">Companhia não localizada.</Alert>;
-  
-  const countLines = data.count_lines_actives;
-  
+
+  const description = normalizeCompanyField(data.description);
+  const contact = normalizeCompanyField(data.contact);
+  const reportContact = parseReportContact(data.report_contact);
+  const countLines = Number(data.count_lines_actives || 0);
+  const countSuspended = Number(data.count_lines_suspended || 0);
+  const countVehicles = Number(data.count_vehicles || vehicles.length || 0);
+
   return (
     <AnimatedComponents>
       <div className="mb-3">
-        <LineIdentificationCompanyLogo companyId={id}/>
+        <LineIdentificationCompanyLogo companyId={data.company_id} companyName={data.company_name}/>
       </div>
-      
+
       <span className="text-body-secondary">Companhia</span>
-      
+
       <div>
         <Title classX="fs-3 d-inline text-body mt-1 p-0 d-block">
-          <span className="text-balance" style={{fontSize: 'inherit'}}>
+          <span className="text-balance" style={{fontSize: "inherit"}}>
             {data.company_name}
           </span>
         </Title>
       </div>
-      
+
+      <div className="d-flex flex-wrap gap-2 mt-2">
+        <Badge
+          pill
+          bg={undefined}
+          className={countLines > 0 ? "bg-primary-subtle text-primary-emphasis" : "bg-secondary-subtle text-secondary-emphasis"}
+        >
+          {countLines > 0
+            ? `${countLines} ${countLines === 1 ? "linha" : "linhas"}`
+            : "Sem linhas ativas"}
+        </Badge>
+        {countSuspended > 0 && (
+          <Badge pill bg={undefined} className="bg-warning-subtle text-warning-emphasis">
+            {countSuspended} {countSuspended === 1 ? "suspensa" : "suspensas"}
+          </Badge>
+        )}
+        {countVehicles > 0 && (
+          <Badge pill bg={undefined} className="bg-secondary-subtle text-secondary-emphasis">
+            {countVehicles} {countVehicles === 1 ? "veículo" : "veículos"}
+          </Badge>
+        )}
+      </div>
+
       <section className="d-flex gap-4 gap-md-5 mt-5 flex-column">
+        {description && (
+          <div className="d-flex flex-column gap-1">
+            <span className="text-body-tertiary">Sobre</span>
+            <p className="mb-0">{description}</p>
+          </div>
+        )}
+
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Contato</span>
-          <span>{data.contact || 'Informação não cadastrada.'}</span>
+          <span>{contact || "Informação não cadastrada."}</span>
         </div>
-        
+
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Canal de reclamações</span>
-          <Link to={data.report_contact} rel="noreferrer noopener" target={"_blank"}>
-            {new URL(data.report_contact).origin?.replace(/(https:\/\/w*)/g, '').replace(/^\./, '') || 'Informação não cadastrada.'}
-          </Link>
-        </div>
-        
-        <div className="d-flex flex-column gap-1">
-          <span className="text-body-tertiary">Observações</span>
-          <span>
-            {countLines ? `${countLines} ${countLines > 1 ? 'linhas' : 'linha'} operadas pela companhia.` : 'Opera linhas de transporte público no estado de Minas Gerais.'}
-          </span>
-        </div>
-        
-        <div className="d-flex flex-column gap-1">
-          <span className="text-body-tertiary">Linhas</span>
-          
-          {
-            lines.length === 0 ? (
-              <>
-                Nenhuma linha ativa vinculada à essa companhia foi encontrada.
-              </>
-            ) : (
-              <div className="d-flex flex-wrap gap-2">
-                {lines.map((line) => (
-                  <Badge
-                    key={line.line_id}
-                    pill
-                    as={Link}
-                    to={`/lines/${line.line_id}`}
-                    className="rounded-5 text-decoration-none"
-                    style={{letterSpacing: '0.5px'}}
-                  >
-                    N.º {line.line_number}
-                  </Badge>
-                ))}
-              </div>
-            )
-          }
-        </div>
-        
-        <div>
-          {vehicles && vehicles.length > 0 && (
-            <div className="d-flex flex-column gap-1">
-              <span className="text-body-tertiary">Veículos</span>
-              
-              {
-                vehicles.length === 0 ? (
-                  <>
-                    Nenhum veículo vinculado à essa companhia foi encontrado.
-                  </>
-                ) : (
-                  <div className="d-flex flex-wrap gap-2">
-                    {vehicles.map((vehicle) => (
-                      <VehicleBadge key={vehicle.id} vehicle={vehicle}/>
-                    ))}
-                  </div>
-                )
-              }
-            </div>
+          {reportContact.isUrl ? (
+            <a href={reportContact.href} rel="noreferrer noopener" target="_blank">
+              {reportContact.label}
+            </a>
+          ) : (
+            <span>{reportContact.label || "Informação não cadastrada."}</span>
           )}
         </div>
+
+        <div className="d-flex flex-column gap-1">
+          <span className="text-body-tertiary">Observações</span>
+          <span>{formatCompanyOperationalSummary(data)}</span>
+        </div>
+
+        <CompanyLinesSection lines={lines}/>
+        <CompanyVehiclesSection vehicles={vehicles}/>
       </section>
     </AnimatedComponents>
   );
-};
+}
 
 export default CompanyDetail;

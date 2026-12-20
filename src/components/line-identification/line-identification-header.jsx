@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
+import {Badge} from "react-bootstrap";
 import Title from "@/components/ui/title/title.jsx";
 import LineIdentificationCompanyLogo from "@/components/line-identification/line-identification-company-logo.jsx";
+import {isLineSuspended} from "@/lib/line-status-utils.js";
 
 const LineIdentificationHeader = ({line}) => {
   return (
@@ -22,6 +24,14 @@ const LineIdentificationHeader = ({line}) => {
               {line.departure_location} ⇄ {line.destination_location}
             </span>
           </Title>
+          {isLineSuspended(line) && (
+            <Badge
+              className="bg-warning-subtle rounded-5 text-warning-emphasis"
+              style={{letterSpacing: "0.5px"}}
+            >
+              Suspensa
+            </Badge>
+          )}
         </hgroup>
         
         {

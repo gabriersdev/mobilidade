@@ -1,5 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import Convert from '@/lib/classes/Convert.js';
+import {isLineActive} from '@/lib/line-status-utils.js';
 
 export const useLineFilters = (initialData) => {
   const [data, setData] = useState(initialData || []);
@@ -39,11 +40,6 @@ export const useLineFilters = (initialData) => {
     
     // Sorting
     processedData.sort((a, b) => {
-      function verifyActiveLinesOnly(obj) {
-        if (Object.prototype.hasOwnProperty.call(obj, "line_number")) ![4989, 4990, 4992].includes(+obj.line_number);
-        else throw new Error("O parâmetro precisa ser um objeto e ter a propriedade \"line_number\".");
-      }
-      
       switch (filters.sortOrder) {
         case 'number-desc':
           return b.line_number.localeCompare(a.line_number);
@@ -52,9 +48,7 @@ export const useLineFilters = (initialData) => {
         case 'fare-desc':
           return b.fare - a.fare;
         case 'active-lines-asc':
-          // TODO - implementar verificação não estática desta condição
-          // Implementar melhoria na lógica de ordenação desta condição
-          return verifyActiveLinesOnly(a) || verifyActiveLinesOnly(b);
+          return Number(isLineActive(b)) - Number(isLineActive(a)) || sortByNumberAsc(a, b);
         case 'company-asc':
           return a.company_name.localeCompare(b.company_name);
         case 'company-desc':
