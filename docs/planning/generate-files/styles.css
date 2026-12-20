@@ -1,0 +1,169 @@
+:root,
+[data-bs-theme="light"] {
+  /* Project Custom Colors (from src/styles/custom-colors.css) */
+  --red: #DF0A0A;
+  --naval-blue: #3959D9;
+  --green-sheets: #538504;
+  --purple: #6434F4;
+
+  --bs-body-font-family: 'Inter', sans-serif;
+  --bs-body-bg: #ffffff;
+}
+
+/* Base Typography (from src/styles/index.css and src/styles/app.css) */
+body {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--bs-body-color);
+  background-color: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Inter Tight', 'Inter', sans-serif;
+  letter-spacing: normal;
+}
+
+.title-h2 {
+  font-size: 25px;
+  font-weight: 600;
+}
+
+.line-title-text {
+  letter-spacing: -1px;
+}
+
+.text-small {
+  font-size: 13px !important;
+}
+
+.fs-inherit {
+  font-size: inherit !important;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Project Color Shorthands */
+.red {
+  color: var(--red);
+}
+
+.naval-blue {
+  color: var(--naval-blue);
+}
+
+.green-sheets {
+  color: var(--green-sheets);
+}
+
+.purple {
+  color: var(--purple);
+}
+
+/* Badges & Legend (from src/styles/index.css and LegendItem) */
+.badge,
+.badge * {
+  font-weight: 600 !important;
+  letter-spacing: 0.25px;
+}
+
+.legend-badge-text {
+  font-size: 0.75rem;
+}
+
+/* Document Page Wrapper (A4-friendly static layout) */
+.pdf-document {
+  max-width: 840px;
+  margin: 0 auto;
+  padding: 2.5rem 2.25rem;
+}
+
+/* Line Identification Metadata Block */
+.line-info-list {
+  max-width: 650px;
+}
+
+.line-info-list,
+.line-last-update {
+  font-size: 0.9375rem;
+}
+
+/* Schedule Section & Timetable Grid */
+.direction-heading {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+.schedule-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.schedule-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #000000;
+}
+
+.timetable-grid {
+  table-layout: fixed;
+  width: 100%;
+  border-color: #ececec;
+  margin-bottom: 0;
+}
+
+.timetable-grid td {
+  padding: 0.2rem 0.45rem;
+  font-size: 1rem;
+  color: #000000;
+  border-color: #ececec;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Departure Points List */
+.departure-points-list li {
+  font-size: 1rem;
+  color: #000000;
+  line-height: 1.45;
+  padding: 0.35rem 0;
+}
+
+.items-gray *:not(span) {
+  color: #5E5E5E !important;
+}
+
+.text-body {
+  font-size: 16px;
+}
+
+/* Print / PDF Rules */
+@page {
+  size: A4 portrait;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+
+  .pdf-document {
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  .schedule-block,
+  .legend-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
