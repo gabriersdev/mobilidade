@@ -8,7 +8,7 @@ const DeparturePointsSection = forwardRef(({line}, ref) => (
   <section id="paradas" ref={ref} className="pt-3">
     <div className="d-flex flex-wrap justify-content-between align-items-start mb-2">
       <Title type="h3" classX="pb-2 text-body-secondary">Pontos de paradas</Title>
-      <Print variant="departure-points" prevContentTarget="id"/>
+      <Print variant="departure-points" lineId={line.line_id}/>
     </div>
     <ListDeparturePoints
       line_id={line.line_id}

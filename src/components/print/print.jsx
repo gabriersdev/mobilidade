@@ -1,65 +1,52 @@
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useState} from "react";
 import PropTypes from "prop-types";
 
 import ToastComponent from "@/components/ui/toast/toast.jsx";
 import GenericModal from "@/components/ui/modal/modal.jsx";
 import PrintButton from "./PrintButton.jsx";
 
-import {generateHtmlContent} from "./html-generator.js";
 import {renderPdf, downloadPdf} from "./pdf-service.js";
-import {cssContent} from "./print.css.js";
 
-const Print = ({variant, prevContentTarget}) => {
+function Print({variant, lineId}) {
   const [loading, setLoading] = useState(false);
-  const [printableAreaExists, setPrintableAreaExists] = useState(false);
   const [showToast, setShowToast] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [modalContent, setModalContent] = useState({title: "", body: ""});
-  
-  useEffect(() => {
-    const elementId = variant === "departure-times" ? "departure-times-data" : "departure-points-data";
-    const interval = setInterval(() => {
-      const element = document.getElementById(elementId);
-      setPrintableAreaExists(!!element);
-    }, 2000);
-    
-    return () => clearInterval(interval);
-  }, [variant]);
-  
-  const handlePrintError = (title, message) => {
+
+  const handlePrintError = useCallback((title, message) => {
     setModalContent({title, body: message});
     setShowErrorModal(true);
     setLoading(false);
-  };
-  
+  }, []);
+
   const handleClick = useCallback(async () => {
+    if (!lineId) return;
+
     setLoading(true);
-    
-    const {html, fileTitle, error} = generateHtmlContent(variant, prevContentTarget);
-    
-    if (error) {
-      handlePrintError("Erro na Geração de Conteúdo", error);
-      return;
-    }
-    
+
     try {
-      const pdfData = await renderPdf(html, cssContent);
-      downloadPdf(pdfData, fileTitle);
+      const {blob, fileName} = await renderPdf(lineId, variant);
+      downloadPdf(blob, fileName);
       setShowToast(true);
     } catch (err) {
-      const userFriendlyMessage = err.message.toLowerCase().includes("Muitas solicitações".toLowerCase())
-        ? `Espere um pouquinho! ${err.message}`
+      if (err?.status === 401) {
+        return;
+      }
+
+      const errorMessage = err?.message || "";
+      const userFriendlyMessage = errorMessage.toLowerCase().includes("muitas solicitações")
+        ? `Espere um pouquinho! ${errorMessage}`
         : "Ocorreu um erro ao gerar o PDF. Por favor, tente novamente mais tarde.";
       handlePrintError("Opa!", userFriendlyMessage);
     } finally {
       setLoading(false);
     }
-  }, [variant, prevContentTarget]);
-  
-  if (!printableAreaExists) {
+  }, [lineId, variant, handlePrintError]);
+
+  if (!lineId) {
     return null;
   }
-  
+
   return (
     <div>
       <GenericModal
@@ -78,11 +65,11 @@ const Print = ({variant, prevContentTarget}) => {
       <PrintButton loading={loading} onClick={handleClick}/>
     </div>
   );
-};
+}
 
 Print.propTypes = {
-  variant: PropTypes.string.isRequired,
-  prevContentTarget: PropTypes.string,
+  variant: PropTypes.oneOf(["departure-times", "departure-points"]).isRequired,
+  lineId: PropTypes.oneOfType([PropTypes.number, PropTypes.string]).isRequired,
 };
 
 export default Print;

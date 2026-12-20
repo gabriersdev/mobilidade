@@ -7,7 +7,7 @@ const DepartureTimesSection = ({line}) => (
   <section id="partidas" className="pt-3">
     <div className="d-flex flex-wrap justify-content-between align-items-start mb-2">
       <Title type="h3" classX="pb-2 text-body-secondary">Horários de partidas</Title>
-      <Print variant="departure-times" prevContentTarget="id"/>
+      <Print variant="departure-times" lineId={line.line_id}/>
     </div>
     <ListDepartureTimes
       line_id={line.line_id}
