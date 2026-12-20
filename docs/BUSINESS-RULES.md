@@ -44,6 +44,11 @@ Esta seção fornece uma visão geral de alto nível das regras de negócio da a
   - Em `FeaturedCompanies` (`src/components/form-search/featured-companies.jsx`), são exibidas **apenas** companhias que possuem linhas visíveis vinculadas (`count_lines_actives > 0`, consultadas via `GET /api/companies?onlyWithLines=true`).
   - Em `/company` (`src/pages/company/company-list.jsx`), todas as companhias cadastradas são listadas com sua descrição, resumo de linhas/veículos (ou status "Sem linhas ativas") e link para detalhes.
   - Em `/company/:id` (`src/pages/company/company-detail.jsx`), todas as informações reunidas da companhia (descrição, contato, canal de reclamações validado com segurança, resumo operacional, linhas vinculadas com indicação de suspensão e veículos) são obtidas em uma única requisição `GET /api/companies/:id`.
+- **Histórico de Pontos de Parada (`/history/departure-points/:id` e `/history/departure-points/:id/:date`):**
+  - A listagem de datas em `/history/departure-points/:id` consome `GET /api/history/departure-points/:id` (baseado em `departure_points.datetime_modify` convertido para `-03:00`), exibindo a data real de atualização dos pontos e as contagens de pontos atualizados (com detalhamento de ativos/inativos quando aplicável), sem reutilizar a data de modificação dos horários de partida (`departure_times`).
+  - Cada item da lista navega para a tela de snapshot `/history/departure-points/:id/:date` (`YYYYXMMXDD`), que consulta `POST /api/history/departure-points/` e exibe os pontos registrados naquela data agrupados por sentido, sinalizando pontos inativos (`active = 0`) com badge "Inativo" e mantendo link para os pontos atuais em `/lines/:id#paradas`.
+- **Histórico de Tarifas (`/history/fares/:id`):**
+  - A tela `/history/fares/:id` consome `GET /api/history/fares/:id` (baseado em `fare_history` vinculado a `lines.line_id` e `fares.fare_id`), exibindo valores formatados em moeda brasileira (`R$`), badge "Atual" na tarifa vigente, badge "Gratuita" quando o valor for `0,00`, variação percentual em relação à tarifa anterior e período real de vigência (`init_valid_fare` e `end_valid_fare`).
 
 
 ## Regras de Armazenamento Local e Cache
