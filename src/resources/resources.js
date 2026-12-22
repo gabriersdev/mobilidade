@@ -91,10 +91,13 @@ const labelMap = {
   "search": "Pesquisa",
   "terms-of-service": "Termos de Serviço",
   "privacy": "Privacidade",
-  "company": "Companhia",
+  "company": "Companhias",
   "development": "Desenvolvimento",
   "news": "Notícias",
   "history": "Histórico",
+  "departure-times": "Horários de partida",
+  "departure-points": "Pontos de parada",
+  "fares": "Tarifas",
   "guide": "Guia",
   "live": "Ao vivo",
   "sabara": "Sabará",
@@ -151,6 +154,9 @@ const traditionalRedirectProps = {
   target: "_blank",
 }
 
+// TODO - definir para as páginas uma descrição para facilitar SEO
+const defaultDescriptionPage = "Mobilidade - Transporte Público em Sabará - MG | Horários, Pontos de Paradas e Pontos de Recarga";
+
 
 export {
   reportMail,
@@ -170,5 +176,6 @@ export {
   linesWithManualIntegrationWithSubwayBH,
   
   vehiclePropertiesImagesSRC,
-  traditionalRedirectProps
+  traditionalRedirectProps,
+  defaultDescriptionPage
 }

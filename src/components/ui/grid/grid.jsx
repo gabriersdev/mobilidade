@@ -1,25 +1,17 @@
-import {useEffect, useRef, useState} from "react";
-
 import PropTypes from "prop-types";
 import "@/components/ui/grid/grid.css";
 
-const Grid = ({className, children, variant}) => {
-  const classNameValue = useRef(
-    (className ? `grid ${className !== 'main' ? className : ""}` : "grid") +
+function Grid({className, children, variant}) {
+  const gridClassName = (
+    (className ? `grid ${className !== "main" ? className : ""}` : "grid") +
     (variant ? ` ${variant}` : "")
+  ).trim();
+
+  return (
+    <div className={gridClassName}>
+      {children}
+    </div>
   );
-  
-  const [ret, setRet] = useState(<></>);
-  
-  useEffect(() => {
-    if (classNameValue.current) setRet(
-      <div className={classNameValue.current}>
-        {children}
-      </div>
-    );
-  }, [classNameValue])
-  
-  return ret;
 }
 
 Grid.propTypes = {

@@ -98,7 +98,7 @@ function CaptchaVerifier() {
                       </span>
                         {
                           (font.requestURL.startsWith("http") || font.requestURL.startsWith("https")) && (
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 26" height="16" class="d-none d-md-block" width="16" fill="currentColor">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 26" height="16" className="d-none d-md-block" width="16" fill="currentColor">
                               <path d="M5,21q-0.83,0-1.41-0.59T3,19V5Q3,4.17 3.59,3.59T5,3h7V5H5V19H19V12h2v7q0,0.82-0.59,1.41T19,21H5Zm4.7-5.3L8.3,14.3L17.6,5H14V3h7v7H19V6.4L9.7,15.7Z"/>
                             </svg>
                           )

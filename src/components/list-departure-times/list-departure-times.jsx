@@ -12,7 +12,7 @@ import Intermediate from "./intermediate.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import Moment from "moment";
 
-const ListDepartureTimes = ({line_id, departure_location, destination_location, variant, scope}) => {
+const ListDepartureTimes = ({line_id, departure_location, destination_location, variant, scope, isSuspended = false}) => {
   const {data, observations, error, isLoaded} = useDepartureTimes(line_id, variant);
   
   const [sortedDays, setSortedDays] = useState(null);
@@ -74,7 +74,18 @@ const ListDepartureTimes = ({line_id, departure_location, destination_location, 
   );
   if (error) return <AnimatedComponents><FeedbackError code={error.response?.status || 500} text={error.message} type={'card'}/></AnimatedComponents>;
   if (processingError) return <AnimatedComponents><Alert variant={'danger'}><span>Ocorreu um erro ao organizar os horários. Tente novamente mais tarde.</span></Alert></AnimatedComponents>;
-  if (data.length === 0) return <AnimatedComponents><Alert variant={'info'}><span>Não localizamos horários para esta linha.</span></Alert></AnimatedComponents>;
+  if (data.length === 0) {
+    if (isSuspended) {
+      return (
+        <AnimatedComponents>
+          <Alert variant={'warning'}>
+            <span>Esta linha está temporariamente suspensa e não possui horários de partida disponíveis no momento.</span>
+          </Alert>
+        </AnimatedComponents>
+      );
+    }
+    return <AnimatedComponents><Alert variant={'info'}><span>Não localizamos horários para esta linha.</span></Alert></AnimatedComponents>;
+  }
   
   // 6. Enquanto os dias estão sendo ordenados, mostramos uma mensagem
   if (!sortedDays) return <div>Organizando horários...</div>;
@@ -107,7 +118,8 @@ ListDepartureTimes.propTypes = {
     type: PropTypes.oneOf(["history", "current"]),
     departureTimeDate: PropTypes.oneOfType([PropTypes.string, Moment])
   }),
-  scope: PropTypes.any
+  scope: PropTypes.any,
+  isSuspended: PropTypes.bool,
 }
 
 export {ListDepartureTimes};

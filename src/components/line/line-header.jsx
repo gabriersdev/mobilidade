@@ -7,26 +7,40 @@ import ListLineWarnings from '@/components/list-line-warnings/list-line-warnings
 import ShowHolidayInfo from '@/components/line-info/show-holiday-info.jsx';
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import LineFloatingInfo from "@/components/line/line-floating-info.jsx";
+import {isLineSuspended} from "@/lib/line-status-utils.js";
 
-const LineHeader = ({line}) => (
-  <section id="id">
-    <LineIdentification/>
-    <LineFloatingInfo line={line}/>
-    <SeeMore height={225}>
-      <Grid className="align-items-stretch mt-5 w-100">
-        {line.observations && (
-          <Alert variant="secondary" margin="m-0">
-            <span>{line.observations}</span>
+const LineHeader = ({line}) => {
+  const suspended = isLineSuspended(line);
+
+  return (
+    <section id="id">
+      <LineIdentification/>
+      <LineFloatingInfo line={line}/>
+      {suspended && (
+        <div className="mt-4">
+          <Alert variant="warning" margin="m-0">
+            <span>
+              Esta linha está temporariamente suspensa e não possui horários de partida em operação no momento. As demais informações permanecem disponíveis para consulta.
+            </span>
           </Alert>
-        )}
-        <Weather/>
-        <ListLineWarnings line_id={line.line_id}/>
-        <ShowHolidayInfo line={line} scope={line.scope}/>
-      </Grid>
+        </div>
+      )}
+      <SeeMore height={225}>
+        <Grid className="align-items-stretch mt-5 w-100">
+          {line.observations && (
+            <Alert variant="secondary" margin="m-0">
+              <span>{line.observations}</span>
+            </Alert>
+          )}
+          <Weather/>
+          <ListLineWarnings line_id={line.line_id}/>
+          {!suspended && <ShowHolidayInfo line={line} scope={line.scope}/>}
+        </Grid>
 
-    </SeeMore>
-  </section>
-);
+      </SeeMore>
+    </section>
+  );
+};
 
 LineHeader.propTypes = {
   line: PropTypes.object.isRequired,

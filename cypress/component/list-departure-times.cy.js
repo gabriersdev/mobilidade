@@ -113,4 +113,30 @@ describe("ListDepartureTimes", () => {
     cy.contains("td", "05:00").should("contain.text", "VB");
     cy.contains("td", "05:30").should("contain.text", "AE");
   });
+
+  it("exibe alerta de suspensao quando a linha suspensa nao possui horarios", () => {
+    cy.intercept("POST", "**/api/departure_times/", {
+      statusCode: 200,
+      body: [],
+    }).as("getDepartureTimes");
+
+    cy.intercept("POST", "**/api/departure_times_observations/", {
+      statusCode: 200,
+      body: [],
+    }).as("getObservations");
+
+    mountDepartureTimes({
+      line_id: 99,
+      departure_location: "Centro",
+      destination_location: "Bairro",
+      scope: 1,
+      isSuspended: true,
+    });
+
+    cy.wait(["@getDepartureTimes", "@getObservations"]);
+
+    cy.get(".alert-warning")
+      .should("be.visible")
+      .and("contain.text", "temporariamente suspensa");
+  });
 });

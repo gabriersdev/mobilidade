@@ -4,6 +4,7 @@ import {Badge} from 'react-bootstrap';
 import Card from '@/components/ui/card/card.jsx';
 import Utils from '@/lib/classes/Utils.js';
 import Convert from '@/lib/classes/Convert.js';
+import {isLineSuspended} from '@/lib/line-status-utils.js';
 import GetCompanyIdentification from '@/components/line/get-company-identification.jsx';
 
 const LineCard = ({line}) => {
@@ -27,6 +28,14 @@ const LineCard = ({line}) => {
             <Badge className="bg-primary rounded-5 text-white" style={{letterSpacing: '0.5px'}}>
               N.º {line.line_number}
             </Badge>
+            {isLineSuspended(line) && (
+              <Badge
+                className="bg-warning-subtle rounded-5 text-warning-emphasis"
+                style={{letterSpacing: '0.5px'}}
+              >
+                Suspensa
+              </Badge>
+            )}
             {parseFloat(line.fare) > 0 && (
               <Badge
                 className="bg-primary-subtle rounded-5 text-primary-emphasis"

@@ -36,7 +36,8 @@ LineContext.propTypes = {
     fleet: PropTypes.number,
     airsuspension: PropTypes.number,
     wifi: PropTypes.number,
-    conc: PropTypes.number
+    conc: PropTypes.number,
+    active: PropTypes.number
   })
 }
 

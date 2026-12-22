@@ -1,40 +1,69 @@
-import {useEffect, useState} from 'react';
-import axios from 'axios';
-import config from '@/resources/config.js';
+import {useEffect, useState} from "react";
+import apiClient from "@/lib/axios-config.js";
 
-export const useCompany = (id) => {
+function useCompany(id) {
   const [data, setData] = useState(null);
   const [lines, setLines] = useState([]);
   const [vehicles, setVehicles] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(Boolean(id));
   const [error, setError] = useState(null);
-  
+
   useEffect(() => {
     if (!id) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setLoading(false);
       return;
     }
-    
-    const fetchData = async () => {
+
+    let isCancelled = false;
+
+    async function fetchData() {
+      setLoading(true);
+      setError(null);
+      setData(null);
+      setLines([]);
+      setVehicles([]);
+
       try {
-        const [companyRes, linesRes, vehiclesRes] = await Promise.all([
-          axios.post(`${config.host}/api/company/`, {company_id: id}),
-          axios.post(`${config.host}/api/company/lines`, {company_id: id}),
-          axios.post(`${config.host}/api/company/vehicles`, {company_id: id})
-        ]);
-        setData(companyRes.data[0]);
-        setLines(linesRes.data);
-        setVehicles(vehiclesRes.data || []);
+        const response = await apiClient.get(`/companies/${id}`);
+        const companyPayload = response.data || null;
+
+        if (!isCancelled) {
+          setData(companyPayload);
+          setLines(Array.isArray(companyPayload?.lines) ? companyPayload.lines : []);
+          setVehicles(Array.isArray(companyPayload?.vehicles) ? companyPayload.vehicles : []);
+        }
       } catch (err) {
-        setError(err);
+        if (!isCancelled) {
+          if (err?.response?.status === 404) {
+            setData(null);
+            setLines([]);
+            setVehicles([]);
+            setError(null);
+          } else {
+            setError(err);
+          }
+        }
       } finally {
-        setLoading(false);
+        if (!isCancelled) {
+          setLoading(false);
+        }
       }
-    };
-    
+    }
+
     fetchData();
+
+    return () => {
+      isCancelled = true;
+    };
   }, [id]);
-  
-  return {data, lines, vehicles, loading, error};
-};
+
+  return {
+    data: id ? data : null,
+    lines: id ? lines : [],
+    vehicles: id ? vehicles : [],
+    loading: id ? loading : false,
+    error: id ? error : null,
+  };
+}
+
+export {useCompany};
+export default useCompany;

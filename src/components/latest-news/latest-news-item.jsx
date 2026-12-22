@@ -1,6 +1,6 @@
 import PropTypes from "prop-types";
 import {Link} from "react-router-dom";
-import {Badge, Image, OverlayTrigger, Tooltip} from "react-bootstrap";
+import {Badge, OverlayTrigger, Tooltip} from "react-bootstrap";
 import Card from "@/components/ui/card/card.jsx";
 import Utils from "@/lib/classes/Utils.js";
 
@@ -12,12 +12,12 @@ const LatestNewsItem = ({ns}) => {
           {
             ns.fixed && (
               <OverlayTrigger overlay={
-                <Tooltip placement="bottom">
-                  <p className="m-0 p-0 text-small">
-                    Notícia fixada
-                  </p>
-                </Tooltip>
-              }>
+                                <Tooltip placement="bottom">
+                                  <p className="m-0 p-0 text-small">
+                                    Notícia fixada
+                                  </p>
+                                </Tooltip>
+                              }>
                 <Badge
                   className={"position-absolute rounded-circle p-0 m-0 d-flex align-items-center justify-content-center"}
                   style={{height: 32, width: 32, top: "0.25rem", left: "0.25rem"}}
@@ -29,12 +29,6 @@ const LatestNewsItem = ({ns}) => {
               </OverlayTrigger>
             )
           }
-          <Image
-            src={ns.img ?? "/news/marcopolo-44117.png"}
-            alt={ns.title}
-            className={"w-100 h-100 rounded-1 object-fit-cover mb-2 d-none"}
-            style={{maxHeight: 150}}
-          />
         </div>
         <div
           className={"position-absolute w-100 h-100 rounded-1"}

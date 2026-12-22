@@ -1,7 +1,5 @@
 const liveMaps = {
   "12": ["4999", "https://editor.mobilibus.com/web/bus2you/1sb79#hf58"],
-  // TODO - tratar duplicação de linha com diferentes IDs
-  "13": ["4998", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5g"],
   "14": ["4998", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5g"],
   "15": ["4997", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5h"],
   "16": ["4993", "https://editor.mobilibus.com/web/bus2you/1sb79#hf5e"],

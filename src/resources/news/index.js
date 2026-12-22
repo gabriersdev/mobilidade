@@ -17,6 +17,7 @@ import news15 from './15.js';
 import news16 from './16.js';
 import news17 from './17.js';
 import news18 from './18.js';
+import news19 from './19.js';
 
 const news = [
   news0,
@@ -37,7 +38,8 @@ const news = [
   news15,
   news16,
   news17,
-  news18
+  news18,
+  news19
 ];
 
 const returnNews = news.map((n, i) => {
