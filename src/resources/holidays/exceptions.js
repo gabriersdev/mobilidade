@@ -1,6 +1,6 @@
 import moment from "moment";
 
-// National / general operation exceptions applicable across all lines and scopes
+// National or general operation exceptions applicable across all lines and scopes
 export const nationalExceptions = [
   {
     name: "Eleições 2026 - 1º Turno",
@@ -17,10 +17,25 @@ export const nationalExceptions = [
     day: 25,
     groupName: "dia útil atípico",
     scope: "national"
+  },
+  {
+    name: "Véspera de natal",
+    year: 2026,
+    month: 12,
+    day: 24,
+    groupName: "sábado"
+  },
+  {
+    name: "Véspera de ano novo",
+    year: 2026,
+    month: 12,
+    day: 31,
+    groupName: "sábado"
   }
 ];
 
 export const regionalExceptions = {
+  // TODO - verificar. Parece não funcionar OU é sobrescrito por alguma outra determinação
   "SC04": [
     {
       name: "Eleições 2026 - 1º Turno",
