@@ -75,7 +75,7 @@
     "globby": "^17.0.0",
     "rollup-plugin-visualizer": "^7.3.0",
     "terser": "^5.51.4",
-    "vite": "8.4.4"
+    "vite": "8.4.5"
   },
   "overrides": {
     "js-yaml": "^4.2.0",
