@@ -34,7 +34,7 @@
     "@rollup/plugin-terser": "^1.1.0",
     "@vercel/speed-insights": "^2.1.1",
     "aos": "^2.3.4",
-    "axios": "1.22.0",
+    "axios": "1.23.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
     "downshift": "^9.6.0",
