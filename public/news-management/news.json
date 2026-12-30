@@ -281,7 +281,7 @@
     "id": 19,
     "title": "Viação Cuiabá e Viação Brasília solicitam a criação de três novas linhas em Sabará",
     "resume": "As solicitações já foram deferidas pela SEINFRA, mas não há data para as linhas começarem a operar.",
-    "img": "",
+    "img": "/news/neobus-44089.jpg",
     "publishDate": "2026-12-19T00:00",
     "publishDateRaw": "2026-12-19T00:00:00-03:00",
     "fixed": false,
@@ -291,6 +291,22 @@
       "A Viação Brasília, que atende bairros como General Carneiro, Nações Unidas, Nossa Senhora de Fátima, Vila Rica, Carvalho de Brito, Novo Alvorada, Eucalipto e Mangueiras, solicitou a criação da linha 4611 - Beira Linha/Belo Horizonte. O trajeto tem 50,8 km, tarifa de R$ 8,80 e passa pelas avenidas dos Andradas e Assis Chateaubriand e pelas ruas dos Tupinambás e Aarão Reis. A linha será suporte para a 4610 - Itacolomi/Belo Horizonte.",
       "Já a Viação Cuiabá, que opera as linhas do Centro Histórico e bairros adjacentes em Sabará, solicitou a criação das linhas 4994 - Roças Grandes/Belo Horizonte via Av. dos Andradas e 4995 - Sabará/Belo Horizonte via Av. dos Andradas. As duas têm itinerário diferente de todas as outras linhas da empresa, que acessam o Centro de Belo Horizonte e seu entorno pela MGC-262, seguindo pelo bairro Alvorada, Av. José Cândido da Silveira e Av. Cristiano Machado. As novas linhas chegarão ao destino pela Rua Carvalho de Brito e Av. Marzagânia até acessar a Av. dos Andradas, em Belo Horizonte.",
       "A linha 4994 terá trajeto de 31,6 km e tarifa de R$ 8,80; a 4995, 51,5 km e o mesmo valor. Apesar do deferimento, não há definição de quando os novos itinerários começarão a operar."
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Cartão ÓTIMO passa a ser aceito no transporte municipal de Sabará",
+    "resume": "A partir de 4 de janeiro de 2027, todos os cartões ÓTIMO ativos poderão ser utilizados também nas linhas municipais da cidade.",
+    "img": "",
+    "publishDate": "2026-12-30T00:00",
+    "publishDateRaw": "2026-12-30T00:00:00-03:00",
+    "fixed": false,
+    "content": [
+      "A partir de 4 de janeiro de 2027, o Cartão ÓTIMO passa a ser aceito nos ônibus do transporte coletivo municipal de Sabará. A medida, anunciada em conjunto pelo Consórcio ÓTIMO e pela Prefeitura Municipal de Sabará, unifica o uso do bilhete eletrônico já adotado nas linhas metropolitanas da Região Metropolitana de Belo Horizonte.",
+      "Quem já possui um Cartão ÓTIMO ativo não precisa solicitar outro cartão nem realizar qualquer procedimento adicional junto ao ÓTIMO. O cartão continuará funcionando normalmente no transporte metropolitano e passará a ser aceito também no transporte municipal de Sabará.",
+      "Todas as modalidades do Cartão ÓTIMO, desde que ativas, serão aceitas nos ônibus municipais: Cidadão, Vale-Transporte, Sênior e Especial com Acompanhante.",
+      "Para recargas presenciais, Sabará conta com três pontos credenciados do Cartão ÓTIMO: Drogaria Lucena (Rua Luís Cassiano, 80, Centro), Vianel (Rua Dois, 12, Borba Gato, garagem da linha 4900) e Drogaria Avante (Rua Comendador Viana, 372, Centro).",
+      "<>Em caso de dúvidas sobre a utilização do Cartão ÓTIMO no transporte municipal de Sabará, os usuários podem entrar em contato com o SAC ÓTIMO pelo telefone e WhatsApp (31) 3516-6000. Para consultar horários e pontos de recarga, <Link to={\"/lines\"}>acesse a página de linhas</Link> ou confira os detalhes do <Link to={\"/company/4\"}>Transporte Coletivo Metropolitano</Link>.</>"
     ]
   }
 ]
