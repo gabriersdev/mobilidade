@@ -40,5 +40,12 @@ export default [
     link: "/news/12",
     init: "2026-06-28T00:00:00-03:00",
     finish: "2026-06-30T00:00:00-03:00",
+  }, {
+    title: "Cartão ÓTIMO passa a ser aceito no transporte municipal de Sabará",
+    message: (<>A partir de 4 de janeiro de 2027, todos os cartões ÓTIMO ativos poderão ser usados também nos ônibus municipais de Sabará. Confira os detalhes e os pontos de recarga.</>),
+    link: "/news/20",
+    variant: "info",
+    init: "2026-12-30T00:00:00-03:00",
+    finish: "2027-01-25T00:00:00-03:00",
   }
 ]

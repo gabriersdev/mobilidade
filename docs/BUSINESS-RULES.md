@@ -49,6 +49,9 @@ Esta seção fornece uma visão geral de alto nível das regras de negócio da a
   - Cada item da lista navega para a tela de snapshot `/history/departure-points/:id/:date` (`YYYYXMMXDD`), que consulta `POST /api/history/departure-points/` e exibe os pontos registrados naquela data agrupados por sentido, sinalizando pontos inativos (`active = 0`) com badge "Inativo" e mantendo link para os pontos atuais em `/lines/:id#paradas`.
 - **Histórico de Tarifas (`/history/fares/:id`):**
   - A tela `/history/fares/:id` consome `GET /api/history/fares/:id` (baseado em `fare_history` vinculado a `lines.line_id` e `fares.fare_id`), exibindo valores formatados em moeda brasileira (`R$`), badge "Atual" na tarifa vigente, badge "Gratuita" quando o valor for `0,00`, variação percentual em relação à tarifa anterior e período real de vigência (`init_valid_fare` e `end_valid_fare`).
+- **Categorias de Avisos na Barra Superior (`BarInfo`):**
+  - Os avisos configurados em `src/resources/infos.jsx` são exibidos acima da barra de navegação apenas enquanto a data/hora atual estiver entre `init` e `finish`.
+  - Cada aviso suporta a propriedade opcional `variant` mapeada em `src/resources/bar-info-variants.js`: `danger` (padrão/fallback para alertas críticos), `warning` (atenção/alterações temporárias), `info` (comunicados informativos), `primary` (destaques/campanhas), `success` (novidades positivas/retornos) e `secondary` (avisos neutros), além de `icon` opcional para sobrescrever o ícone Bootstrap Icons padrão da categoria.
 
 
 ## Regras de Armazenamento Local e Cache
