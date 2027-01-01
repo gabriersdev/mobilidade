@@ -1,7 +1,7 @@
 {
   "name": "mobilidade",
   "private": true,
-  "version": "1.46.0",
+  "version": "1.49.0",
   "type": "module",
   "homepage": "https://mobilidade.lts.app.br",
   "engines": {
