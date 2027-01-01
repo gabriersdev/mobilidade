@@ -3,6 +3,7 @@ import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
 import moment from 'moment';
 import Utils from '@/lib/classes/Utils.js';
+import {formatLineAboutDescription} from '@/lib/string-utils.js';
 import Title from '@/components/ui/title/title.jsx';
 import Grid from '@/components/ui/grid/grid.jsx';
 import LiveBanner from '@/components/banners/live-banner.jsx';
@@ -13,6 +14,7 @@ import {numberConfigs} from "@/resources/resources.js";
 
 const AboutSection = ({line}) => {
   const defaultImage = "/images/banner.png";
+  const aboutDescription = formatLineAboutDescription(line);
   
   const renderText = useCallback((text) => {
     return text.split(/(\/)/).map((part, index) => {
@@ -32,8 +34,8 @@ const AboutSection = ({line}) => {
             <h2 className="text-white fs-1 fw-bold">
               {line.line_number}
             </h2>
-            <p className="m-0 text-white" style={{maxWidth: 900}}>
-              {line.company_id === 4 && "RIT " + line.line_number.toString().at(0) + "."} {Utils.resumeInfoLine({})}
+            <p className="m-0 text-white" style={{maxWidth: 900, whiteSpace: "pre-line"}}>
+              {aboutDescription}
             </p>
           </div>
         </div>

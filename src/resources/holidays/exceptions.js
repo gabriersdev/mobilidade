@@ -30,7 +30,7 @@ export const nationalExceptions = [
     year: 2026,
     month: 12,
     day: 31,
-    groupName: "sábado"
+    groupName: "domingo"
   }
 ];
 

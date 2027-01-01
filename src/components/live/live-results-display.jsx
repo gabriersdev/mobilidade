@@ -17,7 +17,8 @@ const LiveResultsDisplay = (
     datetimeOriginalFetch,
     now,
     configs,
-    resultSection
+    resultSection,
+    suspendedLineIds
   }
 ) => {
   return (
@@ -37,7 +38,11 @@ const LiveResultsDisplay = (
               <span>{Utils.renderText(departurePointSelected?.["title"])}</span>
             </div>
 
-            <LiveLinesAtPoint data={data} departurePointSelected={departurePointSelected} />
+            <LiveLinesAtPoint
+              data={data}
+              departurePointSelected={departurePointSelected}
+              suspendedLineIds={suspendedLineIds}
+            />
           </div>
 
           {loading ? (

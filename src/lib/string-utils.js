@@ -8,6 +8,24 @@ export function resumeInfoLine({modal, departure_location, destination_location}
   return `Linha de ${!modal || !departure_location ? "transporte público de Sabará-MG" : (modal + " de " + departure_location + " para " + destination_location)}. As informações são verificadas periodicamente. Se algo estiver errado, envie um reporte.`;
 }
 
+export function formatLineAboutDescription(line) {
+  const rawDescription = line?.description;
+  const trimmedDescription = rawDescription != null ? String(rawDescription).trim() : "";
+  const descriptionText = trimmedDescription && trimmedDescription !== "-"
+    ? trimmedDescription
+    : resumeInfoLine({});
+  const lineNumberStr = line?.line_number != null ? String(line.line_number).trim() : "";
+  const ritPrefix = Number(line?.company_id) === 4 && lineNumberStr
+    ? `RIT ${lineNumberStr.at(0)}.`
+    : "";
+
+  if (!ritPrefix || descriptionText.toLowerCase().startsWith(ritPrefix.slice(0, -1).toLowerCase())) {
+    return descriptionText;
+  }
+
+  return `${ritPrefix} ${descriptionText}`;
+}
+
 export function convertToSafeText(text) {
   if (!text) return '';
   

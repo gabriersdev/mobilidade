@@ -2,10 +2,11 @@ import {Link} from "react-router-dom";
 import {Badge} from "react-bootstrap";
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import useLines from "@/hooks/use-lines.js";
-import {isLineSuspended} from "@/lib/line-status-utils.js";
+import {excludeSuspendedLines} from "@/lib/line-status-utils.js";
 
 const LineLinks = () => {
   const {data: listLines, requiresVerification} = useLines();
+  const visibleLines = excludeSuspendedLines(listLines);
 
   if (requiresVerification) {
     return (
@@ -29,31 +30,20 @@ const LineLinks = () => {
       >
         <div className={"d-flex flex-row gap-1 align-items-center justify-content-start flex-wrap"}>
           {
-            [...listLines]
+            [...visibleLines]
               .toSorted((a, b) => a.line_number - b.line_number)
-              .map((line, i) => {
-                const suspended = isLineSuspended(line);
-                return (
-                  <Link
-                    to={`/lines/${line.line_id}`}
-                    key={i}
-                    title={suspended ? "Linha temporariamente suspensa" : undefined}
-                  >
-                    <Badge
-                      bg={suspended ? undefined : "primary"}
-                      pill={true}
-                      className={`${suspended ? "bg-warning-subtle text-warning-emphasis" : ""} d-inline-block`.trim()}
+              .map((line, i) => (
+                <Link to={`/lines/${line.line_id}`} key={line.line_id ?? i}>
+                  <Badge bg="primary" pill={true} className="d-inline-block">
+                    <span
+                      className={"d-block"}
+                      style={{letterSpacing: "0.5px", fontSize: "12.5px"}}
                     >
-                      <span
-                        className={"d-block"}
-                        style={{letterSpacing: "0.5px", fontSize: "12.5px"}}
-                      >
-                        N.º {line.line_number}
-                      </span>
-                    </Badge>
-                  </Link>
-                );
-              })
+                      N.º {line.line_number}
+                    </span>
+                  </Badge>
+                </Link>
+              ))
           }
         </div>
       </SeeMore>

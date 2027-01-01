@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from 'react';
 import Convert from '@/lib/classes/Convert.js';
-import {compareSuspendedLast} from '@/lib/line-status-utils.js';
+import {excludeSuspendedLines} from '@/lib/line-status-utils.js';
 
 export const useLineFilters = (initialData) => {
   const [data, setData] = useState(initialData || []);
@@ -18,12 +18,11 @@ export const useLineFilters = (initialData) => {
     }
   }, [initialData]);
   
+  const visibleData = useMemo(() => excludeSuspendedLines(data), [data]);
+
   const lineTypes = useMemo(() => {
-    if (Array.isArray(data)) {
-      return [...new Set(data.map((line) => Convert.lineType(line.type)).filter(Boolean))];
-    }
-    return [];
-  }, [data]);
+    return [...new Set(visibleData.map((line) => Convert.lineType(line.type)).filter(Boolean))];
+  }, [visibleData]);
   
   const filteredData = useMemo(() => {
     function sortByNumberAsc(a, b) {
@@ -50,18 +49,18 @@ export const useLineFilters = (initialData) => {
       }
     }
 
-    let processedData = [...data];
+    let processedData = [...visibleData];
 
     // Filtering
     if (filters.lineType) processedData = processedData.filter(line => Convert.lineType(line.type) === filters.lineType);
     if (filters.isMetropolitan) processedData = processedData.filter(line => (filters.isMetropolitan === 'yes' ? line.is_metropolitan : !line.is_metropolitan));
     if (filters.company) processedData = processedData.filter(line => line.company_name === filters.company);
 
-    // Sorting: always keep suspended lines at the end of the listing
-    processedData.sort((a, b) => compareSuspendedLast(a, b) || compareBySortOrder(a, b));
+    // Sorting
+    processedData.sort(compareBySortOrder);
 
     return processedData;
-  }, [data, filters]);
+  }, [visibleData, filters]);
   
   return {
     filteredData,

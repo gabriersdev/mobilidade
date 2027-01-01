@@ -3,7 +3,7 @@ import AnimatedComponents from '@/components/ui/animated-component/animated-comp
 import LineHeader from '@/components/line/line-header.jsx';
 import DepartureTimesSection from '@/components/line/departure-times-section.jsx';
 import DeparturePointsSection from '@/components/line/departure-points-section.jsx';
-import RenderLiveMap from '@/components/line/render-live-map.jsx';
+import RenderLineMap from '@/components/line/render-line-map.jsx';
 import RechargePointsSection from '@/components/line/recharge-points-section.jsx';
 import SimilarLinesSection from '@/components/line/similar-lines-section.jsx';
 import AboutSection from '@/components/line/about-section.jsx';
@@ -17,7 +17,9 @@ const LineDetails = ({line, paradasSection, data}) => (
             <LineHeader line={line}/>
             <DepartureTimesSection line={line}/>
             <DeparturePointsSection line={line} ref={paradasSection}/>
-            <RenderLiveMap data={data}/>
+            
+            <RenderLineMap data={data}/>
+            
             <RechargePointsSection line={line}/>
             <SimilarLinesSection line={line}/>
             <AboutSection line={line}/>

@@ -25,6 +25,7 @@ const Live = () => {
     error,
     loading,
     lines,
+    suspendedLineIds,
     departurePoints,
     datetimeOriginalFetch,
     now,
@@ -66,6 +67,7 @@ const Live = () => {
         now={now}
         configs={configs}
         resultSection={resultSection}
+        suspendedLineIds={suspendedLineIds}
       />
       
       <div className={"d-flex flex-column gap-3 mt-3"}>

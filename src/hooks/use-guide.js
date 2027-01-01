@@ -3,6 +3,7 @@ import {useLocation} from 'react-router-dom';
 
 import Utils from '@/lib/classes/Utils.js';
 import apiClient from "@/lib/axios-config.js";
+import {isLineSuspended} from "@/lib/line-status-utils.js";
 
 const GENERIC_ERROR = "Ocorreu um erro na consulta do Guia. Aguarde alguns minutos e tente novamente mais tarde.";
 
@@ -32,6 +33,14 @@ export const useGuide = () => {
       if (response.data) {
         const normalized = {};
         for (const [key, value] of Object.entries(response.data)) {
+          const visibleLines = Array.isArray(value)
+            ? value.filter((line) => !isLineSuspended(line) && !isLineSuspended(line?.data))
+            : [];
+
+          if (visibleLines.length === 0) {
+            continue;
+          }
+
           let cleanKey = key.trim().replace(/\s+/g, ' ');
           if (cleanKey.length > 0) {
             cleanKey = cleanKey.charAt(0).toUpperCase() + cleanKey.slice(1);
@@ -42,7 +51,7 @@ export const useGuide = () => {
           );
           
           if (existingKey) {
-            const mergedLines = [...normalized[existingKey], ...value];
+            const mergedLines = [...normalized[existingKey], ...visibleLines];
             const uniqueLinesMap = new Map();
             mergedLines.forEach(line => {
               if (line && line.lineId) {
@@ -53,7 +62,7 @@ export const useGuide = () => {
             });
             normalized[existingKey] = Array.from(uniqueLinesMap.values());
           } else {
-            normalized[cleanKey] = [...value];
+            normalized[cleanKey] = [...visibleLines];
           }
         }
         setOriginalData(normalized);

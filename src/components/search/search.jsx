@@ -7,7 +7,7 @@ import Card from "@/components/ui/card/card.jsx";
 import ListLines from "@/components/line/list-lines.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import apiClient from "@/lib/axios-config.js";
-import {sortSuspendedLinesLast} from "@/lib/line-status-utils.js";
+import {excludeSuspendedLines} from "@/lib/line-status-utils.js";
 
 const Search = ({value}) => {
   const [data, setData] = useState([]);
@@ -26,7 +26,7 @@ const Search = ({value}) => {
       try {
         const response = await apiClient.post(`/lines/search/`, {search: searchSanitized});
         // console.log("Response: ", response);
-        setData(sortSuspendedLinesLast(response.data));
+        setData(excludeSuspendedLines(response.data));
       } catch (error) {
         console.error('Erro ao buscar dados:', error);
         setError(error);

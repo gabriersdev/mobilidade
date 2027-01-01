@@ -2,6 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import apiClient from "@/lib/axios-config.js";
 import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
 import Utils from "@/lib/classes/Utils.js";
+import {excludeSuspendedLines, isLineSuspended} from "@/lib/line-status-utils.js";
 import moment from "moment";
 
 export const useLiveData = (departurePointSelected) => {
@@ -10,6 +11,7 @@ export const useLiveData = (departurePointSelected) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [lines, setLines] = useState(null);
+  const [suspendedLineIds, setSuspendedLineIds] = useState(() => new Set());
   const [departurePoints, setDeparturePoints] = useState(null);
   const [isOriginalFetch, setIsOriginalFetch] = useState(false);
   const [datetimeOriginalFetch, setDatetimeOriginalFetch] = useState(null);
@@ -21,11 +23,13 @@ export const useLiveData = (departurePointSelected) => {
 
   const fetchInitialData = useCallback(async (setDeparturePointSelected) => {
     await apiClient.get(`/lines/`).then((c) => {
-      setLines(c.data.map(c => {
+      const rawLines = Array.isArray(c.data) ? c.data : [];
+      setSuspendedLineIds(new Set(rawLines.filter(isLineSuspended).map((line) => String(line.line_id))));
+      setLines(excludeSuspendedLines(rawLines).map(line => {
         return {
-          id: c?.["line_id"] ?? -1,
-          title: Utils.renderText((c?.["line_number"] + " - ") + (c?.["line_name"] ?? "")),
-          name: Utils.renderText(c?.["departure_location"] + " ⇄ " + c?.["destination_location"])
+          id: line?.["line_id"] ?? -1,
+          title: Utils.renderText((line?.["line_number"] + " - ") + (line?.["line_name"] ?? "")),
+          name: Utils.renderText(line?.["departure_location"] + " ⇄ " + line?.["destination_location"])
         }
       }));
     }).catch((error) => {
@@ -144,6 +148,7 @@ export const useLiveData = (departurePointSelected) => {
     error, setError,
     loading, setLoading,
     lines, setLines,
+    suspendedLineIds,
     departurePoints, setDeparturePoints,
     isOriginalFetch, setIsOriginalFetch,
     datetimeOriginalFetch, setDatetimeOriginalFetch,

@@ -1,6 +1,6 @@
 import {useState, useEffect} from 'react';
 import apiClient from '@/lib/axios-config.js';
-import {sortSuspendedLinesLast} from '@/lib/line-status-utils.js';
+import {excludeSuspendedLines} from '@/lib/line-status-utils.js';
 
 export const useLineData = (id) => {
   const [data, setData] = useState([]);
@@ -25,9 +25,9 @@ export const useLineData = (id) => {
           let searchTerm = finalIdStr.replace('linha-', '');
           
           const searchResponse = await apiClient.post(`/lines/search/`, {search: searchTerm});
-          const orderedResults = sortSuspendedLinesLast(searchResponse.data);
-          if (orderedResults.length > 0) {
-            finalId = orderedResults[0].line_id;
+          const activeResults = excludeSuspendedLines(searchResponse.data);
+          if (activeResults.length > 0) {
+            finalId = activeResults[0].line_id;
           } else {
             setData([]);
             setIsLoaded(false);
@@ -47,7 +47,7 @@ export const useLineData = (id) => {
       }
     };
 
-    searchLine(id);
+    searchLine(id).then();
   }, [id]);
 
   return {data, error, isLoaded};

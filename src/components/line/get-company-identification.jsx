@@ -1,14 +1,14 @@
 import PropTypes from "prop-types";
 import {Image} from "react-bootstrap";
 
-const DER_MG_NAME = "transporte coletivo metropolitano - mg";
-const VINSCOL_NAME = "vinscol";
+const derMGLowerString = "secretaria de estado de infraestrutura, mobilidade e parcerias";
+const vinscolLowerString = "vinscol";
 
 function resolveCompanyLogo(line) {
   const companyName = line?.company_name?.toLowerCase().trim();
   const companyId = Number(line?.company_id);
 
-  if (companyName === DER_MG_NAME || companyId === 4) {
+  if (companyName === derMGLowerString || companyId === 4) {
     return {
       src: "/images/companies/der-mg.png",
       width: 40,
@@ -17,7 +17,7 @@ function resolveCompanyLogo(line) {
     };
   }
 
-  if (companyName === VINSCOL_NAME || companyId === 3) {
+  if (companyName === vinscolLowerString || companyId === 3) {
     return {
       src: "/images/companies/vinscol.svg",
       width: 40,

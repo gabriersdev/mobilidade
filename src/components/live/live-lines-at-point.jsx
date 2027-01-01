@@ -2,15 +2,16 @@ import {useEffect, useState, useMemo} from "react";
 import PropTypes from "prop-types";
 import {OverlayTrigger, Tooltip} from "react-bootstrap";
 import apiClient from "@/lib/axios-config.js";
+import {excludeSuspendedLines} from "@/lib/line-status-utils.js";
 
-export default function LiveLinesAtPoint({data, departurePointSelected}) {
+export default function LiveLinesAtPoint({data, departurePointSelected, suspendedLineIds}) {
   const [allLines, setAllLines] = useState([]);
   
   useEffect(() => {
     if (departurePointSelected?.id) {
       apiClient.post('/predictions/departure-points/lines', {pointId: departurePointSelected.id})
         .then(res => {
-          if (Array.isArray(res.data)) setAllLines(res.data);
+          if (Array.isArray(res.data)) setAllLines(excludeSuspendedLines(res.data));
         })
         .catch(err => console.error("Error fetching lines at point:", err));
     }
@@ -33,13 +34,18 @@ export default function LiveLinesAtPoint({data, departurePointSelected}) {
     
     linesWithFrequencies.sort((a, b) => b.count - a.count);
     
-    const remainingLines = allLines
-      .filter(l => !processedLines.has(String(l.line_number)))
+    const remainingLines = excludeSuspendedLines(allLines)
+      .filter((l) => {
+        if (suspendedLineIds && l?.line_id !== undefined && l?.line_id !== null) {
+          if (suspendedLineIds.has(String(l.line_id))) return false;
+        }
+        return !processedLines.has(String(l.line_number));
+      })
       .map(l => ({line: String(l.line_number), count: 0, hasPredictions: false}))
       .sort((a, b) => a.line.localeCompare(b.line));
     
     return [...linesWithFrequencies, ...remainingLines];
-  }, [data, allLines]);
+  }, [data, allLines, suspendedLineIds]);
   
   if (sortedLines.length === 0) {
     return null;
@@ -85,4 +91,5 @@ export default function LiveLinesAtPoint({data, departurePointSelected}) {
 LiveLinesAtPoint.propTypes = {
   data: PropTypes.array,
   departurePointSelected: PropTypes.object,
+  suspendedLineIds: PropTypes.instanceOf(Set),
 };

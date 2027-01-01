@@ -1,18 +1,24 @@
 import {useEffect, useState} from 'react';
 import apiClient from "@/lib/axios-config.js";
 import {useCaptcha} from "@/components/captcha-verifier/use-captcha.js";
+import {excludeSuspendedLines} from "@/lib/line-status-utils.js";
 
 const cache = new Map();
 
+function clearLinesCache() {
+  cache.clear();
+}
+
 function useLines(variant = 'all', params = {}) {
   const {isVerified} = useCaptcha();
+  const shouldFetch = isVerified && variant !== null;
   const [data, setData] = useState([]);
   const [error, setError] = useState(null);
-  const [loading, setLoading] = useState(isVerified);
+  const [loading, setLoading] = useState(shouldFetch);
   const serializedParams = JSON.stringify(params);
 
   useEffect(() => {
-    if (!isVerified) {
+    if (!shouldFetch) {
       return;
     }
 
@@ -48,7 +54,7 @@ function useLines(variant = 'all', params = {}) {
         const response = method === 'post'
           ? await apiClient.post(apiURL, payload)
           : await apiClient.get(apiURL);
-        const fetchedData = response.data;
+        const fetchedData = excludeSuspendedLines(response.data);
         cache.set(cacheKey, fetchedData);
         if (!isCancelled) {
           setData(fetchedData);
@@ -69,14 +75,15 @@ function useLines(variant = 'all', params = {}) {
     return () => {
       isCancelled = true;
     };
-  }, [isVerified, variant, serializedParams]);
+  }, [shouldFetch, variant, serializedParams]);
 
   return {
-    data: isVerified ? data : [],
-    error: isVerified ? error : null,
-    loading: isVerified ? loading : false,
+    data: shouldFetch ? data : [],
+    error: shouldFetch ? error : null,
+    loading: shouldFetch ? loading : false,
     requiresVerification: !isVerified,
   };
 }
 
+export {useLines, clearLinesCache};
 export default useLines;
