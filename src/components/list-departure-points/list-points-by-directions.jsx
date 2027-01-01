@@ -1,10 +1,11 @@
-import {useContext, useEffect} from 'react';
-import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
-import {DeparturePointsDataContext} from './departure-points-context.jsx';
-import {Context as LineContext} from '@/components/line/line-context.jsx';
-import ChangeIndicator from '@/components/ui/change-indicator/change-indicator.jsx';
-import DirectionTitle from './direction-title.jsx';
-import DeparturePointList from './departure-point-list.jsx';
+import {useContext, useEffect} from "react";
+
+import {Context as LineContext} from "@/components/line/line-context-obj.js";
+import AccordionItem from "@/components/ui/accordion/accordion-item.jsx";
+import ChangeIndicator from "@/components/ui/change-indicator/change-indicator.jsx";
+import DeparturePointList from "./departure-point-list.jsx";
+import {DeparturePointsDataContext} from "./departure-points-context-obj.js";
+import DirectionTitle from "./direction-title.jsx";
 
 const ListPointsByDirections = () => {
   const {

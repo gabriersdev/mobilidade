@@ -1,11 +1,12 @@
 import PropTypes from "prop-types";
 import {AnimatePresence} from "framer-motion";
+import moment from "moment";
 
-import '@/components/list-line-warnings/list-line-warnings.css';
 import AnimatedComponent from "@/components/ui/animated-component/animated-component.jsx";
 import {useLineWarnings} from "@/components/list-line-warnings/use-line-warnings.js";
 import WarningItem from "@/components/list-line-warnings/warning-item.jsx";
-import moment from "moment";
+
+import '@/components/list-line-warnings/list-line-warnings.css';
 
 const ListLineWarnings = ({line_id}) => {
   const {warnings, loading, error, handleDismissWarning} = useLineWarnings(line_id);

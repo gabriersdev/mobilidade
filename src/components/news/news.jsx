@@ -1,7 +1,9 @@
 import PropTypes from 'prop-types';
+
+import LazyImage from '@/components/ui/lazy-image/lazy-image.jsx';
+
 import NewsHeader from './news-header.jsx';
 import NewsContent from './news-content.jsx';
-import LazyImage from '@/components/ui/lazy-image/lazy-image.jsx';
 
 const News = ({title, resume, content, img, id, publishDate}) => {
   return (

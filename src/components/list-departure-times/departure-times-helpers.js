@@ -1,5 +1,32 @@
 import moment from "moment";
 
+import Utils from "@/lib/classes/Utils.js";
+
+export async function sortOperationDaysByDirection(data) {
+  const uniqueDirections = [...new Set(data.map((item) => item.direction))].sort();
+  const uniqueDaysForDirection = uniqueDirections.map((direction) => [
+    ...new Set(data.filter((item) => item.direction === direction).map((item) => item.day)),
+  ]);
+
+  return Promise.all(
+    uniqueDaysForDirection.map(async (directionItems) => {
+      const dayPairs = await Promise.all(
+        directionItems.map(async (dayId) => {
+          const dayName = await Utils.convertNumberToDay(dayId);
+          if (!dayName) {
+            throw new Error(`Falha ao converter o dia para o número: ${dayId}`);
+          }
+          return [dayId, dayName];
+        })
+      );
+
+      return dayPairs
+        .sort((a, b) => a[1].localeCompare(b[1]))
+        .map((pair) => pair[0]);
+    })
+  );
+}
+
 export const extractUniqueObservations = (observationsData) => {
   return observationsData
     .filter(o => o?.["observation"] !== null)

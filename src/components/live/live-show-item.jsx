@@ -1,7 +1,8 @@
 import moment from "moment";
-import Utils from "@/lib/classes/Utils.js";
 import {useCallback, useEffect, useRef, useState} from "react";
 import PropTypes from "prop-types";
+
+import Utils from "@/lib/classes/Utils.js";
 import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);

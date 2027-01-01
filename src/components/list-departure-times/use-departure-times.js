@@ -1,10 +1,12 @@
 import {useState, useEffect} from 'react';
 import axios from 'axios';
-import config from '@/resources/config.js';
 import PropTypes from "prop-types";
 import moment from "moment";
+
+import config from '@/resources/config.js';
 import {dateConfigs} from "@/resources/resources.js";
 import {mapChangesByDirection} from "@/components/ui/change-indicator/change-indicator-utils.js";
+
 import { extractUniqueObservations, enhanceDepartureTimes, deduplicateDepartureTimes, applyNightObservations } from './departure-times-helpers.js';
 
 moment.locale(dateConfigs.lang);

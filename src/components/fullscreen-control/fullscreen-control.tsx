@@ -74,17 +74,20 @@ const FullscreenControl: React.FC<FullscreenControlProps> = ({
     } else document.exitFullscreen().then();
   };
   
+  const buttonLabel = !isFullscreen ? 'Abrir em tela cheia' : 'Sair da tela cheia';
+
   return (
     <Button
       variant={!isFullscreen ? "primary" : "info"}
       size={"sm"}
+      aria-label={buttonLabel}
       className={`d-flex align-items-center gap-2 flex-wrap ${className}`.trim()}
       onClick={toggleFullscreen}
       style={style ?? DEFAULT_FULLSCREEN_BUTTON_STYLE}
     >
-      <i className={`bi ${!isFullscreen ? 'bi-fullscreen' : 'bi-fullscreen-exit'}`}></i>
+      <i className={`bi ${!isFullscreen ? 'bi-fullscreen' : 'bi-fullscreen-exit'}`} aria-hidden="true"></i>
       <span className={"d-none d-md-inline-block text-small"}>
-        {!isFullscreen ? 'Abrir em tela cheia' : 'Sair da tela cheia'}
+        {buttonLabel}
       </span>
     </Button>
   );

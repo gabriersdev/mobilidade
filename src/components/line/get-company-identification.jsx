@@ -12,6 +12,7 @@ function GetCompanyIdentification({line}) {
     <Image
       src={src}
       alt={altText}
+      loading="lazy"
       width={width}
       height={height}
       className={`object-fit-contain ${roundedClass} d-none d-md-block`}

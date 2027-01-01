@@ -32,12 +32,12 @@ const SearchInput = ({
           required={true}
           onKeyDown={handleKeyDown}
         />
-        <Button variant="default" className="border text-body-tertiary d-none d-md-block" type="submit" aria-hidden="true">
-          <i className="bi bi-search"></i>
+        <Button variant="default" className="border text-body-tertiary d-none d-md-block" type="submit" aria-label="Pesquisar">
+          <i className="bi bi-search" aria-hidden="true"></i>
         </Button>
       </div>
-      <Button variant="secondary" className="mt-2 w-100 rounded-0 d-md-none" type="submit" aria-hidden="true">
-        <i className="bi bi-search"></i>
+      <Button variant="secondary" className="mt-2 w-100 rounded-0 d-md-none" type="submit" aria-label="Pesquisar">
+        <i className="bi bi-search" aria-hidden="true"></i>
       </Button>
     </>
   );

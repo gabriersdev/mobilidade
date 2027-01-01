@@ -1,6 +1,8 @@
 import PropTypes from "prop-types";
-import "@/components/ui/title/title.css";
+
 import Utils from "@/lib/classes/Utils.js";
+
+import "@/components/ui/title/title.css";
 
 const Title = ({ type: Component = "h1", id, title, color = "#000", classX = "", children }) => {
   const content = title || children;

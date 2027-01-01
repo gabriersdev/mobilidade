@@ -1,6 +1,7 @@
 import {Link} from "react-router-dom";
-import InfoItem from "@/components/ui/info-item/info-item.jsx";
 import PropTypes from "prop-types";
+
+import InfoItem from "@/components/ui/info-item/info-item.jsx";
 import InfoPopover from "@/components/ui/info-popover/info-popover.jsx";
 
 const LineIdentificationInfoList = ({

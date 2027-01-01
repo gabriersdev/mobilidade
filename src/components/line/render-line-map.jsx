@@ -1,13 +1,14 @@
-import PropTypes from "prop-types";
 import {useEffect, useState} from "react";
-import {Link} from "react-router-dom";
+import PropTypes from "prop-types";
 
-import Utils from "@/lib/classes/Utils.js";
-import liveMap from "@/resources/live-map.js";
-import Title from "@/components/ui/title/title.jsx";
 import useDepartureTimes from "@/components/list-departure-times/use-departure-times.js";
 import Alert from "@/components/ui/alert/alert.jsx";
-import LineStaticMap, {ExternalLinkIcon} from "./line-static-map.jsx";
+import ExternalLink from "@/components/ui/external-link/external-link.jsx";
+import ExternalLinkIcon from "@/components/ui/external-link/external-link-icon.jsx";
+import Title from "@/components/ui/title/title.jsx";
+import Utils from "@/lib/classes/Utils.js";
+import liveMap from "@/resources/live-map.js";
+import LineStaticMap from "./line-static-map.jsx";
 import {buildStaticMapFrameUrl} from "./line-map-utils.js";
 
 export default function RenderLineMap({data}) {
@@ -58,34 +59,27 @@ export default function RenderLineMap({data}) {
   }
 
   return (
-    <section id={"mapa"} className={"pt-3 d-flex flex-column gap-5"}>
+    <section id="mapa" className="pt-3 d-flex flex-column gap-5">
       {showLiveMap && (
         <div>
-          <Title type="h3" classX={" pb-2 text-body-secondary"}>Linha ao vivo</Title>
-          <div className={"d-flex flex-column gap-2"}>
-            <Alert variant={"info"} className={"m-0"}>
+          <Title type="h3" classX=" pb-2 text-body-secondary">Linha ao vivo</Title>
+          <div className="d-flex flex-column gap-2">
+            <Alert variant="info" className="m-0">
               <span>Para consultar o mapa ao vivo da linha é necessário{" "}</span>
-              <Link
-                to={liveMapLink}
-                rel={"noreferrer noopener"}
-                target={"_blank"}
-                className={"text-info-emphasis fw-semibold"}
-              >
+              <ExternalLink to={liveMapLink} className="text-info-emphasis fw-semibold">
                 <span>acessar o website do Mobilibus</span>
-              </Link>.
+              </ExternalLink>.
             </Alert>
 
-            <div className={"d-flex"}>
-              <Link
-                className={"btn btn-primary d-flex gap-1 align-items-center mt-2"}
-                style={{textDecoration: 'none'}}
+            <div className="d-flex">
+              <ExternalLink
+                className="btn btn-primary d-flex gap-1 align-items-center mt-2"
+                style={{textDecoration: "none"}}
                 to={liveMapLink}
-                rel={"noreferrer noopener"}
-                target={"_blank"}
               >
                 <span>Conferir no website Mobilibus</span>
                 <ExternalLinkIcon/>
-              </Link>
+              </ExternalLink>
             </div>
           </div>
         </div>

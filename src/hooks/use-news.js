@@ -1,5 +1,6 @@
-import newsA from '@/resources/news.js';
 import moment from 'moment';
+
+import newsA from '@/resources/news.js';
 
 const sortedNews = [...newsA]
   .filter(n => moment().isAfter(n.publishDate))

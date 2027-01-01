@@ -57,6 +57,7 @@ function CompanyList() {
               <Image
                 src={resolveCompanyLogo(company)}
                 alt={`Logo da companhia ${company.company_name}`}
+                loading="lazy"
                 width={75}
                 height={25}
                 className="object-fit-contain rounded-1 mt-1"

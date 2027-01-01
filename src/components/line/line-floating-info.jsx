@@ -1,6 +1,7 @@
-import FloatInfo from "@/components/floating-info/float-info.jsx";
 import PropTypes from "prop-types";
 import {useEffect, useState} from "react";
+
+import FloatInfo from "@/components/floating-info/float-info.jsx";
 
 export default function LineFloatingInfo({line}) {
   const [isTabletOrLarger, setIsTabletOrLarger] = useState(

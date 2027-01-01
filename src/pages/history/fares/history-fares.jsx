@@ -1,16 +1,17 @@
-import {Link, useParams} from "react-router-dom";
 import {useEffect} from "react";
 import moment from "moment";
-import {Button, Placeholder} from "react-bootstrap";
-
-import Alert from "@/components/ui/alert/alert.jsx";
-import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
-import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
-import FareHistoryHeader from "@/components/fare-history/fare-history-header.jsx";
-import FareHistoryDetails from "@/components/fare-history/fare-history-details.jsx";
-import {useFareHistory} from "@/components/fare-history/use-fare-history.js";
+import {Button} from "react-bootstrap";
+import {Link, useParams} from "react-router-dom";
 
 import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
+import FareHistoryDetails from "@/components/fare-history/fare-history-details.jsx";
+import FareHistoryHeader from "@/components/fare-history/fare-history-header.jsx";
+import {useFareHistory} from "@/components/fare-history/use-fare-history.js";
+import Alert from "@/components/ui/alert/alert.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
+import ListPlaceholder from "@/components/ui/list-placeholder/list-placeholder.jsx";
+import {formatLineBreadcrumbLabel} from "@/lib/history-utils.js";
 import {dateConfigs} from "@/resources/resources.js";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
@@ -29,8 +30,7 @@ export default function HistoryFares() {
     setLabel("fares", "Tarifas");
 
     if (lineData?.[0]) {
-      const lineLabel = `${lineData[0].line_number || "Linha"} - ${lineData[0].line_name || ""}`.replaceAll("/", " ⇄ ");
-      setLabel(id, lineLabel);
+      setLabel(id, formatLineBreadcrumbLabel(lineData[0]));
     } else if (!loading && validId) {
       setLabel(id, `Linha #${id}`);
     }
@@ -40,14 +40,7 @@ export default function HistoryFares() {
     return <Alert variant="danger" margin="mt-0">O id da linha não foi informado ou é inválido.</Alert>;
   }
 
-  if (loading) {
-    return (
-      <AnimatedComponents>
-        <Placeholder as="h1" animation="glow"><Placeholder xs={6}/></Placeholder>
-        <Placeholder as="h2" animation="glow"><Placeholder xs={4}/></Placeholder>
-      </AnimatedComponents>
-    );
-  }
+  if (loading) return <ListPlaceholder variant="history-header"/>;
 
   if (error) {
     return <FeedbackError code={error.response?.status || 500} text={error.message} type="card"/>;

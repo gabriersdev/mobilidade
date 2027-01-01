@@ -1,8 +1,10 @@
 import {useEffect, useRef, useState} from "react";
 import moment from "moment";
-import Utils from "@/lib/classes/Utils.js";
 import {useLocation} from "react-router-dom";
+
+import Utils from "@/lib/classes/Utils.js";
 import {dateConfigs} from "@/resources/resources.js";
+
 import {useLiveConfigs} from "./use-live-configs.js";
 import {useWakeLock} from "./use-wake-lock.js";
 import {useLiveData} from "./use-live-data.js";

@@ -1,9 +1,14 @@
-import { useState, useCallback, useEffect } from "react";
+import {useCallback, useEffect, useState} from "react";
+import moment from "moment";
+
 import apiClient from "@/lib/axios-config.js";
-import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
 import Utils from "@/lib/classes/Utils.js";
 import {excludeSuspendedLines, isLineSuspended} from "@/lib/line-status-utils.js";
-import moment from "moment";
+import socket, {connectSocket, disconnectSocket} from "@/lib/socket.js";
+import {TIMING} from "@/resources/constants.js";
+
+const DEFAULT_PHYSICAL_STOP_ID = 4095;
+const FEATURED_STOP_INDEX_LIMIT = 14;
 
 export const useLiveData = (departurePointSelected) => {
   const [data, setData] = useState([]);
@@ -40,11 +45,11 @@ export const useLiveData = (departurePointSelected) => {
       setDeparturePoints(c.data?.[0].map((c, index) => {
         const formattedObject = {
           id: c?.["stop_id"] ?? -1,
-          title: (((c?.["stop_name"] ? c?.["stop_name"] + " - " : "") + " " + c?.["address"] + (index <= 14 ? ` ★` : ''))?.trim() ?? "").replaceAll("/", " - "),
+          title: (((c?.["stop_name"] ? c?.["stop_name"] + " - " : "") + " " + c?.["address"] + (index <= FEATURED_STOP_INDEX_LIMIT ? " ★" : ""))?.trim() ?? "").replaceAll("/", " - "),
           name: (c?.["address"]?.trim() ?? "").replaceAll("/", " - "),
-        }
-        
-        if (formattedObject.id && parseInt(formattedObject.id, 10) === 4095) setDeparturePointSelected(formattedObject);
+        };
+
+        if (formattedObject.id && parseInt(formattedObject.id, 10) === DEFAULT_PHYSICAL_STOP_ID) setDeparturePointSelected(formattedObject);
         return formattedObject;
       }));
     }).catch((error) => {
@@ -107,7 +112,7 @@ export const useLiveData = (departurePointSelected) => {
       const subscribedAt = Date.now();
       const scopedHandlePredictionsData = (response) => {
         if (!isCurrent) return;
-        if (Date.now() - subscribedAt < 800) return; // Ignore old in-flight packets
+        if (Date.now() - subscribedAt < TIMING.SOCKET_STALE_PACKET_MS) return; // Ignore old in-flight packets
         handlePredictionsData(response);
       };
       
@@ -131,12 +136,12 @@ export const useLiveData = (departurePointSelected) => {
     if (!departurePointSelected || !datetimeOriginalFetch) return;
     
     const intervalId = setInterval(() => {
-      const diffSeconds = moment().diff(datetimeOriginalFetch, 'seconds');
-      if (diffSeconds > 60) {
-        socket.emit('subscribe-predictions', { pointId: departurePointSelected.id });
+      const diffSeconds = moment().diff(datetimeOriginalFetch, "seconds");
+      if (diffSeconds > TIMING.PREDICTION_RESUBSCRIBE_SECONDS) {
+        socket.emit("subscribe-predictions", {pointId: departurePointSelected.id});
         setDatetimeOriginalFetch(moment());
       }
-    }, 1000);
+    }, TIMING.CLOCK_INTERVAL_MS);
 
     return () => clearInterval(intervalId);
   }, [departurePointSelected, datetimeOriginalFetch]);

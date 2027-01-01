@@ -1,6 +1,7 @@
 import {Accordion, Button, Modal} from 'react-bootstrap';
-import CacheAccordionItem from "./cache-accordion-item.jsx";
 import PropTypes from "prop-types";
+
+import CacheAccordionItem from "./cache-accordion-item.jsx";
 
 const CacheManagerModal = ({
   show,

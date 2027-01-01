@@ -1,15 +1,15 @@
-import {useCallback, useEffect, useState} from 'react';
-import moment from 'moment';
+import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import moment from "moment";
 
-import Utils from '@/lib/classes/Utils.js';
-import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
+import Utils from "@/lib/classes/Utils.js";
+import socket, {connectSocket, disconnectSocket} from "@/lib/socket.js";
+import {TIMING} from "@/resources/constants.js";
 
 export const useBusPredictions = (selectedStop) => {
   const [data, setData] = useState([]);
-  const [busTimes, setBusTimes] = useState([]);
-  const [now, setNow] = useState(moment());
-  const [lastUpdate, setLastUpdate] = useState(moment());
-  
+  const [now, setNow] = useState(() => moment());
+  const lastUpdateRef = useRef(moment());
+
   useEffect(() => {
     connectSocket();
     return () => disconnectSocket();
@@ -17,70 +17,65 @@ export const useBusPredictions = (selectedStop) => {
 
   useEffect(() => {
     if (!selectedStop) return;
-    
+
     let isCurrent = true;
     const subscribedAt = Date.now();
+    lastUpdateRef.current = moment();
 
     const handlePredictionsData = (response) => {
       if (!isCurrent) return;
-      if (Date.now() - subscribedAt < 800) return; // Ignore old in-flight packets
+      if (Date.now() - subscribedAt < TIMING.SOCKET_STALE_PACKET_MS) return;
       try {
         const axiosMainData = response?.[0]?.[0]?.[0]?.["get_arrival_predictions(?, ?)"];
         setData(Array.isArray(axiosMainData) ? JSON.parse(JSON.stringify(axiosMainData)).map(Utils.parseDatetimeTimezone) : []);
-        setLastUpdate(moment());
+        lastUpdateRef.current = moment();
       } catch (error) {
         console.error("Error processing predictions data from socket:", error);
         setData([]);
       }
     };
 
-    socket.on('predictions-data', handlePredictionsData);
-    socket.emit('subscribe-predictions', { pointId: selectedStop.id });
+    socket.on("predictions-data", handlePredictionsData);
+    socket.emit("subscribe-predictions", {pointId: selectedStop.id});
 
     return () => {
       isCurrent = false;
-      socket.off('predictions-data', handlePredictionsData);
-      socket.emit('unsubscribe-predictions', { pointId: selectedStop.id });
+      socket.off("predictions-data", handlePredictionsData);
+      socket.emit("unsubscribe-predictions", {pointId: selectedStop.id});
     };
   }, [selectedStop]);
-  
+
   useEffect(() => {
-    const interval = setInterval(() => setNow(moment()), 1000);
+    const interval = setInterval(() => setNow(moment()), TIMING.CLOCK_INTERVAL_MS);
     return () => clearInterval(interval);
   }, []);
-  
+
   useEffect(() => {
-    if (selectedStop && now.diff(lastUpdate, 'seconds') > 60) {
-      socket.emit('subscribe-predictions', { pointId: selectedStop.id });
-      setLastUpdate(moment());
+    if (selectedStop && now.diff(lastUpdateRef.current, "seconds") > TIMING.PREDICTION_RESUBSCRIBE_SECONDS) {
+      socket.emit("subscribe-predictions", {pointId: selectedStop.id});
+      lastUpdateRef.current = moment();
     }
-  }, [now, lastUpdate, selectedStop]);
-  
-  useEffect(() => {
-    if (!data || data.length === 0) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setBusTimes([]);
-      return;
-    }
-    
-    const times = data
-      .filter(d => moment(d?.["expected_arrival_time"]).isAfter(now))
+  }, [now, selectedStop]);
+
+  const busTimes = useMemo(() => {
+    if (!data || data.length === 0) return [];
+
+    return data
+      .filter((d) => moment(d?.["expected_arrival_time"]).isAfter(now))
       .sort((a, b) => moment(a?.["expected_arrival_time"]).diff(moment(b?.["expected_arrival_time"])))
       .slice(0, 3)
       .map((d, index) => {
-        const diffMinutes = moment(d?.["expected_arrival_time"]).diff(now, 'minutes');
-        let timeLabel = diffMinutes <= 0 ? "agora" : `em ${diffMinutes} min`;
-        let infoLabel = d?.["order_departure_point"] <= 1 ? "sai" : "aprox.";
-        
+        const diffMinutes = moment(d?.["expected_arrival_time"]).diff(now, "minutes");
+        const timeLabel = diffMinutes <= 0 ? "agora" : `em ${diffMinutes} min`;
+        const infoLabel = d?.["order_departure_point"] <= 1 ? "sai" : "aprox.";
+
         return {
           id: `${d.line_id}_${index}`,
-          label: `${d.line_number} ${infoLabel} ${timeLabel}`.replace(/,/, ''),
-          link: `/lines/${d.line_id}`
+          label: `${d.line_number} ${infoLabel} ${timeLabel}`.replace(/,/, ""),
+          link: `/lines/${d.line_id}`,
         };
       });
-    
-    setBusTimes(times);
   }, [data, now]);
-  
+
   return busTimes;
 };

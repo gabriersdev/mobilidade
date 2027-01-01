@@ -3,8 +3,8 @@ import PropTypes from "prop-types";
 
 import Card from "@/components/ui/card/card.jsx";
 import Grid from "@/components/ui/grid/grid.jsx";
-import {RechargeContext} from "./recharge-points-context.jsx";
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
+import {RechargeContext} from "./recharge-points-context-obj.js";
 
 const ListPoints = ({data}) => {
   const {handlePointClick} = useContext(RechargeContext);

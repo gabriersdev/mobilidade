@@ -1,40 +1,45 @@
-import {createContext, useState} from "react";
+import {useCallback, useMemo, useState} from "react";
 import PropTypes from "prop-types";
 
-const RechargeContext = createContext({});
+import {EXTERNAL_LINK_REL, EXTERNAL_LINK_TARGET} from "@/resources/constants.js";
+import {RechargeContext} from "./recharge-points-context-obj.js";
 
-const RechargePointsContext = ({children}) => {
+function RechargePointsContext({children}) {
   const [show, setShow] = useState(false);
   const [rechargePointOffCanvas, setRechargePointOffCanvas] = useState({});
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
 
-  const handlePointClick = (e, point_data) => {
+  const handleClose = useCallback(() => setShow(false), []);
+
+  const handlePointClick = useCallback((e, pointData) => {
     e.stopPropagation();
     e.preventScroll = true;
-    
-    if (!point_data?.["link_google_maps"].includes("maps")) {
-      window.open(point_data?.["link_google_maps"], "_blank", "noreferrer noopener");
+
+    if (!pointData?.["link_google_maps"]?.includes("maps")) {
+      window.open(pointData?.["link_google_maps"], EXTERNAL_LINK_TARGET, EXTERNAL_LINK_REL);
       return;
     }
-    
+
     setRechargePointOffCanvas({
-      ...point_data,
-      link: point_data?.["link_google_maps"]
+      ...pointData,
+      link: pointData?.["link_google_maps"],
     });
-    
-    handleShow();
-  }
+    setShow(true);
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({show, handleClose, rechargePointOffCanvas, handlePointClick}),
+    [show, handleClose, rechargePointOffCanvas, handlePointClick]
+  );
 
   return (
-    <RechargeContext.Provider value={{show, handleClose, rechargePointOffCanvas, handlePointClick}}>
+    <RechargeContext.Provider value={contextValue}>
       {children}
     </RechargeContext.Provider>
-  )
+  );
 }
 
 RechargePointsContext.propTypes = {
-  children: PropTypes.node.isRequired
-}
+  children: PropTypes.node.isRequired,
+};
 
-export {RechargeContext, RechargePointsContext};
+export {RechargePointsContext};

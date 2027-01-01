@@ -1,15 +1,16 @@
 import {useContext} from "react";
 import PropTypes from "prop-types";
 import {Badge} from "react-bootstrap";
+
 import data from "@/resources/data.js";
-import {TimeContext} from "./departure-time-context.jsx";
+import {TimeContext} from "./departure-time-context-obj.js";
 import DepartureTimeIndicator from "./departure-time-indicator.jsx";
 
-const TableRow = ({ row, directionName, direction, dayName, tableIndex, type }) => {
-  const { defaultEventKey, defaultEventKeys, handlePointClick } = useContext(TimeContext);
+function TableRow({row, directionName, direction, dayName, tableIndex, type, currentTime}) {
+  const {defaultEventKey, defaultEventKeys, handlePointClick} = useContext(TimeContext);
   const directionDefaultEventKey = defaultEventKeys?.[direction] ?? defaultEventKey;
   const bootstrapBGColors = data.bootstrap.bg.colors;
-  
+
   return (
     <tr>
       {row.map((item, timeOrder) => (
@@ -29,18 +30,19 @@ const TableRow = ({ row, directionName, direction, dayName, tableIndex, type }) 
               })),
             })
           }
-          style={{ cursor: "pointer" }}
+          style={{cursor: "pointer"}}
         >
           <div className="d-flex align-items-center">
             {item.departureTime}
-            
+
             <DepartureTimeIndicator
               departureTime={item.departureTime}
               tableIndex={tableIndex}
               defaultEventKey={directionDefaultEventKey}
               type={type}
+              currentTime={currentTime}
             />
-            
+
             {item.observations?.map((observation, i) => (
               <Badge key={i} className="ms-1 rounded-pill" bg={bootstrapBGColors[observation.index]}>
                 {observation.abrev}
@@ -51,7 +53,7 @@ const TableRow = ({ row, directionName, direction, dayName, tableIndex, type }) 
       ))}
     </tr>
   );
-};
+}
 
 TableRow.propTypes = {
   row: PropTypes.array.isRequired,
@@ -60,6 +62,7 @@ TableRow.propTypes = {
   dayName: PropTypes.string.isRequired,
   tableIndex: PropTypes.number.isRequired,
   type: PropTypes.oneOf(["history", "current"]),
+  currentTime: PropTypes.string,
 };
 
 export default TableRow;

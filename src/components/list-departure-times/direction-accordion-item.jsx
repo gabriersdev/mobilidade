@@ -1,9 +1,11 @@
 import PropTypes from 'prop-types';
+
 import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
 import {ThemeContext} from '@/components/ui/theme-context/theme-context-obj.js';
-import AccordionOperationDays from './accordion-operation-days.jsx';
 import DirectionTitle from '@/components/list-departure-points/direction-title.jsx';
 import ChangeIndicator from '@/components/ui/change-indicator/change-indicator.jsx';
+
+import AccordionOperationDays from './accordion-operation-days.jsx';
 
 function DirectionAccordionItem({
   direction,

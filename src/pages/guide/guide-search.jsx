@@ -14,11 +14,11 @@ const GuideSearch = ({term, setTerm, message}) => (
         value={term}
         onChange={(e) => setTerm(e.target.value)}
       />
-      <Button variant="default" className="border text-body-tertiary px-3" type="reset" onClick={() => setTerm("")}>
-        <i className="bi bi-x-lg"></i>
+      <Button variant="default" className="border text-body-tertiary px-3" type="reset" aria-label="Limpar pesquisa" onClick={() => setTerm("")}>
+        <i className="bi bi-x-lg" aria-hidden="true"></i>
       </Button>
-      <Button variant="default" className="border text-body-tertiary px-3" type="submit">
-        <i className="bi bi-search"></i>
+      <Button variant="default" className="border text-body-tertiary px-3" type="submit" aria-label="Pesquisar">
+        <i className="bi bi-search" aria-hidden="true"></i>
       </Button>
     </InputGroup>
     {message && <span className="text-danger d-block mt-1">{message}</span>}

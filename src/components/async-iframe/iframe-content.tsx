@@ -1,7 +1,8 @@
 import React, {forwardRef, useState} from 'react';
+import {Button} from "react-bootstrap";
+
 import Clock from "@/components/clock/clock";
 import FullscreenControl from "@/components/fullscreen-control/fullscreen-control";
-import {Button} from "react-bootstrap";
 
 interface IframeContentProps extends React.IframeHTMLAttributes<HTMLIFrameElement> {
   isFullscreen: boolean;
@@ -54,13 +55,14 @@ export const IframeContent = forwardRef<HTMLDivElement, IframeContentProps>(
           <Button
             variant={"primary"}
             size={"sm"}
+            aria-label="Recarregar mapa"
             className={"d-flex align-items-center gap-2 flex-wrap"}
             onClick={() => {
               if (onReload) onReload();
               setRefreshKey((prev) => prev + 1);
             }}
           >
-            <i className="bi bi-arrow-clockwise"></i>
+            <i className="bi bi-arrow-clockwise" aria-hidden="true"></i>
             <span className={"d-none d-md-inline-block text-small"}>
               Recarregar mapa
             </span>

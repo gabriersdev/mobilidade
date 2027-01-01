@@ -1,12 +1,12 @@
 import {useContext} from "react";
-import {TimeContext} from "./departure-time-context.jsx";
-import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
-import Alert from "@/components/ui/alert/alert.jsx";
-import Utils from "@/lib/classes/Utils.js";
-
 import moment from "moment";
 import PropTypes from "prop-types";
+
+import Alert from "@/components/ui/alert/alert.jsx";
+import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
+import Utils from "@/lib/classes/Utils.js";
 import {dateConfigs} from "@/resources/resources.js";
+import {TimeContext} from "./departure-time-context-obj.js";
 
 moment.locale(dateConfigs.lang);
 

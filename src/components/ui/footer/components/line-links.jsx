@@ -28,7 +28,7 @@ const LineLinks = () => {
         gradientColor="--bs-body-tertiary-bg"
         secGradientColor={"#f8f8f8"}
       >
-        <div className={"d-flex flex-row gap-1 align-items-center justify-content-start flex-wrap"}>
+        <div className={"d-flex flex-row column-gap-2 row-gap-1 align-items-center justify-content-start flex-wrap"}>
           {
             [...visibleLines]
               .toSorted((a, b) => a.line_number - b.line_number)

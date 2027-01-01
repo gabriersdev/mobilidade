@@ -1,7 +1,8 @@
 import {useState} from 'react';
 import {Accordion, Button, ListGroup} from 'react-bootstrap';
-import PaginationWithItems from "@/components/pagination-with-items/pagination-with-items.jsx";
 import PropTypes from "prop-types";
+
+import PaginationWithItems from "@/components/pagination-with-items/pagination-with-items.jsx";
 
 const CacheAccordionItem = ({cacheName, index, cachesData, handleDeleteCache, handleDeleteCacheFile}) => {
   const [currentPage, setCurrentPage] = useState(1);

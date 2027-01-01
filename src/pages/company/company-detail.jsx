@@ -1,7 +1,11 @@
 import {useEffect} from "react";
 import {useParams} from "react-router-dom";
-import {Badge} from "react-bootstrap";
 
+import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
+import Alert from "@/components/ui/alert/alert.jsx";
+import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+import ExternalLink from "@/components/ui/external-link/external-link.jsx";
+import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
 import {useCompany} from "@/hooks/use-company.js";
 import {
   formatCompanyOperationalSummary,
@@ -9,15 +13,10 @@ import {
   normalizeCompanyField,
   parseReportContact,
 } from "@/lib/company-utils.js";
-import Title from "@/components/ui/title/title.jsx";
-import Alert from "@/components/ui/alert/alert.jsx";
-import FeedbackError from "@/components/ui/feedback-error/feedback-error.jsx";
-import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
-import LineIdentificationCompanyLogo from "@/components/line-identification/line-identification-company-logo.jsx";
-import CompanyPlaceholder from "@/pages/company/company-placeholder.jsx";
-import CompanyLinesSection from "@/pages/company/company-lines-section.jsx";
-import CompanyVehiclesSection from "@/pages/company/company-vehicles-section.jsx";
-import bcAll from "@/components/breadcrumb-app/breadcrumb-context.jsx";
+import CompanyDetailHeader from "./company-detail-header.jsx";
+import CompanyLinesSection from "./company-lines-section.jsx";
+import CompanyPlaceholder from "./company-placeholder.jsx";
+import CompanyVehiclesSection from "./company-vehicles-section.jsx";
 
 const useBreadcrumb = bcAll.useBreadcrumb;
 
@@ -54,46 +53,13 @@ function CompanyDetail() {
 
   return (
     <AnimatedComponents>
-      <div className="mb-3">
-        <LineIdentificationCompanyLogo companyId={data.company_id} companyName={data.company_name}/>
-      </div>
-
-      <span className="text-body-secondary">Companhia</span>
-
-      <div>
-        <Title classX="fs-3 d-inline text-body mt-1 p-0 d-block">
-          <span className="text-balance" style={{fontSize: "inherit"}}>
-            {data.company_name}
-          </span>
-        </Title>
-      </div>
-
-      <div className="d-flex flex-wrap gap-2 mt-2">
-        {totalLines === 0 && (
-          <Badge pill bg={undefined} className="bg-secondary-subtle text-secondary-emphasis">
-            Sem linhas ativas
-          </Badge>
-        )}
-        {activeLines > 0 && (
-          <Badge pill bg={undefined} className="bg-primary-subtle text-primary-emphasis">
-            {suspendedLines > 0
-              ? `${activeLines} ${activeLines === 1 ? "linha ativa" : "linhas ativas"}`
-              : `${activeLines} ${activeLines === 1 ? "linha" : "linhas"}`}
-          </Badge>
-        )}
-        {suspendedLines > 0 && (
-          <Badge pill bg={undefined} className="bg-warning-subtle text-warning-emphasis">
-            {activeLines === 0
-              ? `${suspendedLines} ${suspendedLines === 1 ? "linha suspensa" : "linhas suspensas"}`
-              : `${suspendedLines} ${suspendedLines === 1 ? "suspensa" : "suspensas"}`}
-          </Badge>
-        )}
-        {countVehicles > 0 && (
-          <Badge pill bg={undefined} className="bg-secondary-subtle text-secondary-emphasis">
-            {countVehicles} {countVehicles === 1 ? "veículo" : "veículos"}
-          </Badge>
-        )}
-      </div>
+      <CompanyDetailHeader
+        company={data}
+        totalLines={totalLines}
+        activeLines={activeLines}
+        suspendedLines={suspendedLines}
+        countVehicles={countVehicles}
+      />
 
       <section className="d-flex gap-4 gap-md-5 mt-5 flex-column">
         {description && (
@@ -111,9 +77,9 @@ function CompanyDetail() {
         <div className="d-flex flex-column gap-1">
           <span className="text-body-tertiary">Canal de reclamações</span>
           {reportContact.isUrl ? (
-            <a href={reportContact.href} rel="noreferrer noopener" target="_blank">
+            <ExternalLink href={reportContact.href}>
               {reportContact.label}
-            </a>
+            </ExternalLink>
           ) : (
             <span>{reportContact.label || "Informação não cadastrada."}</span>
           )}

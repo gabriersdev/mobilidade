@@ -3,10 +3,11 @@ import {diffToHuman, formatTime, parseDatetimeTimezone, safeParseDate, translate
 import {clearServiceWorker, getSearchParamId, isSameDomain, updateActiveLink} from "@/lib/dom-utils.js";
 import {getCurrentDayGroupName, getTodayHolidayData, getTodayVacationData} from "@/lib/holiday-utils.js";
 import {convertNumberToDay, getBestMatchDayIndex} from "@/lib/day-utils.js";
-import ReactUtils from "./ReactUtils.jsx";
 import {checkIsValid, convertToSafeText, directionToText, formatMoney, getDirectionTitle, includeDotIfNotExists, normalize, resumeInfoLine, getContrastColor} from "@/lib/string-utils.js";
 import {compareIntervals, formatFriendlyDuration} from "@/lib/interval-utils.js";
 import generateVehicleDescription from "@/lib/bus-repo-utils.js";
+
+import ReactUtils from "./ReactUtils.jsx";
 
 export default class Utils {
   static updateActiveLink = updateActiveLink;

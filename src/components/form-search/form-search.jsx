@@ -1,5 +1,3 @@
-import '@/components/form-search/form-search.css';
-
 import {useState} from "react";
 import PropTypes from "prop-types";
 import {FormGroup} from "react-bootstrap";
@@ -9,6 +7,8 @@ import Title from "@/components/ui/title/title.jsx";
 import SearchLinks from "@/components/search/search-links.jsx";
 import FeaturedCompanies from "@/components/form-search/featured-companies.jsx";
 import SearchInput from "@/components/form-search/search-input.jsx";
+
+import '@/components/form-search/form-search.css';
 
 const FormSearch = (
   {

@@ -40,7 +40,7 @@ function LiveMapLinks({
       className={
         isCaptchaVariant
           ? "d-flex gap-2 flex-wrap"
-          : "d-flex flex-row gap-1 align-items-center justify-content-start flex-wrap"
+          : "d-flex flex-row column-gap-2 row-gap-1 align-items-center justify-content-start flex-wrap"
       }
     >
       {entries.map((entry) => (

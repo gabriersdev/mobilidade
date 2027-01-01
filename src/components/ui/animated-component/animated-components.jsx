@@ -1,6 +1,7 @@
 import PropTypes from "prop-types";
-import AnimatedComponent from "./animated-component.jsx";
 import {AnimatePresence} from "framer-motion";
+
+import AnimatedComponent from "./animated-component.jsx";
 
 const AnimatedComponents = ({children = <></>}) => {
   return Array.isArray(children) ? children.map((child, key) => {

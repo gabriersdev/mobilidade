@@ -1,5 +1,6 @@
-import Arial from "@/components/ui/arial/arial.jsx";
 import {Link} from "react-router-dom";
+
+import Arial from "@/components/ui/arial/arial.jsx";
 
 export default class ReactUtils {
   static renderText(text) {
