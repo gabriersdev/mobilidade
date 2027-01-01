@@ -21,28 +21,28 @@ moment.locale(dateConfigs.lang);
 function NoDepartureTimes({isFirst}) {
   const {defaultEventKey, defaultEventKeys} = useContext(TimeContext);
   const {direction, scope} = useContext(ThemeContext) || {};
-
+  
   if (!isFirst) return null;
-
+  
   const currentDayName = Utils.getCurrentDayGroupName(scope)[0];
   const directionDefaultEventKey = defaultEventKeys?.[direction] ?? defaultEventKey;
-
+  
   const show = Array.isArray(directionDefaultEventKey) && directionDefaultEventKey.length === 0;
-
+  
   if (!show) return null;
-
+  
   return (
     <Alert variant={"warning"} dismissible={true}>
       <p className={"m-0 p-0"}>
         Essa linha {" "}
         <b>
-          não possui horários de partida
-          {" "}
-          {['sábado', 'domingo'].includes(currentDayName) ? "aos" : "em"}
+          não possui horários de partida no quadro de horário de
           {" "}
           {
-            (['dia útil'].includes(currentDayName) ? "dias úteis" : currentDayName.toString().replaceAll(",", " ")) +
-            (currentDayName.toString().endsWith("s") ? "" : "s")
+            // {['sábado', 'domingo'].includes(currentDayName) ? "aos" : "em"}*/}
+            // {" "}
+            (['dia útil'].includes(currentDayName) ? "dias úteis" : currentDayName.toString().replaceAll(",", " "))
+            // (currentDayName.toString().endsWith("s") ? "" : "s")
           }.
         </b>
       </p>

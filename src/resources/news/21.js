@@ -3,7 +3,7 @@ export default {
   "resume": "Governo de Minas autorizou aumento que começa a valer em 09/01/2027. Em três anos, passagens das linhas de Sabará acumulam alta entre R$ 1,70 e R$ 2,55.",
   "img": "/news/neobus-44069.jpg",
   "publishDate": "2027-01-01T00:00:00-03:00",
-  "fixed": false,
+  "fixed": true,
   "content": [
     "<>O Governo de Minas Gerais, por meio da Secretaria de Estado de Infraestrutura, Mobilidade e Parcerias (Seinfra), autorizou um novo reajuste escorchante de 7,88% nas tarifas do transporte coletivo metropolitano da Região Metropolitana de Belo Horizonte (RMBH). Oficializado pela Resolução Seinfra nº 80, o aumento passa a valer à 0h de sábado, 9 de janeiro de 2027, um ano depois do <Link to={\"/news/6\"}>reajuste de 8,93% aplicado em janeiro de 2026</Link>.</>",
     "Pelo terceiro ano seguido, o reajuste imposto aos passageiros fica bem acima da inflação oficial. Em 2025, as tarifas subiram 6,64% diante de um IPCA de 4,83% em 2024. Em 2026, o salto foi de 8,93% frente a uma inflação de 4,26% em 2025. Agora, o novo aumento de 7,88% supera com folga a prévia da inflação de 2026 (IPCA-15 de 5,08% em 12 meses). No acumulado entre 9 de janeiro de 2024 e 9 de janeiro de 2027, os três reajustes consecutivos somam alta composta de 25,32%, enquanto a inflação acumulada no mesmo período (considerando o IPCA fechado de 2024 e 2025 e a prévia do IPCA-15 de 2026) ficou em 14,85%. A diferença chega a 10,47 pontos percentuais acima da inflação, um avanço cerca de 70% superior ao índice de preços, sem contrapartida proporcional em frota, pontualidade ou conforto.",

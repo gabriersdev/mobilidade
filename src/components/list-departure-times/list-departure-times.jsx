@@ -13,7 +13,7 @@ import AnimatedComponents from "@/components/ui/animated-component/animated-comp
 import Moment from "moment";
 
 const ListDepartureTimes = ({line_id, departure_location, destination_location, variant, scope, isSuspended = false}) => {
-  const {data, observations, error, isLoaded} = useDepartureTimes(line_id, variant);
+  const {data, observations, changesByDirection, error, isLoaded} = useDepartureTimes(line_id, variant);
   
   const [sortedDays, setSortedDays] = useState(null);
   const [processingError, setProcessingError] = useState(null);
@@ -97,6 +97,7 @@ const ListDepartureTimes = ({line_id, departure_location, destination_location, 
           <Intermediate
             data={data}
             observations={observations}
+            changesByDirection={changesByDirection}
             line_id={line_id}
             departure_location={departure_location}
             destination_location={destination_location}

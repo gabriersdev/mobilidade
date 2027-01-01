@@ -2,10 +2,10 @@ import {useEffect, useRef, useState} from 'react';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import {useCaptcha} from '@/components/captcha-verifier/use-captcha.js';
 import {Link} from "react-router-dom";
-import {Badge, Button} from "react-bootstrap";
+import {Button} from "react-bootstrap";
 import {offlineSearchFonts} from "@/resources/offline-infos.js";
 import moment from "moment";
-import liveMaps from "@/resources/live-map.js";
+import LiveMapLinks from "@/components/ui/footer/components/live-map-links.jsx";
 import {openRoutes} from "@/resources/open-routes.jsx";
 import {getOpenRouteLinks} from "@/lib/open-routes-utils.js";
 import {traditionalRedirectProps} from "@/resources/resources.js";
@@ -113,39 +113,7 @@ function CaptchaVerifier() {
             )
           }
           
-          {
-            Object.values(liveMaps).some(([, url]) => Boolean(url)) && (
-              <section className={"d-flex gap-2 flex-column align-items-start"}>
-                <div>
-                  <span className={"d-block text-body-tertiary"}>Mapas offline</span>
-                </div>
-                
-                <div className={"d-flex gap-2 flex-wrap"}>
-                  {
-                    // TODO - reaproveitar o componente usado em company/company-detail.jsx
-                    Object.entries(liveMaps)
-                      .filter(([, [, url]]) => Boolean(url))
-                      // TODO - tratar warning de eslint
-                      .toSorted((a, b) => Number(a[0]) > Number(b[0]))
-                      .map(([key, [lineNumber, url]]) => (
-                        <Badge
-                          key={key}
-                          pill
-                          as={Link}
-                          to={url}
-                          className="rounded-5 text-decoration-none"
-                          style={{letterSpacing: '0.5px'}}
-                          // TODO - tratar warning de eslint
-                          {...traditionalRedirectProps}
-                        >
-                          N.º {lineNumber}
-                        </Badge>
-                      ))
-                  }
-                </div>
-              </section>
-            )
-          }
+          <LiveMapLinks variant="captcha" useSeeMore={false}/>
           
           {
             publicLinks.length > 0 && (

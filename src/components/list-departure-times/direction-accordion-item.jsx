@@ -2,9 +2,8 @@ import PropTypes from 'prop-types';
 import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
 import {ThemeContext} from '@/components/ui/theme-context/theme-context-obj.js';
 import AccordionOperationDays from './accordion-operation-days.jsx';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import Tooltip from 'react-bootstrap/Tooltip';
 import DirectionTitle from '@/components/list-departure-points/direction-title.jsx';
+import ChangeIndicator from '@/components/ui/change-indicator/change-indicator.jsx';
 
 function DirectionAccordionItem({
   direction,
@@ -14,6 +13,7 @@ function DirectionAccordionItem({
   departureTimes,
   sortedDays,
   observations,
+  directionChange = null,
   type,
   scope,
 }) {
@@ -54,14 +54,15 @@ function DirectionAccordionItem({
       >
         <AccordionOperationDays/>
         <div className="d-flex gap-2 align-items-center mt-4">
-          <OverlayTrigger overlay={<Tooltip><span className={"text-small lh-base d-block text-balance"}>Não houve alteração no quadro de horários</span></Tooltip>}>
-          <span>
-            <i className="bi bi-dash text-primary"></i>
-          </span>
-          </OverlayTrigger>
+          {type !== 'history' && (
+            <ChangeIndicator
+              kind="departure-times"
+              change={directionChange}
+            />
+          )}
           <span className="text-body-secondary line-clamp-1 text-small">
-          {directionDepartureTimes.length.toLocaleString()} horários de partidas neste sentido.
-        </span>
+            {directionDepartureTimes.length.toLocaleString()} horários de partidas neste sentido.
+          </span>
         </div>
       </ThemeContext.Provider>
     </AccordionItem>
@@ -76,6 +77,7 @@ DirectionAccordionItem.propTypes = {
   departureTimes: PropTypes.array.isRequired,
   sortedDays: PropTypes.any.isRequired,
   observations: PropTypes.any.isRequired,
+  directionChange: PropTypes.object,
   type: PropTypes.oneOf(['history', 'current']),
   scope: PropTypes.any,
 };

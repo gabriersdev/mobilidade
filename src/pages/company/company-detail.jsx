@@ -5,6 +5,7 @@ import {Badge} from "react-bootstrap";
 import {useCompany} from "@/hooks/use-company.js";
 import {
   formatCompanyOperationalSummary,
+  getCompanyLineCounts,
   normalizeCompanyField,
   parseReportContact,
 } from "@/lib/company-utils.js";
@@ -48,9 +49,8 @@ function CompanyDetail() {
   const description = normalizeCompanyField(data.description);
   const contact = normalizeCompanyField(data.contact);
   const reportContact = parseReportContact(data.report_contact);
-  const countLines = Number(data.count_lines_actives || 0);
-  const countSuspended = Number(data.count_lines_suspended || 0);
-  const countVehicles = Number(data.count_vehicles || vehicles.length || 0);
+  const {totalLines, activeLines, suspendedLines, totalVehicles} = getCompanyLineCounts(data);
+  const countVehicles = totalVehicles || vehicles.length;
 
   return (
     <AnimatedComponents>
@@ -69,18 +69,23 @@ function CompanyDetail() {
       </div>
 
       <div className="d-flex flex-wrap gap-2 mt-2">
-        <Badge
-          pill
-          bg={undefined}
-          className={countLines > 0 ? "bg-primary-subtle text-primary-emphasis" : "bg-secondary-subtle text-secondary-emphasis"}
-        >
-          {countLines > 0
-            ? `${countLines} ${countLines === 1 ? "linha" : "linhas"}`
-            : "Sem linhas ativas"}
-        </Badge>
-        {countSuspended > 0 && (
+        {totalLines === 0 && (
+          <Badge pill bg={undefined} className="bg-secondary-subtle text-secondary-emphasis">
+            Sem linhas ativas
+          </Badge>
+        )}
+        {activeLines > 0 && (
+          <Badge pill bg={undefined} className="bg-primary-subtle text-primary-emphasis">
+            {suspendedLines > 0
+              ? `${activeLines} ${activeLines === 1 ? "linha ativa" : "linhas ativas"}`
+              : `${activeLines} ${activeLines === 1 ? "linha" : "linhas"}`}
+          </Badge>
+        )}
+        {suspendedLines > 0 && (
           <Badge pill bg={undefined} className="bg-warning-subtle text-warning-emphasis">
-            {countSuspended} {countSuspended === 1 ? "suspensa" : "suspensas"}
+            {activeLines === 0
+              ? `${suspendedLines} ${suspendedLines === 1 ? "linha suspensa" : "linhas suspensas"}`
+              : `${suspendedLines} ${suspendedLines === 1 ? "suspensa" : "suspensas"}`}
           </Badge>
         )}
         {countVehicles > 0 && (

@@ -1,34 +1,79 @@
 const COMPANY_LOGOS = {
   VINSCOL: "/images/companies/vinscol.svg",
   DER_MG: "/images/companies/der-mg.png",
+  TCS: "/images/companies/TCS.png",
   DEFAULT: "/images/companies/mobilidade.png",
 };
 
-function resolveCompanyLogo(companyOrId) {
+const COMPANY_LOGO_PROFILES = [
+  {
+    id: 3,
+    namePatterns: ["vinscol"],
+    src: COMPANY_LOGOS.VINSCOL,
+    width: 40,
+    height: 20,
+    roundedClass: "rounded-0",
+  },
+  {
+    id: 4,
+    namePatterns: [
+      "transporte coletivo metropolitano",
+      "secretaria de estado de infraestrutura, mobilidade e parcerias",
+    ],
+    src: COMPANY_LOGOS.DER_MG,
+    width: 40,
+    height: 20,
+    roundedClass: "rounded-0",
+  },
+  {
+    id: 5,
+    namePatterns: [
+      "tcs",
+      "transporte coletivo suplementar",
+    ],
+    src: COMPANY_LOGOS.TCS,
+    width: 40,
+    height: 15,
+    roundedClass: "rounded-0",
+  },
+];
+
+const DEFAULT_COMPANY_LOGO_CONFIG = {
+  src: COMPANY_LOGOS.DEFAULT,
+  width: 20,
+  height: 20,
+  roundedClass: "rounded-1",
+};
+
+function resolveCompanyLogoConfig(companyOrId) {
   const isObject = companyOrId !== null && typeof companyOrId === "object";
   const rawId = isObject ? companyOrId.company_id ?? companyOrId.id : companyOrId;
-  const companyId = Number(rawId);
+  const hasValidId = rawId !== null && rawId !== undefined && rawId !== "";
+  const companyId = hasValidId ? Number(rawId) : Number.NaN;
   const companyName = isObject
     ? String(companyOrId.company_name ?? companyOrId.name ?? "").toLowerCase().trim()
     : "";
-  
-  if (companyId === 3 || companyName.includes("vinscol")) {
-    return COMPANY_LOGOS.VINSCOL;
+
+  const matchedProfile =
+    COMPANY_LOGO_PROFILES.find((profile) => companyId === profile.id) ||
+    COMPANY_LOGO_PROFILES.find((profile) =>
+      profile.namePatterns.some((pattern) => companyName.includes(pattern))
+    );
+
+  if (matchedProfile) {
+    return {
+      src: matchedProfile.src,
+      width: matchedProfile.width,
+      height: matchedProfile.height,
+      roundedClass: matchedProfile.roundedClass,
+    };
   }
-  
-  if (companyId === 4 || companyName.includes("transporte coletivo metropolitano")) {
-    return COMPANY_LOGOS.DER_MG;
-  }
-  
-  if (
-    companyId === 5 ||
-    companyName.includes("tcs") ||
-    companyName.includes("transporte coletivo suplementar")
-  ) {
-    return COMPANY_LOGOS.DEFAULT;
-  }
-  
-  return COMPANY_LOGOS.DEFAULT;
+
+  return {...DEFAULT_COMPANY_LOGO_CONFIG};
+}
+
+function resolveCompanyLogo(companyOrId) {
+  return resolveCompanyLogoConfig(companyOrId).src;
 }
 
 function normalizeCompanyField(value) {
@@ -66,52 +111,82 @@ function parseReportContact(value) {
   return {isUrl: false, href: null, label: normalized};
 }
 
-function formatCompanySubtitle(company) {
+function getCompanyLineCounts(company) {
   const totalLines = Number(company?.count_lines_actives || 0);
+  const suspendedLines = Math.min(totalLines, Number(company?.count_lines_suspended || 0));
+  const activeLines = Math.max(0, totalLines - suspendedLines);
   const totalVehicles = Number(company?.count_vehicles || 0);
-  
+
+  return {totalLines, activeLines, suspendedLines, totalVehicles};
+}
+
+function formatCompanySubtitle(company) {
+  const {totalLines, activeLines, suspendedLines, totalVehicles} = getCompanyLineCounts(company);
+
   if (totalLines === 0) {
     return "Sem linhas ativas";
   }
-  
-  const linesLabel = `${totalLines} ${totalLines === 1 ? "linha" : "linhas"}`;
-  if (totalVehicles > 0) {
-    const vehiclesLabel = `${totalVehicles} ${totalVehicles === 1 ? "veículo" : "veículos"}`;
-    return `${linesLabel} e ${vehiclesLabel}`;
+
+  const vehiclesLabel = totalVehicles > 0
+    ? `${totalVehicles} ${totalVehicles === 1 ? "veículo" : "veículos"}`
+    : null;
+
+  if (activeLines === 0) {
+    const suspendedLabel = `${suspendedLines} ${suspendedLines === 1 ? "linha suspensa" : "linhas suspensas"}`;
+    return vehiclesLabel ? `${suspendedLabel} e ${vehiclesLabel}` : suspendedLabel;
   }
-  
-  return linesLabel;
+
+  if (suspendedLines > 0) {
+    const activeLabel = `${activeLines} ${activeLines === 1 ? "linha ativa" : "linhas ativas"}`;
+    const suspendedLabel = `${suspendedLines} ${suspendedLines === 1 ? "suspensa" : "suspensas"}`;
+    return vehiclesLabel
+      ? `${activeLabel}, ${suspendedLabel} e ${vehiclesLabel}`
+      : `${activeLabel} e ${suspendedLabel}`;
+  }
+
+  const linesLabel = `${activeLines} ${activeLines === 1 ? "linha" : "linhas"}`;
+  return vehiclesLabel ? `${linesLabel} e ${vehiclesLabel}` : linesLabel;
 }
 
 function formatCompanyOperationalSummary(company) {
-  const totalLines = Number(company?.count_lines_actives || 0);
-  const suspendedLines = Number(company?.count_lines_suspended || 0);
-  const activeLines = Math.max(0, totalLines - suspendedLines);
-  const totalVehicles = Number(company?.count_vehicles || 0);
-  
+  const {totalLines, activeLines, suspendedLines, totalVehicles} = getCompanyLineCounts(company);
+
   if (totalLines === 0) {
     return "Nenhuma linha ativa no momento.";
   }
-  
-  const linesText = suspendedLines > 0
-    // ? `${totalLines} ${totalLines === 1 ? "linha" : "linhas"} (${activeLines} ${activeLines === 1 ? "ativa" : "ativas"} e ${suspendedLines} ${suspendedLines === 1 ? "suspensa" : "suspensas"})`
-    ? `${totalLines} ${totalLines === 1 ? "linha ativa ou suspensa operada pela compania" : "linhas ativas ou suspensas operadas pela compania"}`
-    : `${totalLines} ${totalLines === 1 ? "linha operada" : "linhas operadas"} pela companhia`;
-  
-  if (totalVehicles > 0) {
-    // const vehiclesText = `${totalVehicles} ${totalVehicles === 1 ? "veículo ativo" : "veículos ativos"}`;
-    const vehiclesText = `${totalVehicles} ${totalVehicles === 1 ? "veículo" : "veículos"}`;
-    return `${linesText} e ${vehiclesText}.`;
+
+  const vehiclesText = totalVehicles > 0
+    ? `${totalVehicles} ${totalVehicles === 1 ? "veículo" : "veículos"}`
+    : null;
+
+  if (activeLines === 0) {
+    const suspendedLabel = `${suspendedLines} ${suspendedLines === 1 ? "linha suspensa" : "linhas suspensas"}`;
+    if (vehiclesText) {
+      return `${suspendedLabel} e ${vehiclesText} vinculados à companhia.`;
+    }
+    return `${suspendedLabel} ${suspendedLines === 1 ? "vinculada" : "vinculadas"} à companhia.`;
   }
-  
-  return `${linesText}.`;
+
+  if (suspendedLines > 0) {
+    const activeLabel = `${activeLines} ${activeLines === 1 ? "linha ativa" : "linhas ativas"}`;
+    const suspendedLabel = `${suspendedLines} ${suspendedLines === 1 ? "suspensa" : "suspensas"}`;
+    if (vehiclesText) {
+      return `${activeLabel}, ${suspendedLabel} e ${vehiclesText} vinculados à companhia.`;
+    }
+    return `${activeLabel} e ${suspendedLabel} vinculadas à companhia.`;
+  }
+
+  const linesText = `${activeLines} ${activeLines === 1 ? "linha operada" : "linhas operadas"} pela companhia`;
+  return vehiclesText ? `${linesText} e ${vehiclesText}.` : `${linesText}.`;
 }
 
 export {
   COMPANY_LOGOS,
+  resolveCompanyLogoConfig,
   resolveCompanyLogo,
   normalizeCompanyField,
   parseReportContact,
+  getCompanyLineCounts,
   formatCompanySubtitle,
   formatCompanyOperationalSummary,
 };

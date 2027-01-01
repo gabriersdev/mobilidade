@@ -1,30 +1,16 @@
-import {Link} from 'react-router-dom';
-import Title from '@/components/ui/title/title.jsx';
-import Weather from '@/components/weather/weather.jsx';
-import {useCurrentTime} from '@/hooks/use-current-time.js';
+import PropTypes from "prop-types";
+import Title from "@/components/ui/title/title.jsx";
+import Weather from "@/components/weather/weather.jsx";
+import {useCurrentTime} from "@/hooks/use-current-time.js";
+import {useCitySummary} from "@/hooks/use-city-summary.js";
+import {translateMonth} from "@/lib/date-utils.js";
+import CityCompaniesText from "./city-companies-text.jsx";
+import CityOperationalSummary from "./city-operational-summary.jsx";
 
-function translateMonth(month) {
-  const months = {
-    "january": "janeiro",
-    "february": "fevereiro",
-    "march": "março",
-    "april": "abril",
-    "may": "maio",
-    "june": "junho",
-    "july": "julho",
-    "august": "agosto",
-    "september": "setembro",
-    "october": "outubro",
-    "november": "novembro",
-    "december": "dezembro"
-  };
-  
-  return months[month.toLowerCase()] || month;
-}
-
-export default function CityInfoHeader() {
+function CityInfoHeader({citySlug = "sabara"}) {
   const sabaraTime = useCurrentTime();
-  
+  const {summary, loading, error} = useCitySummary(citySlug);
+
   return (
     <>
       <hgroup>
@@ -40,15 +26,16 @@ export default function CityInfoHeader() {
           </span>
         </Title>
       </hgroup>
-      
+
       <div className="d-flex flex-column gap-3">
         <div>
           <Weather variant="city-info"/>
           <p className="mb-0 mt-1 text-balance">
-            É {sabaraTime.format("DD")} de {translateMonth(sabaraTime.format("MMMM"))} de {sabaraTime.format("YYYY")}.
-            No Horário de Brasília são {sabaraTime.format("HH[h]mm[min]")}.
-            As linhas na cidade são operadas pelas companhias <Link to="/company/4" className="text-primary">Transporte Coletivo Metropolitano - MG</Link> e <Link to="/company/3" className="text-primary">Vinscol</Link>.
+            É {sabaraTime.format("DD")} de {translateMonth(sabaraTime.format("MMMM").toLowerCase())} de {sabaraTime.format("YYYY")}.
+            {" "}No Horário de Brasília são {sabaraTime.format("HH[h]mm[min]")}.{" "}
+            <CityCompaniesText companies={summary?.companies} loading={loading} error={error}/>
           </p>
+          <CityOperationalSummary summary={summary} loading={loading} error={error}/>
         </div>
         <div>
           <Weather/>
@@ -57,3 +44,9 @@ export default function CityInfoHeader() {
     </>
   );
 }
+
+CityInfoHeader.propTypes = {
+  citySlug: PropTypes.string,
+};
+
+export default CityInfoHeader;

@@ -5,11 +5,6 @@ import moment from 'moment';
 import Utils from '@/lib/classes/Utils.js';
 import {formatLineAboutDescription} from '@/lib/string-utils.js';
 import Title from '@/components/ui/title/title.jsx';
-import Grid from '@/components/ui/grid/grid.jsx';
-import LiveBanner from '@/components/banners/live-banner.jsx';
-import GuideBanner from '@/components/banners/guide-banner.jsx';
-import NewsBanner from '@/components/banners/news-banner.jsx';
-import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import {numberConfigs} from "@/resources/resources.js";
 
 const AboutSection = ({line}) => {
@@ -26,7 +21,7 @@ const AboutSection = ({line}) => {
   return (
     <section id="resume" className="pt-3">
       <Title type="h3" classX="text-body-secondary">Sobre esta linha</Title>
-      <SeeMore height={225}>
+      <div className={"pt-2"}>
         <div className="mt-3 position-relative">
           <img src={defaultImage} alt={`Imagem de veículo da linha ${line.line_number}. Banner do Mobilidade.`} width="100" height="500px" className="w-100 object-fit-cover rounded-3"/>
           <div className="p-3 position-absolute top-0 w-100 h-100 rounded-3" style={{background: "linear-gradient(to bottom,#00000025 1%, #00000060 75%)", backgroundColor: "#00000015"}}></div>
@@ -47,16 +42,9 @@ const AboutSection = ({line}) => {
           <span className="text-body-tertiaryd-inline-flex align-items-center justify-content-center"><i style={{fontSize: "2px"}} className="bi bi-circle-fill"></i></span>
           <Link to={`/history/departure-points/${line.line_id}`} className="text-decoration-none">Histórico de pontos de paradas</Link>
         </div>
-      </SeeMore>
-      
-      <div className="mt-5 d-flex flex-column gap-3">
-        <Grid className="align-items-stretch overflow-x-scroll">
-          <LiveBanner/>
-          <GuideBanner/>
-          <NewsBanner/>
-        </Grid>
       </div>
-      <div className="mt-5">
+      
+      <div className="mt-3">
         <p className="mb-0 text-muted">
           <i className="bi bi-eye-fill"></i>{" "}
           <span>

@@ -112,9 +112,27 @@ describe("CompanyList (/company)", () => {
     cy.contains("TCS - Transporte Coletivo Suplementar").should("be.visible");
     cy.contains("11 linhas").should("be.visible");
     cy.contains("Transporte Coletivo Metropolitano - MG").should("be.visible");
-    cy.contains("32 linhas e 46 veículos").should("be.visible");
+    cy.contains("30 linhas ativas, 2 suspensas e 46 veículos").should("be.visible");
     cy.contains("Vinscol").should("be.visible");
     cy.contains("Sem linhas ativas").should("be.visible");
+  });
+
+  it("exibe apenas linhas suspensas no subtitulo quando todas as linhas da companhia estao suspensas", () => {
+    cy.intercept("GET", "**/api/companies", {
+      statusCode: 200,
+      body: [
+        {
+          ...MOCK_COMPANIES[0],
+          count_lines_actives: 11,
+          count_lines_suspended: 11,
+        },
+      ],
+    }).as("getCompaniesAllSuspended");
+
+    mountWithRouter(createElement(CompanyList), ["/company"]);
+
+    cy.wait("@getCompaniesAllSuspended");
+    cy.contains("11 linhas suspensas").should("be.visible");
   });
 
   it("exibe alerta quando nenhuma companhia esta cadastrada", () => {
@@ -190,6 +208,10 @@ describe("CompanyDetail (/company/:id)", () => {
     cy.get("ol.breadcrumb").should("contain", "Companhias");
     cy.get("ol.breadcrumb").should("contain", "Transporte Coletivo Metropolitano - MG");
     cy.contains("Transporte Coletivo Metropolitano - MG").should("be.visible");
+    cy.contains(".badge", "30 linhas ativas").should("be.visible");
+    cy.contains(".badge", "2 suspensas").should("be.visible");
+    cy.contains(".badge", "46 veículos").should("be.visible");
+    cy.contains("30 linhas ativas, 2 suspensas e 46 veículos vinculados à companhia.").should("be.visible");
     cy.contains("Consórcios responsáveis pelas linhas metropolitanas da RMBH.").should("be.visible");
     cy.contains("Atendimento Cartão ÓTIMO: (31) 3516-6000.").should("be.visible");
     cy.get('a[href="https://www.der.mg.gov.br/fale-conosco"]')
@@ -200,6 +222,31 @@ describe("CompanyDetail (/company/:id)", () => {
       .should("be.visible")
       .and("have.class", "bg-warning-subtle");
     cy.contains("30501").should("be.visible");
+  });
+
+  it("exibe apenas o badge de linhas suspensas quando todas as linhas da companhia estao suspensas", () => {
+    cy.intercept("GET", "**/api/companies/5", {
+      statusCode: 200,
+      body: {
+        ...MOCK_COMPANIES[0],
+        count_lines_actives: 11,
+        count_lines_suspended: 11,
+        lines: [
+          {line_id: 1, line_number: "01", line_name: "Linha Suspensa", active: 2},
+        ],
+        vehicles: [],
+      },
+    }).as("getCompanyAllSuspended");
+
+    mountDetail(5);
+
+    cy.wait("@getCompanyAllSuspended");
+    cy.contains(".badge", /^11 linhas suspensas$/)
+      .should("be.visible")
+      .and("have.class", "bg-warning-subtle");
+    cy.contains(".badge", /^11 linhas$/).should("not.exist");
+    cy.contains(".badge", "Sem linhas ativas").should("not.exist");
+    cy.contains("11 linhas suspensas vinculadas à companhia.").should("be.visible");
   });
 
   it("trata com seguranca contato '-' e report_contact invalido ou ausente", () => {

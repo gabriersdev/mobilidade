@@ -1,7 +1,7 @@
 import {Container} from "react-bootstrap";
 import "./footer.css";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
-import {ActionButtons, FooterLinkList, LineLinks, LotusBanner, PageLinks, VersionInfo,} from "./components";
+import {ActionButtons, FooterLinkList, LineLinks, LiveMapLinks, LotusBanner, PageLinks, VersionInfo,} from "./components";
 
 const Footer = () => {
   return (
@@ -10,6 +10,7 @@ const Footer = () => {
         <Container className="d-flex flex-column gap-2rem">
           <p className="mb-0 text-body-secondary">&copy; {new Date().getFullYear() || '2024'} Mobilidade</p>
           <LineLinks/>
+          <LiveMapLinks/>
           <PageLinks/>
           <FooterLinkList/>
           <ActionButtons/>

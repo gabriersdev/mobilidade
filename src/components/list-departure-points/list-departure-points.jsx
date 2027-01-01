@@ -5,15 +5,16 @@ import PropTypes from "prop-types";
 import apiClient from "@/lib/axios-config.js";
 
 import Alert from "@/components/ui/alert/alert.jsx";
-import RouteMap from "@/components/route-map/route-map.jsx";
 import Accordion from "@/components//ui/accordion/accordion.jsx";
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
 import ListPointsByDirections from "@/components/list-departure-points/list-points-by-directions.jsx";
 import {DeparturePointsContext, DeparturePointsDataContext} from "@/components/list-departure-points/departure-points-context.jsx";
 import OffCanvasDeparturePoints from "@/components/list-departure-points/off-canvas-departure-points.jsx";
+import {mapChangesByDirection} from "@/components/ui/change-indicator/change-indicator-utils.js";
 
 const ListDeparturePoints = ({line_id, departure_location, destination_location}) => {
   const [data, setData] = useState([]);
+  const [changesByDirection, setChangesByDirection] = useState({});
   const [error, setError] = useState(null);
   const [isLoaded, setIsLoaded] = useState(true);
   const [paginationCurrentPages, setPaginationCurrentPages] = useState({});
@@ -27,10 +28,16 @@ const ListDeparturePoints = ({line_id, departure_location, destination_location}
       setIsLoaded(true);
       setError(null);
       setData([]);
+      setChangesByDirection({});
       try {
-        const response = await apiClient.post(`/departure_points/`, {line_id: line_id}); // URL completa da sua API
-        setData(response.data);
-        // console.log('Dados carregados com sucesso:', response.data);
+        const [pointsResponse, changesResponse] = await Promise.all([
+          apiClient.post(`/departure_points/`, {line_id: line_id}),
+          apiClient
+            .get(`/departure-points/${line_id}/changes`)
+            .catch(() => ({data: {directions: []}})),
+        ]);
+        setData(pointsResponse.data);
+        setChangesByDirection(mapChangesByDirection(changesResponse?.data));
       } catch (error) {
         console.error('Erro ao buscar dados:', error);
         setError(error);
@@ -88,6 +95,7 @@ const ListDeparturePoints = ({line_id, departure_location, destination_location}
           destination_location,
           uniqueDirections,
           departurePointsByDirection,
+          changesByDirection,
           paginationCurrentPages,
           handlePageChange
         })}>

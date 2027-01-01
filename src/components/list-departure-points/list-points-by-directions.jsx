@@ -2,8 +2,7 @@ import {useContext, useEffect} from 'react';
 import AccordionItem from '@/components/ui/accordion/accordion-item.jsx';
 import {DeparturePointsDataContext} from './departure-points-context.jsx';
 import {Context as LineContext} from '@/components/line/line-context.jsx';
-import OverlayTrigger from 'react-bootstrap/OverlayTrigger';
-import Tooltip from 'react-bootstrap/Tooltip';
+import ChangeIndicator from '@/components/ui/change-indicator/change-indicator.jsx';
 import DirectionTitle from './direction-title.jsx';
 import DeparturePointList from './departure-point-list.jsx';
 
@@ -13,6 +12,7 @@ const ListPointsByDirections = () => {
     departure_location,
     destination_location,
     departurePointsByDirection,
+    changesByDirection,
     paginationCurrentPages,
     handlePageChange,
   } = useContext(DeparturePointsDataContext);
@@ -52,19 +52,10 @@ const ListPointsByDirections = () => {
       </ul>
       
       <div className="d-flex gap-2 flex-wrap align-items-center mt-4">
-        <OverlayTrigger
-          overlay={
-            <Tooltip>
-              <span className={"text-small lh-base d-block text-balance"}>
-                Não houve alteração nos pontos de paradas
-              </span>
-            </Tooltip>
-          }
-        >
-          <span>
-            <i className="bi bi-dash text-primary"></i>
-          </span>
-        </OverlayTrigger>
+        <ChangeIndicator
+          kind="departure-points"
+          change={changesByDirection?.[direction] ?? null}
+        />
         
         <span className="d-inline-block text-muted text-small">
           {departurePointsByDirection[i].length.toLocaleString()} pontos de paradas neste sentido.
