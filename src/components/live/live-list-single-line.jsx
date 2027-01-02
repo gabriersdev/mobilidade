@@ -1,10 +1,12 @@
 import moment from "moment";
 import PropTypes from "prop-types";
 import {useCallback} from "react";
-import Utils from "@/lib/classes/Utils.js";
 import {Link} from "react-router-dom";
-import LiveShowItem from "./live-show-item.jsx";
+
+import Utils from "@/lib/classes/Utils.js";
 import {dateConfigs} from "@/resources/resources.js";
+
+import LiveShowItem from "./live-show-item.jsx";
 
 moment.locale(dateConfigs.lang);
 

@@ -1,16 +1,21 @@
+import {useMemo, useState} from "react";
 import PropTypes from "prop-types";
-import {createContext, useState} from "react";
 
-const Context = createContext({});
-  
-const LineContext = ({children, line}) => {
+import {Context} from "./line-context-obj.js";
+
+function LineContext({children, line}) {
   const [firstPointByDirection, setFirstPointByDirection] = useState({});
-  
+
+  const contextValue = useMemo(
+    () => ({firstPointByDirection, setFirstPointByDirection, line}),
+    [firstPointByDirection, line]
+  );
+
   return (
-    <Context.Provider value={Object.assign({}, {firstPointByDirection, setFirstPointByDirection, line})}>
+    <Context.Provider value={contextValue}>
       {children}
     </Context.Provider>
-  )
+  );
 }
 
 LineContext.propTypes = {
@@ -37,8 +42,8 @@ LineContext.propTypes = {
     airsuspension: PropTypes.number,
     wifi: PropTypes.number,
     conc: PropTypes.number,
-    active: PropTypes.number
-  })
-}
+    active: PropTypes.number,
+  }),
+};
 
-export {Context, LineContext};
+export {LineContext};

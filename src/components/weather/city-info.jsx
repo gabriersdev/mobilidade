@@ -1,6 +1,8 @@
-import {translateWeather} from './weather-utils.jsx';
 import PropTypes from "prop-types";
+
 import AnimatedComponents from "@/components/ui/animated-component/animated-components.jsx";
+
+import {translateWeather} from './weather-utils.jsx';
 
 const CityInfo = ({weatherData}) => {
   const current = weatherData.current;

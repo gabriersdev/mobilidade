@@ -1,15 +1,16 @@
-import {createContext, useCallback, useState} from "react";
+import {useCallback, useMemo, useState} from "react";
 import PropTypes from "prop-types";
 
-const TimeContext = createContext(null);
+import {TimeContext} from "./departure-time-context-obj.js";
 
 function DepartureTimeContext({children}) {
   const [show, setShow] = useState(false);
   const [departureTimeOffCanvas, setDepartureTimeOffCanvas] = useState({});
   const [defaultEventKey, setDefaultEventKey] = useState([]);
   const [defaultEventKeys, setDefaultEventKeys] = useState({});
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
+
+  const handleClose = useCallback(() => setShow(false), []);
+  const handleShow = useCallback(() => setShow(true), []);
 
   const setDirectionDefaultEventKey = useCallback((directionKey, eventKey) => {
     setDefaultEventKeys((prev) => {
@@ -25,33 +26,45 @@ function DepartureTimeContext({children}) {
     });
   }, []);
 
-  function handlePointClick(e, object) {
+  const handlePointClick = useCallback((e, object) => {
     e.preventScroll = true;
     setDepartureTimeOffCanvas(object);
-    handleShow();
-  }
+    setShow(true);
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({
+      show,
+      departureTimeOffCanvas,
+      handleClose,
+      handleShow,
+      handlePointClick,
+      defaultEventKey,
+      setDefaultEventKey,
+      defaultEventKeys,
+      setDirectionDefaultEventKey,
+    }),
+    [
+      show,
+      departureTimeOffCanvas,
+      handleClose,
+      handleShow,
+      handlePointClick,
+      defaultEventKey,
+      defaultEventKeys,
+      setDirectionDefaultEventKey,
+    ]
+  );
 
   return (
-    <TimeContext.Provider
-      value={{
-        show,
-        departureTimeOffCanvas,
-        handleClose,
-        handleShow,
-        handlePointClick,
-        defaultEventKey,
-        setDefaultEventKey,
-        defaultEventKeys,
-        setDirectionDefaultEventKey,
-      }}
-    >
+    <TimeContext.Provider value={contextValue}>
       {children}
     </TimeContext.Provider>
   );
 }
 
 DepartureTimeContext.propTypes = {
-  children: PropTypes.node
-}
+  children: PropTypes.node,
+};
 
-export {TimeContext, DepartureTimeContext};
+export {DepartureTimeContext};

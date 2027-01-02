@@ -1,7 +1,8 @@
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
-import FormSearch from "@/components/form-search/form-search";
 import PropTypes from "prop-types";
+
+import FormSearch from "@/components/form-search/form-search";
 
 const FormValidSearch = ({formTitle, inputPlaceholder, focus}) => {
   const [isValidSearch, setIsValidSearch] = useState(false);

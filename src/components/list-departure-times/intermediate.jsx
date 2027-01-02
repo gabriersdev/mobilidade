@@ -7,6 +7,7 @@ export default function Intermediate(
   {
     data = [],
     observations,
+    changesByDirection = {},
     departure_location,
     destination_location,
     sortedDays,
@@ -36,6 +37,7 @@ export default function Intermediate(
           departureTimes={departureTimes}
           sortedDays={sortedDays}
           observations={observations}
+          directionChange={changesByDirection?.[direction] ?? null}
           type={type}
           scope={scope}
         />
@@ -52,6 +54,7 @@ export default function Intermediate(
 Intermediate.propTypes = {
   data: PropTypes.array.isRequired,
   observations: PropTypes.any.isRequired,
+  changesByDirection: PropTypes.object,
   departure_location: PropTypes.string.isRequired,
   destination_location: PropTypes.string.isRequired,
   sortedDays: PropTypes.any.isRequired,

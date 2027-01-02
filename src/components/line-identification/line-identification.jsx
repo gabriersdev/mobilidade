@@ -3,7 +3,7 @@ import {useContext} from "react";
 
 import Utils from "@/lib/classes/Utils.js";
 import Convert from "@/lib/classes/Convert.js";
-import {Context} from "@/components/line/line-context.jsx";
+import {Context} from "@/components/line/line-context-obj.js";
 import SeeMore from "@/components/ui/see-more/see-more.jsx";
 import LineIdentificationHeader from "@/components/line-identification/line-identification-header.jsx";
 import LineIdentificationComfortPopover from "@/components/line-identification/line-identification-comfort-popover.jsx";

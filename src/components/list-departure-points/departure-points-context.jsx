@@ -1,37 +1,41 @@
-import {createContext, useState} from "react";
+import {useCallback, useMemo, useState} from "react";
 import PropTypes from "prop-types";
 
-const DPContext = createContext({});
-const DeparturePointsDataContext = createContext({});
+import {DPContext} from "./departure-points-context-obj.js";
 
-const DeparturePointsContext = ({children}) => {
+function DeparturePointsContext({children}) {
   const [show, setShow] = useState(false);
   const [pointDataOffcanvas, setPointDataOffcanvas] = useState({});
-  const handleClose = () => setShow(false);
-  const handleShow = () => setShow(true);
 
-  // T1DO - refatorar e usar camelCase ao invés de _
-  const handlePointClick = (e, {address, point_name, points_length, point_order: point_order, departure_point_id}) => {
+  const handleClose = useCallback(() => setShow(false), []);
+  const handleShow = useCallback(() => setShow(true), []);
+
+  const handlePointClick = useCallback((e, {address, point_name, points_length, point_order, departure_point_id}) => {
     e.preventScroll = true;
     setPointDataOffcanvas({
-      address: address,
-      point_name: point_name,
-      points_length: points_length,
-      point_order: point_order,
-      departure_point_id: departure_point_id
+      address,
+      point_name,
+      points_length,
+      point_order,
+      departure_point_id,
     });
-    handleShow();
-  }
+    setShow(true);
+  }, []);
+
+  const contextValue = useMemo(
+    () => ({show, pointDataOffcanvas, handleClose, handleShow, handlePointClick}),
+    [show, pointDataOffcanvas, handleClose, handleShow, handlePointClick]
+  );
 
   return (
-    <DPContext.Provider value={Object.assign({}, {show,  pointDataOffcanvas, handleClose, handleShow, handlePointClick})}>
+    <DPContext.Provider value={contextValue}>
       {children}
     </DPContext.Provider>
-  )
+  );
 }
 
 DeparturePointsContext.propTypes = {
-  children: PropTypes.node
-}
+  children: PropTypes.node,
+};
 
-export {DPContext, DeparturePointsContext, DeparturePointsDataContext};
+export {DeparturePointsContext};

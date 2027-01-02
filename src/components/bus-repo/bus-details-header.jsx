@@ -1,13 +1,15 @@
 import PropTypes from 'prop-types';
 import {Link} from 'react-router-dom';
+
 import Title from '@/components/ui/title/title.jsx';
 import InfoItem from '@/components/ui/info-item/info-item.jsx';
-import BusDetailsActions from './bus-details-actions.jsx';
 import LineIdentificationCompanyLogo from '@/components/line-identification/line-identification-company-logo.jsx';
 import Utils from "@/lib/classes/Utils.js";
-import {getConservationConfig, getStatusConfig} from "./bus-details-helpers.js";
 import VehicleFleetNumberView from "@/components/bus-repo/vehicle-fleet-number-view.jsx";
 import VehiclePropertiesImages from "@/components/bus-repo/vehicle-properties-images.jsx";
+
+import BusDetailsActions from './bus-details-actions.jsx';
+import {getConservationConfig, getStatusConfig} from "./bus-details-helpers.js";
 
 export default function BusDetailsHeader({vehicle}) {
   const statusConfig = getStatusConfig(vehicle.status);

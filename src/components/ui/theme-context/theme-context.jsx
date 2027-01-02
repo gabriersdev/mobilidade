@@ -1,69 +1,64 @@
-import {useCallback, useEffect, useState} from "react";
+import {useCallback, useEffect, useMemo, useState} from "react";
 import PropTypes from "prop-types";
-import {ThemeContext} from './theme-context-obj.js';
+
+import {STORAGE_KEYS} from "@/resources/constants.js";
+import {ThemeContext} from "./theme-context-obj.js";
+
+const SUPPORTED_THEMES = ["default", "light", "dark"];
+
+function resolveInitialTheme() {
+  if (!("localStorage" in window)) {
+    console.log("Navegador não suporta localStorage");
+    return "light";
+  }
+
+  try {
+    const ls = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIGS));
+    if (ls && ls.theme && SUPPORTED_THEMES.includes(ls.theme)) {
+      return ls.theme;
+    }
+
+    const prefersDarkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const initialTheme = prefersDarkMode ? "dark" : "light";
+    localStorage.setItem(STORAGE_KEYS.CONFIGS, JSON.stringify({...(ls || {}), theme: initialTheme}));
+    return initialTheme;
+  } catch (error) {
+    console.log(error.message);
+    return "light";
+  }
+}
 
 export const ThemeProvider = ({children}) => {
-  const [theme, setTheme] = useState("light");
-  
+  const [theme, setTheme] = useState(resolveInitialTheme);
+
+  useEffect(() => {
+    document.querySelector("html").dataset.bsTheme = theme;
+  }, [theme]);
+
   const handleTheme = useCallback((themeParam) => {
-    if (!["default", "light", "dark"].includes(themeParam)) {
+    if (!SUPPORTED_THEMES.includes(themeParam)) {
       throw new Error(`Theme "${themeParam}" is not supported`);
     }
-    
+
     if ("localStorage" in window) {
       try {
-        let ls = JSON.parse(localStorage.getItem("mobilidade-app-configs"));
-        if (ls) {
-          localStorage.setItem("mobilidade-app-configs", JSON.stringify({
-            ...ls,
-            theme: themeParam
-          }));
-        } else {
-          localStorage.setItem("mobilidade-app-configs", JSON.stringify({theme: themeParam}));
-        }
+        const ls = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIGS));
+        localStorage.setItem(
+          STORAGE_KEYS.CONFIGS,
+          JSON.stringify(ls ? {...ls, theme: themeParam} : {theme: themeParam})
+        );
         setTheme(themeParam);
-        document.querySelector('html').dataset.bsTheme = themeParam;
+        document.querySelector("html").dataset.bsTheme = themeParam;
       } catch (error) {
         console.log(error.message);
       }
     }
   }, []);
-  
-  useEffect(() => {
-    if (!("localStorage" in window)) {
-      console.log("Navegador não suporta localStorage");
-    } else {
-      let ls;
-      try {
-        ls = JSON.parse(localStorage.getItem("mobilidade-app-configs"));
-        // eslint-disable-next-line react-hooks/set-state-in-effect
-        if (ls && ls["theme"]) handleTheme(ls["theme"]);
-        else {
-          const prefersDarkMode = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          const initialTheme = prefersDarkMode ? "dark" : "light";
-          handleTheme(initialTheme);
-        }
-      } catch (error) {
-        console.log(error.message);
-      }
-    }
-  }, [handleTheme]);
-  
-  useEffect(() => {
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    const handleChange = () => {
-      // Only change if user hasn't manually set a preference (optional logic, keeping simple for now)
-      // For now, let's respect manual overrides stored in localStorage, so we might not auto-switch here
-      // unless we want to follow system preference strictly when no local storage is set.
-      // Given the existing logic, we initialize based on storage or system pref.
-    };
-    
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
-  }, []);
-  
+
+  const contextValue = useMemo(() => ({theme, handleTheme}), [theme, handleTheme]);
+
   return (
-    <ThemeContext.Provider value={{theme, handleTheme}}>
+    <ThemeContext.Provider value={contextValue}>
       {children}
     </ThemeContext.Provider>
   );

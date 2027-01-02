@@ -1,7 +1,7 @@
 import moment from "moment";
 
 export const vacations = [
-  // {name: "Férias Escolares", start: {month: 12, day: 21}, end: {month: 2, day: 2}},
+  {name: "Férias Escolares", start: {month: 12, day: 21}, end: {month: 2, day: 2}},
   {name: "Férias de Julho", start: {month: 7, day: 15}, end: {month: 7, day: 31}}
 ];
 

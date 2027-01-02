@@ -2,19 +2,17 @@ import React, {useEffect, useRef, useState} from 'react';
 import OverlayTrigger from "react-bootstrap/OverlayTrigger";
 import Tooltip from "react-bootstrap/Tooltip";
 import {IframeContent} from "@/components/async-iframe/iframe-content";
-import moment from "moment";
-import {dateConfigs} from "@/resources/resources";
-
-moment.locale(dateConfigs.lang);
 
 interface AsyncIframeProps extends React.IframeHTMLAttributes<HTMLIFrameElement> {
   placeholder?: React.ReactNode;
+  showClock?: boolean;
 }
 
 const AsyncIframe: React.FC<AsyncIframeProps> = (
   {
     title,
     placeholder,
+    showClock = true,
     ...props
   }
 ) => {
@@ -27,7 +25,11 @@ const AsyncIframe: React.FC<AsyncIframeProps> = (
   
   useEffect(() => {
     const handleFullscreenChange = () => {
-      setIsFullscreen(!!document.fullscreenElement);
+      setIsFullscreen(Boolean(
+        document.fullscreenElement &&
+        containerRef.current &&
+        document.fullscreenElement === containerRef.current
+      ));
     };
     
     document.addEventListener('fullscreenchange', handleFullscreenChange);
@@ -43,13 +45,25 @@ const AsyncIframe: React.FC<AsyncIframeProps> = (
     </div>
   );
   
-  const containerClasses = `rounded ${!loading ? 'border' : ''}`;
+  const containerClasses = `rounded bg-body ${!loading ? 'border' : ''}`.trim();
+  const iframeContent = (
+    <IframeContent
+      {...props}
+      title={title}
+      onLoad={handleLoad}
+      onReload={handleReload}
+      loading={loading ? "lazy" : "eager"}
+      isFullscreen={isFullscreen}
+      containerRef={containerRef}
+      showClock={showClock}
+    />
+  );
   
   return (
     <div
       ref={containerRef}
       className={containerClasses}
-      style={{position: 'relative', width: '100%', height: '100%', backgroundColor: 'white'}}
+      style={{position: 'relative', width: '100%', height: '100%'}}
     >
       {loading && (
         <div
@@ -59,28 +73,26 @@ const AsyncIframe: React.FC<AsyncIframeProps> = (
             left: 0,
             width: '100%',
             height: '100%',
+            zIndex: 20,
           }}
         >
           {placeholder || defaultPlaceholder}
         </div>
       )}
       
-      <OverlayTrigger
-        overlay={
-          <Tooltip>
-            <span>{title}</span>
-          </Tooltip>
-        }
-      >
-        <IframeContent
-          {...props}
-          onLoad={handleLoad}
-          onReload={handleReload}
-          loading={loading ? "lazy" : "eager"}
-          isFullscreen={isFullscreen}
-          containerRef={containerRef}
-        />
-      </OverlayTrigger>
+      {title ? (
+        <OverlayTrigger
+          overlay={
+            <Tooltip>
+              <span>{title}</span>
+            </Tooltip>
+          }
+        >
+          {iframeContent}
+        </OverlayTrigger>
+      ) : (
+        iframeContent
+      )}
     </div>
   );
 };

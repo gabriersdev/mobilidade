@@ -1,7 +1,8 @@
 import PropTypes from 'prop-types';
+import moment from 'moment';
+
 import Title from '@/components/ui/title/title.jsx';
 import Utils from '@/lib/classes/Utils.js';
-import moment from 'moment';
 
 const NewsHeader = ({title, publishDate, resume}) => (
   <hgroup className="d-flex flex-column gap-1">

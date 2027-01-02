@@ -1,3 +1,5 @@
+import {EXTERNAL_LINK_PROPS} from "@/resources/constants.js";
+
 const reportMail = "devgabrielribeiro@gmail.com";
 const contactLotus = "https://lts.app.br";
 const currentTableFares = "https://github.com/gabriersdev/mobilidade/blob/main/public/docs/doc-aumento-metropolitano-2026.pdf";
@@ -149,10 +151,7 @@ const vehiclePropertiesImagesSRC = {
   "mercedes-benz": "/images/bus/chassis-manufacters/mercedes-benz.png",
 }
 
-const traditionalRedirectProps = {
-  rel: "noopener noreferrer",
-  target: "_blank",
-}
+const traditionalRedirectProps = EXTERNAL_LINK_PROPS;
 
 // TODO - definir para as páginas uma descrição para facilitar SEO
 const defaultDescriptionPage = "Mobilidade - Transporte Público em Sabará - MG | Horários, Pontos de Paradas e Pontos de Recarga";

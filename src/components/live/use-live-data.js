@@ -1,8 +1,14 @@
-import { useState, useCallback, useEffect } from "react";
-import apiClient from "@/lib/axios-config.js";
-import socket, { connectSocket, disconnectSocket } from '@/lib/socket.js';
-import Utils from "@/lib/classes/Utils.js";
+import {useCallback, useEffect, useState} from "react";
 import moment from "moment";
+
+import apiClient from "@/lib/axios-config.js";
+import Utils from "@/lib/classes/Utils.js";
+import {excludeSuspendedLines, isLineSuspended} from "@/lib/line-status-utils.js";
+import socket, {connectSocket, disconnectSocket} from "@/lib/socket.js";
+import {TIMING} from "@/resources/constants.js";
+
+const DEFAULT_PHYSICAL_STOP_ID = 4095;
+const FEATURED_STOP_INDEX_LIMIT = 14;
 
 export const useLiveData = (departurePointSelected) => {
   const [data, setData] = useState([]);
@@ -10,6 +16,7 @@ export const useLiveData = (departurePointSelected) => {
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
   const [lines, setLines] = useState(null);
+  const [suspendedLineIds, setSuspendedLineIds] = useState(() => new Set());
   const [departurePoints, setDeparturePoints] = useState(null);
   const [isOriginalFetch, setIsOriginalFetch] = useState(false);
   const [datetimeOriginalFetch, setDatetimeOriginalFetch] = useState(null);
@@ -21,11 +28,13 @@ export const useLiveData = (departurePointSelected) => {
 
   const fetchInitialData = useCallback(async (setDeparturePointSelected) => {
     await apiClient.get(`/lines/`).then((c) => {
-      setLines(c.data.map(c => {
+      const rawLines = Array.isArray(c.data) ? c.data : [];
+      setSuspendedLineIds(new Set(rawLines.filter(isLineSuspended).map((line) => String(line.line_id))));
+      setLines(excludeSuspendedLines(rawLines).map(line => {
         return {
-          id: c?.["line_id"] ?? -1,
-          title: Utils.renderText((c?.["line_number"] + " - ") + (c?.["line_name"] ?? "")),
-          name: Utils.renderText(c?.["departure_location"] + " ⇄ " + c?.["destination_location"])
+          id: line?.["line_id"] ?? -1,
+          title: Utils.renderText((line?.["line_number"] + " - ") + (line?.["line_name"] ?? "")),
+          name: Utils.renderText(line?.["departure_location"] + " ⇄ " + line?.["destination_location"])
         }
       }));
     }).catch((error) => {
@@ -36,11 +45,11 @@ export const useLiveData = (departurePointSelected) => {
       setDeparturePoints(c.data?.[0].map((c, index) => {
         const formattedObject = {
           id: c?.["stop_id"] ?? -1,
-          title: (((c?.["stop_name"] ? c?.["stop_name"] + " - " : "") + " " + c?.["address"] + (index <= 14 ? ` ★` : ''))?.trim() ?? "").replaceAll("/", " - "),
+          title: (((c?.["stop_name"] ? c?.["stop_name"] + " - " : "") + " " + c?.["address"] + (index <= FEATURED_STOP_INDEX_LIMIT ? " ★" : ""))?.trim() ?? "").replaceAll("/", " - "),
           name: (c?.["address"]?.trim() ?? "").replaceAll("/", " - "),
-        }
-        
-        if (formattedObject.id && parseInt(formattedObject.id, 10) === 4095) setDeparturePointSelected(formattedObject);
+        };
+
+        if (formattedObject.id && parseInt(formattedObject.id, 10) === DEFAULT_PHYSICAL_STOP_ID) setDeparturePointSelected(formattedObject);
         return formattedObject;
       }));
     }).catch((error) => {
@@ -103,7 +112,7 @@ export const useLiveData = (departurePointSelected) => {
       const subscribedAt = Date.now();
       const scopedHandlePredictionsData = (response) => {
         if (!isCurrent) return;
-        if (Date.now() - subscribedAt < 800) return; // Ignore old in-flight packets
+        if (Date.now() - subscribedAt < TIMING.SOCKET_STALE_PACKET_MS) return; // Ignore old in-flight packets
         handlePredictionsData(response);
       };
       
@@ -127,12 +136,12 @@ export const useLiveData = (departurePointSelected) => {
     if (!departurePointSelected || !datetimeOriginalFetch) return;
     
     const intervalId = setInterval(() => {
-      const diffSeconds = moment().diff(datetimeOriginalFetch, 'seconds');
-      if (diffSeconds > 60) {
-        socket.emit('subscribe-predictions', { pointId: departurePointSelected.id });
+      const diffSeconds = moment().diff(datetimeOriginalFetch, "seconds");
+      if (diffSeconds > TIMING.PREDICTION_RESUBSCRIBE_SECONDS) {
+        socket.emit("subscribe-predictions", {pointId: departurePointSelected.id});
         setDatetimeOriginalFetch(moment());
       }
-    }, 1000);
+    }, TIMING.CLOCK_INTERVAL_MS);
 
     return () => clearInterval(intervalId);
   }, [departurePointSelected, datetimeOriginalFetch]);
@@ -144,6 +153,7 @@ export const useLiveData = (departurePointSelected) => {
     error, setError,
     loading, setLoading,
     lines, setLines,
+    suspendedLineIds,
     departurePoints, setDeparturePoints,
     isOriginalFetch, setIsOriginalFetch,
     datetimeOriginalFetch, setDatetimeOriginalFetch,

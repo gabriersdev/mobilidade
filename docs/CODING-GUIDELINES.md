@@ -33,6 +33,8 @@ Este documento fornece diretrizes de codificação para o projeto.
 - Use `prettier` para formatação de código.
 - Siga as diretrizes de nomenclatura de arquivos.
 - **Padronização de imports**: Para imports que saem do diretório atual em `src/`, utilize sempre o alias `@/[diretorio]/[arquivo]` (configurado no `vite.config.js` e `tsconfig.json`) em vez de caminhos relativos com `../` ou `../../`. Mantenha caminhos relativos apenas para arquivos irmãos (`./`) e para módulos executados diretamente via Node.js fora do Vite (ex: `src/lib/util.js` e `scripts/`).
+- **Ordem de imports**: Organize os imports em blocos separados por linha em branco na seguinte ordem: (1) bibliotecas externas, (2) internos absolutos via `@/`, (3) relativos locais (`./`) e (4) arquivos de estilo (`.css`).
+- **Constantes globais e links externos**: Centralize chaves de armazenamento (`STORAGE_KEYS`), URLs externas (`EXTERNAL_URLS`), intervalos de tempo (`TIMING`), breakpoints (`NAV_BREAKPOINTS`) e atributos de segurança de links externos (`EXTERNAL_LINK_PROPS` / `EXTERNAL_LINK_REL`) em `src/resources/constants.js`. Para links externos na interface, utilize preferencialmente o componente `ExternalLink` (`src/components/ui/external-link/external-link.jsx`).
 - Adicione testes para novos recursos (testes de componentes usando o `cypress`) OU no caso de novas páginas criadas, criar testes de componentes de páginas (com `e2e` e usando `cypress`).
 
 ## Observações:

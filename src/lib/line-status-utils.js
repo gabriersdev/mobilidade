@@ -12,6 +12,11 @@ export function isLineActive(line) {
   return Number(line?.active ?? LINE_STATUS.ACTIVE) === LINE_STATUS.ACTIVE;
 }
 
+export function excludeSuspendedLines(lines) {
+  if (!Array.isArray(lines)) return [];
+  return lines.filter((line) => !isLineSuspended(line));
+}
+
 export function compareSuspendedLast(a, b) {
   return Number(isLineSuspended(a)) - Number(isLineSuspended(b));
 }

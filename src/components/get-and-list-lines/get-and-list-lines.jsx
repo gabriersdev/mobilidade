@@ -6,10 +6,11 @@ import Grid from "@/components/ui/grid/grid.jsx";
 import Card from "@/components/ui/card/card.jsx";
 import ListLines from "@/components/line/list-lines.jsx";
 import useLines from "@/hooks/use-lines.js";
+import {excludeSuspendedLines} from "@/lib/line-status-utils.js";
 
 const GetAndListLines = ({variant, content, params}) => {
-  const {data: fetchedData, error, loading, requiresVerification} = useLines(variant, params);
-  const data = content || fetchedData;
+  const {data: fetchedData, error, loading, requiresVerification} = useLines(content ? null : variant, params);
+  const data = excludeSuspendedLines(content || fetchedData);
   
   if (!content && requiresVerification) {
     return (
@@ -37,7 +38,7 @@ const GetAndListLines = ({variant, content, params}) => {
     );
   }
   
-  if (error) {
+  if (error && !content) {
     return (
       <div style={{marginTop: '1rem'}}>
         <Grid>

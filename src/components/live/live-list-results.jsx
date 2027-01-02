@@ -2,9 +2,10 @@ import moment from "moment";
 import PropTypes from "prop-types";
 import {useCallback, useRef} from "react";
 
+import {dateConfigs} from "@/resources/resources.js";
+
 import LiveListItem from "./live-list-item.jsx";
 import {filterUniqueLines, sortDataByArrivalTime, getNextDepartures} from "./live-list-helpers.js";
-import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang);
 

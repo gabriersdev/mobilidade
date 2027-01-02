@@ -1,6 +1,7 @@
+import PropTypes from "prop-types";
+
 import LineInfo from "@/components/line-info/line-info.jsx";
 import Utils from "@/lib/classes/Utils.js";
-import PropTypes from "prop-types";
 
 const LineIdentificationLastUpdate = ({datetimeLastModify}) => {
   return (

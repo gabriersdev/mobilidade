@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
-import NavLink from './news-nav-link.jsx';
 import {useEffect} from "react";
+
+import NavLink from './news-nav-link.jsx';
 
 const NewsNavigation = ({prevArticle, currentArticle, nextArticle}) => {
   // TODO - acredito que não seja o ideal esta troca de título da página ser feita aqui, em um componente "de apoio"

@@ -47,5 +47,12 @@ export default [
     variant: "info",
     init: "2026-12-30T00:00:00-03:00",
     finish: "2027-01-25T00:00:00-03:00",
+  }, {
+    title: "Novo reajuste de 7,88% nas tarifas do sistema metropolitano",
+    message: (<>Passagens sobem a partir de 09/01/2027 e acumulam alta superior a 25% desde 2024. Confira os novos valores e o comparativo das linhas de Sabará.</>),
+    link: "/news/21",
+    variant: "danger",
+    init: "2027-01-01T00:00:00-03:00",
+    finish: "2027-01-25T00:00:00-03:00",
   }
 ]

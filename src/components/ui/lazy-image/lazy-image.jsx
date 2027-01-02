@@ -34,6 +34,7 @@ const LazyImage = ({src, alt, ...props}) => {
       <Image
         src={src}
         alt={alt}
+        loading="lazy"
         onLoad={handleLoad}
         style={{visibility: loading ? 'hidden' : 'visible'}}
         {...props}

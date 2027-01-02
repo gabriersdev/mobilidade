@@ -4,15 +4,31 @@ import PropTypes from 'prop-types';
 
 interface FullscreenControlProps {
   elementRef: React.RefObject<HTMLElement | HTMLDivElement | null>;
+  className?: string;
+  style?: React.CSSProperties;
 }
 
-const FullscreenControl: React.FC<FullscreenControlProps> = ({elementRef}) => {
+const DEFAULT_FULLSCREEN_BUTTON_STYLE: React.CSSProperties = {
+  position: 'absolute',
+  top: '0.5rem',
+  right: '0.5rem',
+  zIndex: 10,
+};
+
+const FullscreenControl: React.FC<FullscreenControlProps> = ({
+  elementRef,
+  className = '',
+  style,
+}) => {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const wakeLockRef = useRef<WakeLockSentinel | null>(null);
   
   useEffect(() => {
     const handleFullscreenChange = () => {
-      const isCurrentlyFullscreen = !!document.fullscreenElement;
+      const isCurrentlyFullscreen = Boolean(
+        document.fullscreenElement &&
+        (!elementRef.current || document.fullscreenElement === elementRef.current)
+      );
       setIsFullscreen(isCurrentlyFullscreen);
       
       if (isCurrentlyFullscreen) requestWakeLock().then();
@@ -25,7 +41,7 @@ const FullscreenControl: React.FC<FullscreenControlProps> = ({elementRef}) => {
       document.removeEventListener('fullscreenchange', handleFullscreenChange);
       releaseWakeLock();
     };
-  }, []);
+  }, [elementRef]);
   
   const requestWakeLock = async () => {
     if ('wakeLock' in navigator) {
@@ -58,17 +74,20 @@ const FullscreenControl: React.FC<FullscreenControlProps> = ({elementRef}) => {
     } else document.exitFullscreen().then();
   };
   
+  const buttonLabel = !isFullscreen ? 'Abrir em tela cheia' : 'Sair da tela cheia';
+
   return (
     <Button
       variant={!isFullscreen ? "primary" : "info"}
       size={"sm"}
-      className={"d-flex align-items-center gap-2 flex-wrap"}
+      aria-label={buttonLabel}
+      className={`d-flex align-items-center gap-2 flex-wrap ${className}`.trim()}
       onClick={toggleFullscreen}
-      style={{position: 'absolute', top: '0.5rem', right: '0.5rem', zIndex: 10}}
+      style={style ?? DEFAULT_FULLSCREEN_BUTTON_STYLE}
     >
-      <i className={`bi ${!isFullscreen ? 'bi-fullscreen' : 'bi-fullscreen-exit'}`}></i>
+      <i className={`bi ${!isFullscreen ? 'bi-fullscreen' : 'bi-fullscreen-exit'}`} aria-hidden="true"></i>
       <span className={"d-none d-md-inline-block text-small"}>
-        {!isFullscreen ? 'Abrir em tela cheia' : 'Sair da tela cheia'}
+        {buttonLabel}
       </span>
     </Button>
   );
@@ -77,7 +96,9 @@ const FullscreenControl: React.FC<FullscreenControlProps> = ({elementRef}) => {
 FullscreenControl.propTypes = {
   elementRef: PropTypes.shape({
     current: PropTypes.instanceOf(Element)
-  }).isRequired
+  }).isRequired,
+  className: PropTypes.string,
+  style: PropTypes.object,
 };
 
 export default FullscreenControl;

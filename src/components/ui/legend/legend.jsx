@@ -1,8 +1,9 @@
 import PropTypes from "prop-types";
+import {OverlayTrigger, Tooltip} from "react-bootstrap";
+
+import defaultLegendItems from "@/resources/default-legend-items.jsx";
 
 import LegendItem from "./legend-item.jsx";
-import defaultLegendItems from "@/resources/default-legend-items.jsx";
-import {OverlayTrigger, Tooltip} from "react-bootstrap";
 
 const Legend = ({items, marginTop, type}) => {
   

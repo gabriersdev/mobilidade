@@ -43,9 +43,6 @@ const LatestNews = () => {
               Array.from({length: 10}, (_, i) => i).map((_, key) => {
                 return (
                   <div key={key}>
-                    <div className={"d-flex flex-column placeholder-glow gap-1 mb-2"}>
-                      <div className={'placeholder fs-2 rounded'} style={{minHeight: '150px'}}></div>
-                    </div>
                     <Card key={key} variant={"placeholder-news"}/>
                   </div>
                 )

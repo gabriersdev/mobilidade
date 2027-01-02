@@ -1,25 +1,33 @@
-import {useEffect, useState} from 'react';
+import {useCallback, useState} from "react";
 
-const SEARCH_LS_KEY = "mobilidade-app-search-history";
+import {HISTORY_LIMITS, STORAGE_KEYS} from "@/resources/constants.js";
+
+function readSearchHistory() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.SEARCH_HISTORY));
+    return Array.isArray(raw) ? raw.map((term) => ({name: term})) : [];
+  } catch {
+    return [];
+  }
+}
 
 export const useSearchHistory = () => {
-  const [searchHistory, setSearchHistory] = useState([]);
-  
-  useEffect(() => {
-    const history = JSON.parse(localStorage.getItem(SEARCH_LS_KEY)) || [];
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setSearchHistory(history.map(term => ({name: term})));
-  }, []);
-  
-  const addSearchTerm = (term) => {
+  const [searchHistory, setSearchHistory] = useState(readSearchHistory);
+
+  const addSearchTerm = useCallback((term) => {
     if (!term) return;
-    const history = JSON.parse(localStorage.getItem(SEARCH_LS_KEY)) || [];
-    if (!history.includes(term)) {
-      const newHistory = [term, ...history].slice(0, 5); // Mantém apenas os 5 mais recentes
-      localStorage.setItem(SEARCH_LS_KEY, JSON.stringify(newHistory));
-      setSearchHistory(newHistory.map(t => ({name: t})));
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEYS.SEARCH_HISTORY));
+      const history = Array.isArray(raw) ? raw : [];
+      if (!history.includes(term)) {
+        const newHistory = [term, ...history].slice(0, HISTORY_LIMITS.SEARCH);
+        localStorage.setItem(STORAGE_KEYS.SEARCH_HISTORY, JSON.stringify(newHistory));
+        setSearchHistory(newHistory.map((t) => ({name: t})));
+      }
+    } catch {
+      setSearchHistory((prev) => [{name: term}, ...prev].slice(0, HISTORY_LIMITS.SEARCH));
     }
-  };
-  
+  }, []);
+
   return {searchHistory, addSearchTerm};
 };

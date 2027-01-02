@@ -1,12 +1,12 @@
 import {useContext} from "react";
-import {TimeContext} from "./departure-time-context.jsx";
-import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
-import Alert from "@/components/ui/alert/alert.jsx";
-import Utils from "@/lib/classes/Utils.js";
-
 import moment from "moment";
 import PropTypes from "prop-types";
+
+import Alert from "@/components/ui/alert/alert.jsx";
+import {ThemeContext} from "@/components/ui/theme-context/theme-context-obj.js";
+import Utils from "@/lib/classes/Utils.js";
 import {dateConfigs} from "@/resources/resources.js";
+import {TimeContext} from "./departure-time-context-obj.js";
 
 moment.locale(dateConfigs.lang);
 
@@ -21,28 +21,28 @@ moment.locale(dateConfigs.lang);
 function NoDepartureTimes({isFirst}) {
   const {defaultEventKey, defaultEventKeys} = useContext(TimeContext);
   const {direction, scope} = useContext(ThemeContext) || {};
-
+  
   if (!isFirst) return null;
-
+  
   const currentDayName = Utils.getCurrentDayGroupName(scope)[0];
   const directionDefaultEventKey = defaultEventKeys?.[direction] ?? defaultEventKey;
-
+  
   const show = Array.isArray(directionDefaultEventKey) && directionDefaultEventKey.length === 0;
-
+  
   if (!show) return null;
-
+  
   return (
     <Alert variant={"warning"} dismissible={true}>
       <p className={"m-0 p-0"}>
         Essa linha {" "}
         <b>
-          não possui horários de partida
-          {" "}
-          {['sábado', 'domingo'].includes(currentDayName) ? "aos" : "em"}
+          não possui horários de partida no quadro de horário de
           {" "}
           {
-            (['dia útil'].includes(currentDayName) ? "dias úteis" : currentDayName.toString().replaceAll(",", " ")) +
-            (currentDayName.toString().endsWith("s") ? "" : "s")
+            // {['sábado', 'domingo'].includes(currentDayName) ? "aos" : "em"}*/}
+            // {" "}
+            (['dia útil'].includes(currentDayName) ? "dias úteis" : currentDayName.toString().replaceAll(",", " "))
+            // (currentDayName.toString().endsWith("s") ? "" : "s")
           }.
         </b>
       </p>

@@ -1,6 +1,7 @@
+import PropTypes from "prop-types";
+
 import Utils from "@/lib/classes/Utils.js";
 import Alert from "@/components/ui/alert/alert.jsx";
-import PropTypes from "prop-types";
 
 export default function ShowHolidayInfo({line, scope}) {
   const lineTarget = line || scope;

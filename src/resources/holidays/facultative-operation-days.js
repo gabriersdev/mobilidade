@@ -1,8 +1,10 @@
 import moment from "moment";
+
+import {dateConfigs} from "@/resources/resources.js";
+
 import {getMovableHolidays} from "./movable.js";
 import {holidaysForAllScopes, nationalFixedHolidays} from "./national.js";
 import {regionalFixedHolidays} from "./regional.js";
-import {dateConfigs} from "@/resources/resources.js";
 
 moment.locale(dateConfigs.lang)
 
